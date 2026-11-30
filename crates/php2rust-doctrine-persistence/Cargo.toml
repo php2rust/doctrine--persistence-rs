@@ -8,8 +8,8 @@ description = "Port of doctrine/persistence"
 
 [dependencies]
 php-value = { workspace = true }
-php2rust-doctrine-collections = { git = "https://github.com/php2rust/doctrine--collections-rs", rev = "3eb720c97564a0d60202b49f19072fe9a915129e" }
-php2rust-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", rev = "7b256770031c85021192664330014a43d9931e79" }
+php2rust-doctrine-collections = { git = "https://github.com/php2rust/doctrine--collections-rs", rev = "88b2f20d9517a8ca53ce6fef5e540f1932afc5d3" }
+php2rust-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", rev = "8876ee9935e9ae9a59ef30273fb7f15270ca77fd" }
 
 [dev-dependencies]
 php-value = { workspace = true, features = ["vectors"] }
