@@ -1,0 +1,6 @@
+# Upstream packages: the Doctrine ORM releases symfony/demo f42980c installs
+# (its composer.lock). doctrine/dbal is php2rust-doctrine-dbal's (a git
+# dependency); it is not fetched here.
+# Checked out at upstream/<package> by scripts/fetch-upstream.sh.
+# package	version	reference	repository
+doctrine/persistence	4.2.1	d8293831c5b99449b2f63eb1e1bbdc202118daa6	https://github.com/doctrine/persistence.git

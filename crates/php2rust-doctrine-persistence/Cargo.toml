@@ -1,0 +1,19 @@
+[package]
+name = "php2rust-doctrine-persistence"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of doctrine/persistence"
+
+[dependencies]
+php-value = { workspace = true }
+php2rust-doctrine-collections = { git = "https://github.com/php2rust/doctrine--collections-rs", rev = "3eb720c97564a0d60202b49f19072fe9a915129e" }
+php2rust-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", rev = "7b256770031c85021192664330014a43d9931e79" }
+
+[dev-dependencies]
+php-value = { workspace = true, features = ["vectors"] }
+serde_json = "1.0.154"
+
+[lints]
+workspace = true
