@@ -10,10 +10,12 @@
 
 use std::any::Any;
 use std::collections::HashMap;
-use std::fmt;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Arc, Mutex};
+use std::{fmt, mem};
 
 use php_value::Thrown;
+
+use crate::poison::IgnorePoison;
 
 /// A cached value.
 pub type CacheValue = Arc<dyn Any + Send + Sync>;
@@ -94,19 +96,15 @@ impl CacheItem for ArrayCacheItem {
     }
 
     fn get(&self) -> Option<CacheValue> {
-        self.state
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .0
-            .clone()
+        self.state.lock().ignore_poison().0.clone()
     }
 
     fn is_hit(&self) -> bool {
-        self.state.lock().unwrap_or_else(PoisonError::into_inner).1
+        self.state.lock().ignore_poison().1
     }
 
     fn set(&self, value: Option<CacheValue>) {
-        self.state.lock().unwrap_or_else(PoisonError::into_inner).0 = value;
+        self.state.lock().ignore_poison().0 = value;
     }
 }
 
@@ -119,7 +117,7 @@ pub struct ArrayCachePool {
 
 impl fmt::Debug for ArrayCachePool {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let values = self.values.lock().unwrap_or_else(PoisonError::into_inner);
+        let values = self.values.lock().ignore_poison();
         let mut keys: Vec<&String> = values.keys().collect();
         keys.sort();
         f.debug_struct("ArrayCachePool")
@@ -150,15 +148,13 @@ fn validate_key(key: &str) -> Result<(), Thrown> {
 }
 
 impl ArrayCachePool {
+    /// `new ArrayAdapter()`: an empty pool.
     pub fn new() -> Self {
         Self::default()
     }
 
     fn store(&self, key: String, value: Option<CacheValue>) {
-        self.values
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .insert(key, value);
+        self.values.lock().ignore_poison().insert(key, value);
     }
 }
 
@@ -166,7 +162,7 @@ impl CacheItemPool for ArrayCachePool {
     fn get_item(&self, key: &str) -> Result<Arc<dyn CacheItem>, Thrown> {
         validate_key(key)?;
         self.commit();
-        let values = self.values.lock().unwrap_or_else(PoisonError::into_inner);
+        let values = self.values.lock().ignore_poison();
         Ok(Arc::new(match values.get(key) {
             Some(value) => ArrayCacheItem::new(key, value.clone(), true),
             None => ArrayCacheItem::new(key, None, false),
@@ -180,31 +176,18 @@ impl CacheItemPool for ArrayCachePool {
     fn has_item(&self, key: &str) -> Result<bool, Thrown> {
         validate_key(key)?;
         self.commit();
-        Ok(self
-            .values
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .contains_key(key))
+        Ok(self.values.lock().ignore_poison().contains_key(key))
     }
 
     fn clear(&self) -> bool {
-        self.values
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .clear();
-        self.deferred
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .clear();
+        self.values.lock().ignore_poison().clear();
+        self.deferred.lock().ignore_poison().clear();
         true
     }
 
     fn delete_item(&self, key: &str) -> Result<bool, Thrown> {
         validate_key(key)?;
-        self.values
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .remove(key);
+        self.values.lock().ignore_poison().remove(key);
         Ok(true)
     }
 
@@ -223,14 +206,13 @@ impl CacheItemPool for ArrayCachePool {
     fn save_deferred(&self, item: Arc<dyn CacheItem>) -> bool {
         self.deferred
             .lock()
-            .unwrap_or_else(PoisonError::into_inner)
+            .ignore_poison()
             .push((item.get_key(), item.get()));
         true
     }
 
     fn commit(&self) -> bool {
-        let deferred =
-            std::mem::take(&mut *self.deferred.lock().unwrap_or_else(PoisonError::into_inner));
+        let deferred = mem::take(&mut *self.deferred.lock().ignore_poison());
         for (key, value) in deferred {
             self.store(key, value);
         }

@@ -25,6 +25,7 @@ pub struct EnumReflectionProperty {
 }
 
 impl EnumReflectionProperty {
+    /// The PHP class name.
     pub const CLASS: &str = "Doctrine\\Persistence\\Reflection\\EnumReflectionProperty";
 
     /// `enum_type` is the backed enum's class name.

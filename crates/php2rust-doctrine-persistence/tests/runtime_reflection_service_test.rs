@@ -5,6 +5,7 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/RuntimeReflectionServiceTest.php
 
+use std::any::Any;
 use std::sync::Arc;
 
 use common::{FixtureObject, FixtureProperty, assert_thrown};
@@ -125,7 +126,7 @@ fn set_up() -> RuntimeReflectionService {
 }
 
 fn is_typed_no_default(property: &dyn PropertyAccessor) -> bool {
-    (property as &dyn std::any::Any)
+    (property as &dyn Any)
         .downcast_ref::<TypedNoDefaultReflectionProperty>()
         .is_some()
 }

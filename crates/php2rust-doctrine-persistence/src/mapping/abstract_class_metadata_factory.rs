@@ -13,10 +13,10 @@
 //!
 //! Upstream: doctrine/persistence src/Mapping/AbstractClassMetadataFactory.php
 
-use std::any::Any;
+use std::any::{self, Any};
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex, PoisonError, RwLock};
+use std::sync::{Arc, Mutex, MutexGuard, RwLock};
 
 use php_value::Thrown;
 
@@ -27,6 +27,7 @@ use crate::mapping::{
     RuntimeReflectionService, mapping_exception,
 };
 use crate::php_reflection::{self, ReflectionClass};
+use crate::poison::IgnorePoison;
 use crate::proxy;
 
 /// Salt used by specific Object Manager implementation.
@@ -78,6 +79,7 @@ impl<M> Default for ClassMetadataFactoryState<M> {
 }
 
 impl<M> ClassMetadataFactoryState<M> {
+    /// A fresh state: nothing loaded, not initialized.
     pub fn new() -> Self {
         Self::default()
     }
@@ -94,24 +96,16 @@ impl<M> ClassMetadataFactoryState<M> {
 
     /// `$this->cacheSalt`.
     pub fn cache_salt(&self) -> String {
-        self.cache_salt
-            .read()
-            .unwrap_or_else(PoisonError::into_inner)
-            .clone()
+        self.cache_salt.read().ignore_poison().clone()
     }
 
     /// `$this->cacheSalt = $salt`.
     pub fn set_cache_salt(&self, salt: impl Into<String>) {
-        *self
-            .cache_salt
-            .write()
-            .unwrap_or_else(PoisonError::into_inner) = salt.into();
+        *self.cache_salt.write().ignore_poison() = salt.into();
     }
 
-    fn loaded(&self) -> std::sync::MutexGuard<'_, Loaded<M>> {
-        self.loaded_metadata
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
+    fn loaded(&self) -> MutexGuard<'_, Loaded<M>> {
+        self.loaded_metadata.lock().ignore_poison()
     }
 
     fn loaded_get(&self, name: &str) -> Option<Arc<M>> {
@@ -128,6 +122,7 @@ pub trait AbstractClassMetadataFactory: Send + Sync {
     /// The metadata class the factory creates.
     type Metadata: ClassMetadata;
 
+    /// The factory's state: the loaded metadata, the cache and the services.
     fn factory_state(&self) -> &ClassMetadataFactoryState<Self::Metadata>;
 
     /// Lazy initialization of this stuff, especially the metadata driver,
@@ -186,20 +181,12 @@ pub trait AbstractClassMetadataFactory: Send + Sync {
     /// Sets the cache driver used by the factory to cache `ClassMetadata`
     /// instances.
     fn set_cache(&self, cache: Arc<dyn CacheItemPool>) {
-        *self
-            .factory_state()
-            .cache
-            .write()
-            .unwrap_or_else(PoisonError::into_inner) = Some(cache);
+        *self.factory_state().cache.write().ignore_poison() = Some(cache);
     }
 
     /// `getCache()` (final, protected in PHP).
     fn get_cache(&self) -> Option<Arc<dyn CacheItemPool>> {
-        self.factory_state()
-            .cache
-            .read()
-            .unwrap_or_else(PoisonError::into_inner)
-            .clone()
+        self.factory_state().cache.read().ignore_poison().clone()
     }
 
     /// Returns an array of all the loaded metadata currently in memory.
@@ -218,12 +205,13 @@ pub trait AbstractClassMetadataFactory: Send + Sync {
         get_all_metadata(self)
     }
 
+    /// Sets the `ProxyClassNameResolver` that maps proxy class names to real ones.
     fn set_proxy_class_name_resolver(&self, resolver: Arc<dyn ProxyClassNameResolver>) {
         *self
             .factory_state()
             .proxy_class_name_resolver
             .write()
-            .unwrap_or_else(PoisonError::into_inner) = Some(resolver);
+            .ignore_poison() = Some(resolver);
     }
 
     /// Gets the class metadata descriptor for a class.
@@ -281,24 +269,16 @@ pub trait AbstractClassMetadataFactory: Send + Sync {
             .factory_state()
             .reflection_service
             .write()
-            .unwrap_or_else(PoisonError::into_inner) = Some(reflection_service);
+            .ignore_poison() = Some(reflection_service);
     }
 
     /// Gets the reflection service associated with this metadata factory.
     fn get_reflection_service(&self) -> Arc<dyn ReflectionService> {
         let state = self.factory_state();
-        if let Some(service) = state
-            .reflection_service
-            .read()
-            .unwrap_or_else(PoisonError::into_inner)
-            .clone()
-        {
+        if let Some(service) = state.reflection_service.read().ignore_poison().clone() {
             return service;
         }
-        let mut slot = state
-            .reflection_service
-            .write()
-            .unwrap_or_else(PoisonError::into_inner);
+        let mut slot = state.reflection_service.write().ignore_poison();
         Arc::clone(slot.get_or_insert_with(|| Arc::new(RuntimeReflectionService::new())))
     }
 
@@ -548,14 +528,11 @@ fn get_real_class<F: AbstractClassMetadataFactory + ?Sized>(factory: &F, class: 
     let resolver = state
         .proxy_class_name_resolver
         .read()
-        .unwrap_or_else(PoisonError::into_inner)
+        .ignore_poison()
         .clone();
     let resolver = resolver.unwrap_or_else(|| {
         let resolver: Arc<dyn ProxyClassNameResolver> = Arc::new(DefaultProxyClassNameResolver);
-        *state
-            .proxy_class_name_resolver
-            .write()
-            .unwrap_or_else(PoisonError::into_inner) = Some(Arc::clone(&resolver));
+        *state.proxy_class_name_resolver.write().ignore_poison() = Some(Arc::clone(&resolver));
         resolver
     });
     resolver.resolve_class_name(class)
@@ -590,7 +567,7 @@ impl<F: AbstractClassMetadataFactory> ClassMetadataFactory for F {
                 "TypeError",
                 format!(
                     "the metadata for {class_name} is not a {}",
-                    std::any::type_name::<F::Metadata>()
+                    any::type_name::<F::Metadata>()
                 ),
                 0,
             )

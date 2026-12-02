@@ -31,6 +31,7 @@ pub struct FileClassLocator {
 }
 
 impl FileClassLocator {
+    /// `new FileClassLocator($files)`.
     pub fn new<P: Into<PathBuf>>(files: impl IntoIterator<Item = P>) -> Self {
         Self {
             files: files.into_iter().map(Into::into).collect(),

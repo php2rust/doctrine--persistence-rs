@@ -8,12 +8,13 @@
 //!
 //! Upstream: doctrine/persistence src/Mapping/Driver/ColocatedMappingDriver.php
 
-use std::sync::{Arc, Mutex, PoisonError, RwLock};
+use std::sync::{Arc, Mutex, RwLock};
 
 use php_value::Thrown;
 
 use crate::mapping::driver::{ClassLocator, FileClassLocator};
 use crate::mapping::mapping_exception;
+use crate::poison::IgnorePoison;
 
 #[derive(Default)]
 struct Settings {
@@ -58,72 +59,40 @@ impl ColocatedMappingDriver {
 
     /// `$this->classLocator = $locator`.
     pub fn set_class_locator(&self, class_locator: Arc<dyn ClassLocator>) {
-        self.settings
-            .write()
-            .unwrap_or_else(PoisonError::into_inner)
-            .class_locator = Some(class_locator);
+        self.settings.write().ignore_poison().class_locator = Some(class_locator);
     }
 
     /// Appends lookup paths to metadata driver.
     pub fn add_paths(&self, paths: &[String]) {
-        append_unique(
-            &mut self
-                .settings
-                .write()
-                .unwrap_or_else(PoisonError::into_inner)
-                .paths,
-            paths,
-        );
+        append_unique(&mut self.settings.write().ignore_poison().paths, paths);
     }
 
     /// Retrieves the defined metadata lookup paths.
     pub fn get_paths(&self) -> Vec<String> {
-        self.settings
-            .read()
-            .unwrap_or_else(PoisonError::into_inner)
-            .paths
-            .clone()
+        self.settings.read().ignore_poison().paths.clone()
     }
 
     /// Append exclude lookup paths to a metadata driver.
     pub fn add_exclude_paths(&self, paths: &[String]) {
         append_unique(
-            &mut self
-                .settings
-                .write()
-                .unwrap_or_else(PoisonError::into_inner)
-                .exclude_paths,
+            &mut self.settings.write().ignore_poison().exclude_paths,
             paths,
         );
     }
 
     /// Retrieve the defined metadata lookup exclude paths.
     pub fn get_exclude_paths(&self) -> Vec<String> {
-        self.settings
-            .read()
-            .unwrap_or_else(PoisonError::into_inner)
-            .exclude_paths
-            .clone()
+        self.settings.read().ignore_poison().exclude_paths.clone()
     }
 
     /// Gets the file extension used to look for mapping files under.
     pub fn get_file_extension(&self) -> String {
-        self.settings
-            .read()
-            .unwrap_or_else(PoisonError::into_inner)
-            .file_extension
-            .clone()
+        self.settings.read().ignore_poison().file_extension.clone()
     }
 
     /// Sets the file extension used to look for mapping files under.
     pub fn set_file_extension(&self, file_extension: &str) {
-        file_extension.clone_into(
-            &mut self
-                .settings
-                .write()
-                .unwrap_or_else(PoisonError::into_inner)
-                .file_extension,
-        );
+        file_extension.clone_into(&mut self.settings.write().ignore_poison().file_extension);
     }
 
     /// Gets the names of all mapped classes known to this driver, the
@@ -132,17 +101,12 @@ impl ColocatedMappingDriver {
         &self,
         is_transient: impl Fn(&str) -> Result<bool, Thrown>,
     ) -> Result<Vec<String>, Thrown> {
-        if let Some(class_names) = self
-            .class_names
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .clone()
-        {
+        if let Some(class_names) = self.class_names.lock().ignore_poison().clone() {
             return Ok(class_names);
         }
 
         let (class_locator, paths, exclude_paths, file_extension) = {
-            let settings = self.settings.read().unwrap_or_else(PoisonError::into_inner);
+            let settings = self.settings.read().ignore_poison();
             (
                 settings.class_locator.clone(),
                 settings.paths.clone(),
@@ -177,10 +141,7 @@ impl ColocatedMappingDriver {
             }
         }
 
-        *self
-            .class_names
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner) = Some(kept.clone());
+        *self.class_names.lock().ignore_poison() = Some(kept.clone());
         Ok(kept)
     }
 }

@@ -131,7 +131,7 @@ fn enum_reflection_property_set_value() {
         let holder = new_holder();
         let property = property(name, enum_type);
         let result = property
-            .set_value(&holder, value.clone())
+            .set_value(&holder, value)
             .map(|()| holder.get(name).unwrap());
         assert_outcome(&set, result, &context);
         assert_outcome(&get, property.get_value(&holder), &context);

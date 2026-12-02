@@ -21,6 +21,7 @@ pub struct RuntimeReflectionProperty {
 }
 
 impl RuntimeReflectionProperty {
+    /// The PHP class name.
     pub const CLASS: &str = "Doctrine\\Persistence\\Reflection\\RuntimeReflectionProperty";
 
     /// `new RuntimeReflectionProperty($class, $name)`: the

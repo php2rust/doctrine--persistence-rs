@@ -14,6 +14,7 @@ pub struct OnClearEventArgs {
 }
 
 impl OnClearEventArgs {
+    /// `new OnClearEventArgs($objectManager)`.
     pub fn new(object_manager: Arc<dyn ObjectManager>) -> Self {
         Self { object_manager }
     }

@@ -20,6 +20,7 @@ pub struct ObjectManagerDecorator<T: ObjectManager + ?Sized> {
 }
 
 impl<T: ObjectManager + ?Sized> ObjectManagerDecorator<T> {
+    /// Decorates `wrapped` (`$this->wrapped`).
     pub fn new(wrapped: Arc<T>) -> Self {
         Self { wrapped }
     }

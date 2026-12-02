@@ -13,6 +13,7 @@ pub struct ClassNames {
 }
 
 impl ClassNames {
+    /// `new ClassNames($classNames)`.
     pub fn new<S: Into<String>>(class_names: impl IntoIterator<Item = S>) -> Self {
         Self {
             class_names: class_names.into_iter().map(Into::into).collect(),

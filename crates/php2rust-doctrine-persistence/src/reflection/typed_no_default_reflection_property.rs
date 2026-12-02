@@ -19,8 +19,10 @@ pub struct TypedNoDefaultReflectionProperty {
 }
 
 impl TypedNoDefaultReflectionProperty {
+    /// The PHP class name.
     pub const CLASS: &str = "Doctrine\\Persistence\\Reflection\\TypedNoDefaultReflectionProperty";
 
+    /// `new TypedNoDefaultReflectionProperty($class, $name)`.
     pub fn new(class: &str, name: &str) -> Result<Self, Thrown> {
         RuntimeReflectionProperty::new(class, name).map(Self::from)
     }

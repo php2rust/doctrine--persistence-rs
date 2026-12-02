@@ -8,7 +8,7 @@
 //! Upstream: none
 
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::{MAIN_SEPARATOR, Path, PathBuf};
 
 use php_value::Thrown;
 
@@ -72,7 +72,7 @@ pub struct FoundFile {
 /// The files under `dir`, recursively, as `RecursiveIteratorIterator`
 /// with `LEAVES_ONLY` lists them.
 pub fn walk(dir: &str) -> Result<Vec<FoundFile>, Thrown> {
-    let trimmed = dir.trim_end_matches(['/', std::path::MAIN_SEPARATOR]);
+    let trimmed = dir.trim_end_matches(['/', MAIN_SEPARATOR]);
     let root = if trimmed.is_empty() { dir } else { trimmed };
     let mut found = Vec::new();
     walk_into(Path::new(root), &mut found)?;

@@ -15,8 +15,10 @@ use crate::reflection::{RuntimeReflectionProperty, TypedNoDefaultReflectionPrope
 pub struct RuntimeReflectionService;
 
 impl RuntimeReflectionService {
+    /// The PHP class name.
     pub const CLASS: &str = "Doctrine\\Persistence\\Mapping\\RuntimeReflectionService";
 
+    /// `new RuntimeReflectionService()`.
     pub fn new() -> Self {
         Self
     }

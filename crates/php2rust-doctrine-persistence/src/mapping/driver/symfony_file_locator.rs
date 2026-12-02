@@ -68,6 +68,7 @@ impl SymfonyFileLocator {
         self.prefixes.clone()
     }
 
+    /// `setFileExtension($fileExtension)`.
     pub fn set_file_extension(&mut self, file_extension: &str) {
         self.file_extension = Some(file_extension.to_owned());
     }

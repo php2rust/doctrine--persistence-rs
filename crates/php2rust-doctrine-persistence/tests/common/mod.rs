@@ -20,6 +20,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, Once};
+use std::{fmt, fs, ptr};
 
 use php_value::{Key, Object, PhpArray, PhpObject, Thrown, Value};
 use php2rust_doctrine_collections::reflection::RawProperties;
@@ -29,7 +30,7 @@ use php2rust_doctrine_persistence::mapping::{
     ReflectionService, abstract_factory,
 };
 use php2rust_doctrine_persistence::php_reflection::{
-    ClassInfo, MethodInfo, PropertyInfo, ReflectionClass, ReflectionObject, register_class,
+    self, ClassInfo, MethodInfo, PropertyInfo, ReflectionClass, ReflectionObject, register_class,
     register_reflection_object,
 };
 use php2rust_doctrine_persistence::{ObjectManager, ObjectRepository, proxy};
@@ -65,7 +66,7 @@ pub fn mapping_dir() -> String {
 /// `realpath()` of a fixture file under `tests/Mapping`.
 fn fixture_file(relative: &str) -> PathBuf {
     let path = Path::new(&mapping_dir()).join(relative);
-    let canonical = std::fs::canonicalize(&path).unwrap();
+    let canonical = fs::canonicalize(&path).unwrap();
     let text = canonical.to_string_lossy().into_owned();
     match text.strip_prefix(r"\\?\") {
         Some(rest) => PathBuf::from(rest),
@@ -151,6 +152,10 @@ pub fn new_test_object() -> Object {
 
 /// A property of a [`FixtureObject`].
 #[derive(Debug, Clone)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "public and typed are independent, as on the PHP fixture's properties"
+)]
 pub struct FixtureProperty {
     pub name: String,
     pub public: bool,
@@ -282,16 +287,16 @@ impl ReflectionObject for FixtureObject {
 /// `self::assertInstanceOf()` for objects: the object's class is or
 /// extends `class`.
 pub fn is_instance_of(object: &dyn PhpObject, class: &str) -> bool {
-    php2rust_doctrine_persistence::php_reflection::is_a(object.class(), class)
+    php_reflection::is_a(object.class(), class)
 }
 
 /// `$this->expectException($class)` and `expectExceptionMessage()`
 /// (which checks that the message contains the text).
 #[track_caller]
-pub fn assert_thrown<T: std::fmt::Debug>(result: Result<T, Thrown>, class: &str, message: &str) {
+pub fn assert_thrown<T: fmt::Debug>(result: Result<T, Thrown>, class: &str, message: &str) {
     let error = result.expect_err("an exception");
     assert!(
-        php2rust_doctrine_persistence::php_reflection::thrown_is_a(&error, class),
+        php_reflection::thrown_is_a(&error, class),
         "expected {class}, got {error}"
     );
     let text = String::from_utf8_lossy(error.message.as_bytes()).into_owned();
@@ -805,5 +810,5 @@ impl ObjectRepository for StubObjectRepository {
 
 /// `$a === $b` for shared objects.
 pub fn same<T: ?Sized>(a: &Arc<T>, b: &Arc<T>) -> bool {
-    std::ptr::addr_eq(Arc::as_ptr(a), Arc::as_ptr(b))
+    ptr::addr_eq(Arc::as_ptr(a), Arc::as_ptr(b))
 }

@@ -11,13 +11,16 @@ use std::sync::Arc;
 
 use php_value::Thrown;
 
+use crate::manager_registry::Managers;
 use crate::php_reflection::ReflectionClass;
 use crate::{Connection, ConnectionRegistry, ManagerRegistry, ObjectManager, ObjectRepository};
 
 /// A service `getService()` returns: a connection or an object manager.
 #[derive(Clone)]
 pub enum Service {
+    /// A connection (`getConnection()`).
     Connection(Connection),
+    /// An object manager (`getManager()`).
     Manager(Arc<dyn ObjectManager>),
 }
 
@@ -87,6 +90,7 @@ fn invalid_argument(message: String) -> Thrown {
 
 /// `Doctrine\Persistence\AbstractManagerRegistry`.
 pub trait AbstractManagerRegistry: Send + Sync {
+    /// The registry's state: the connection and manager names and the services.
     fn registry_state(&self) -> &ManagerRegistryState;
 
     /// Fetches/creates the given services.
@@ -201,7 +205,7 @@ impl<T: AbstractManagerRegistry> ManagerRegistry for T {
         get_manager(self, name)
     }
 
-    fn get_managers(&self) -> Result<crate::manager_registry::Managers, Thrown> {
+    fn get_managers(&self) -> Result<Managers, Thrown> {
         let mut managers = Vec::new();
         for (name, id) in &self.registry_state().managers {
             managers.push((name.clone(), self.get_service(id)?.into_manager()?));

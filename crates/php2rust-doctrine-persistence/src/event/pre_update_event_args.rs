@@ -21,6 +21,7 @@ pub struct PreUpdateEventArgs {
 }
 
 impl PreUpdateEventArgs {
+    /// `new PreUpdateEventArgs($entity, $objectManager, $changeSet)`.
     pub fn new(
         entity: Object,
         object_manager: Arc<dyn ObjectManager>,
