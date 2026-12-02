@@ -868,7 +868,7 @@ impl ReflectionClass {
         let mut properties = PhpArray::new();
         // PHP lays a parent's properties out before the child's.
         let mut chain = vec![self.clone()];
-        while let Some(parent) = chain.last().and_then(ReflectionClass::get_parent_class) {
+        while let Some(parent) = chain.last().and_then(Self::get_parent_class) {
             if chain.len() > 64 {
                 break;
             }
@@ -896,7 +896,7 @@ impl ReflectionClass {
     }
 
     /// `getParentClass()`: `None` for `false`.
-    pub fn get_parent_class(&self) -> Option<ReflectionClass> {
+    pub fn get_parent_class(&self) -> Option<Self> {
         self.info
             .parent
             .as_deref()
