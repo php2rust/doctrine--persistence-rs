@@ -1,5 +1,6 @@
 //! The part of doctrine/deprecations' `Deprecation` class that the
-//! persistence tests observe (`VerifyDeprecations`):
+//! persistence tests observe (`VerifyDeprecations`).
+//!
 //! `Deprecation::trigger()` counts each triggered deprecation by its link
 //! while tracking is enabled, and otherwise does nothing (the library's
 //! default: no logging, no exception).

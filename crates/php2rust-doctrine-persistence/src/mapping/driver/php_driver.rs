@@ -11,7 +11,8 @@
 //! Upstream: doctrine/persistence src/Mapping/Driver/PHPDriver.php
 
 use std::collections::HashMap;
-use std::sync::{Arc, LazyLock, PoisonError, RwLock};
+use std::ops::Deref;
+use std::sync::{Arc, LazyLock, RwLock};
 
 use php_value::{Thrown, Value};
 
@@ -19,6 +20,7 @@ use crate::deprecations;
 use crate::mapping::ClassMetadata;
 use crate::mapping::driver::{FileDriver, FileDriverImpl, FileDriverLocator, MappingDriver, files};
 use crate::php_reflection::thrown_is_a;
+use crate::poison::IgnorePoison;
 
 /// A closure a mapping file returns: `static function (ClassMetadata
 /// $metadata): void { ... }`.
@@ -48,7 +50,7 @@ pub fn register_mapping_file(path: &str, file: MappingFile) -> bool {
     let Some(real) = files::realpath(path) else {
         return false;
     };
-    let mut table = FILES.write().unwrap_or_else(PoisonError::into_inner);
+    let mut table = FILES.write().ignore_poison();
     if table.contains_key(&real) {
         return false;
     }
@@ -61,7 +63,7 @@ fn include(file: &str, metadata: Option<&dyn ClassMetadata>) -> Result<Included,
     let registered = files::realpath(file).and_then(|real| {
         FILES
             .read()
-            .unwrap_or_else(PoisonError::into_inner)
+            .ignore_poison()
             .get(&real)
             .cloned()
     });
@@ -152,6 +154,7 @@ pub struct PHPDriver {
 }
 
 impl PHPDriver {
+    /// The PHP class name.
     pub const CLASS: &str = "Doctrine\\Persistence\\Mapping\\Driver\\PHPDriver";
 
     /// `new PHPDriver(string|array|FileLocator $locator)`.
@@ -162,7 +165,7 @@ impl PHPDriver {
     }
 }
 
-impl std::ops::Deref for PHPDriver {
+impl Deref for PHPDriver {
     type Target = FileDriver<PHPDriverFiles>;
 
     fn deref(&self) -> &Self::Target {
