@@ -3,14 +3,7 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/Driver/ClassNamesTest.php
 
-#![allow(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    reason = "test helpers; a panic is a test failure"
-)]
-#![allow(non_snake_case)]
-
-mod common;
+use crate::common;
 
 use common::{ENTITY, ENTITY_FIXTURE};
 use php2rust_doctrine_persistence::mapping::driver::{ClassLocator, ClassNames};

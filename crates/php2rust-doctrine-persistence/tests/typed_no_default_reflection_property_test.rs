@@ -3,19 +3,7 @@
 //!
 //! Upstream: doctrine/persistence tests/Reflection/TypedNoDefaultReflectionPropertyTest.php
 
-#![allow(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    reason = "test helpers; a panic is a test failure"
-)]
-#![allow(
-    clippy::doc_markdown,
-    clippy::disallowed_names,
-    reason = "upstream's test, class and field names"
-)]
-#![allow(non_snake_case)]
-
-mod common;
+use crate::common;
 
 use common::{FixtureObject, FixtureProperty};
 use php_value::Value;
