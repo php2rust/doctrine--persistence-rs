@@ -13,6 +13,7 @@ mod file_locator;
 pub mod files;
 mod mapping_driver;
 mod mapping_driver_chain;
+mod php_driver;
 mod static_php_driver;
 mod symfony_file_locator;
 
@@ -25,5 +26,9 @@ pub use file_driver::{FileDriver, FileDriverImpl, FileDriverLocator};
 pub use file_locator::FileLocator;
 pub use mapping_driver::MappingDriver;
 pub use mapping_driver_chain::MappingDriverChain;
+pub use php_driver::{
+    Included, MappingClosure, MappingFile, NOT_RETURNING_A_CLOSURE, PHPDriver, PHPDriverFiles,
+    register_mapping_file,
+};
 pub use static_php_driver::{StaticPHPDriver, StaticPHPDriverPaths};
 pub use symfony_file_locator::SymfonyFileLocator;

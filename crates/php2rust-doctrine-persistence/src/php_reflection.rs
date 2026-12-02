@@ -569,6 +569,10 @@ static CLASSES: LazyLock<RwLock<ClassTable>> = LazyLock::new(|| {
             .internal()
             .implements("Throwable"),
         ClassInfo::class("Error").internal().implements("Throwable"),
+        ClassInfo::class("CompileError").internal().extends("Error"),
+        ClassInfo::class("ParseError")
+            .internal()
+            .extends("CompileError"),
         ClassInfo::class("TypeError").internal().extends("Error"),
         ClassInfo::class("ValueError").internal().extends("Error"),
         ClassInfo::class("AssertionError")
@@ -608,6 +612,20 @@ static CLASSES: LazyLock<RwLock<ClassTable>> = LazyLock::new(|| {
         ClassInfo::interface(format!("{PERSISTENCE}Mapping\\Driver\\MappingDriver")),
         ClassInfo::interface(format!("{PERSISTENCE}Mapping\\Driver\\FileLocator")),
         ClassInfo::interface(format!("{PERSISTENCE}Mapping\\Driver\\ClassLocator")),
+        // `StaticPHPDriver` (`@final since 4.2`): the `ColocatedMappingDriver`
+        // methods it does not override are private (`use ... as private`).
+        ClassInfo::class(format!("{PERSISTENCE}Mapping\\Driver\\StaticPHPDriver"))
+            .implements(format!("{PERSISTENCE}Mapping\\Driver\\MappingDriver"))
+            .method(MethodInfo::new("__construct"))
+            .method(MethodInfo::new("loadMetadataForClass"))
+            .method(MethodInfo::new("isTransient"))
+            .method(MethodInfo::new("getAllClassNames"))
+            .method(MethodInfo::new("addPaths").visibility(Visibility::Private))
+            .method(MethodInfo::new("getPaths").visibility(Visibility::Private))
+            .method(MethodInfo::new("addExcludePaths").visibility(Visibility::Private))
+            .method(MethodInfo::new("getExcludePaths").visibility(Visibility::Private))
+            .method(MethodInfo::new("getFileExtension").visibility(Visibility::Private))
+            .method(MethodInfo::new("setFileExtension").visibility(Visibility::Private)),
         ClassInfo::class(format!("{PERSISTENCE}Mapping\\RuntimeReflectionService"))
             .implements(format!("{PERSISTENCE}Mapping\\ReflectionService")),
     ] {

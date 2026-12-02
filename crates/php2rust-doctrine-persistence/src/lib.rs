@@ -47,6 +47,7 @@ struct ReadmeExample;
 mod abstract_manager_registry;
 pub mod cache;
 mod connection_registry;
+pub mod deprecations;
 pub mod event;
 mod manager_registry;
 pub mod mapping;

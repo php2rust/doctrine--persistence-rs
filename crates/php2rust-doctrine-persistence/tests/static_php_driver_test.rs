@@ -12,6 +12,33 @@ use common::{ENTITY, StubClassMetadata, mapping_dir};
 use php2rust_doctrine_persistence::mapping::driver::{
     ClassNames, MappingDriver, StaticPHPDriver, StaticPHPDriverPaths,
 };
+use php2rust_doctrine_persistence::php_reflection::{self, MethodInfo};
+
+/// `ReflectionClass::getMethods(IS_PUBLIC)` reads the class table, where
+/// `StaticPHPDriver` is declared with the methods PHP's class has. The
+/// Rust type matches it: `new()` and the `MappingDriver` methods are its
+/// only public items.
+#[test]
+fn testPublicApi() {
+    let info = php_reflection::class_info(StaticPHPDriver::CLASS).unwrap();
+    let mut public_methods: Vec<&str> = info
+        .methods()
+        .iter()
+        .filter(|m| m.is_public())
+        .map(MethodInfo::name)
+        .collect();
+    public_methods.sort_unstable();
+
+    assert_eq!(
+        vec![
+            "__construct",
+            "getAllClassNames",
+            "isTransient",
+            "loadMetadataForClass",
+        ],
+        public_methods
+    );
+}
 
 use crate::common;
 
