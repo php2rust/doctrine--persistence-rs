@@ -569,6 +569,10 @@ static CLASSES: LazyLock<RwLock<ClassTable>> = LazyLock::new(|| {
             .internal()
             .implements("Throwable"),
         ClassInfo::class("Error").internal().implements("Throwable"),
+        ClassInfo::class("CompileError").internal().extends("Error"),
+        ClassInfo::class("ParseError")
+            .internal()
+            .extends("CompileError"),
         ClassInfo::class("TypeError").internal().extends("Error"),
         ClassInfo::class("ValueError").internal().extends("Error"),
         ClassInfo::class("AssertionError")

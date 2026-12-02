@@ -19,6 +19,7 @@ crates/php2rust-doctrine-persistence/src/mapping/driver/file_driver.rs	doctrine/
 crates/php2rust-doctrine-persistence/src/mapping/driver/file_locator.rs	doctrine/persistence	src/Mapping/Driver/FileLocator.php	d8293831c5b99449b2f63eb1e1bbdc202118daa6
 crates/php2rust-doctrine-persistence/src/mapping/driver/mapping_driver.rs	doctrine/persistence	src/Mapping/Driver/MappingDriver.php	d8293831c5b99449b2f63eb1e1bbdc202118daa6
 crates/php2rust-doctrine-persistence/src/mapping/driver/mapping_driver_chain.rs	doctrine/persistence	src/Mapping/Driver/MappingDriverChain.php	d8293831c5b99449b2f63eb1e1bbdc202118daa6
+crates/php2rust-doctrine-persistence/src/mapping/driver/php_driver.rs	doctrine/persistence	src/Mapping/Driver/PHPDriver.php	d8293831c5b99449b2f63eb1e1bbdc202118daa6
 crates/php2rust-doctrine-persistence/src/mapping/driver/static_php_driver.rs	doctrine/persistence	src/Mapping/Driver/StaticPHPDriver.php	d8293831c5b99449b2f63eb1e1bbdc202118daa6
 crates/php2rust-doctrine-persistence/src/mapping/driver/symfony_file_locator.rs	doctrine/persistence	src/Mapping/Driver/SymfonyFileLocator.php	d8293831c5b99449b2f63eb1e1bbdc202118daa6
 crates/php2rust-doctrine-persistence/src/mapping/mapping_exception.rs	doctrine/persistence	src/Mapping/MappingException.php	d8293831c5b99449b2f63eb1e1bbdc202118daa6
@@ -55,6 +56,7 @@ crates/php2rust-doctrine-persistence/tests/file_class_locator_test.rs	doctrine/p
 crates/php2rust-doctrine-persistence/tests/file_driver_test.rs	doctrine/persistence	tests/Mapping/FileDriverTest.php	d8293831c5b99449b2f63eb1e1bbdc202118daa6
 crates/php2rust-doctrine-persistence/tests/manager_registry_test.rs	doctrine/persistence	tests/ManagerRegistryTest.php	d8293831c5b99449b2f63eb1e1bbdc202118daa6
 crates/php2rust-doctrine-persistence/tests/object_manager_decorator_test.rs	doctrine/persistence	tests/ObjectManagerDecoratorTest.php	d8293831c5b99449b2f63eb1e1bbdc202118daa6
+crates/php2rust-doctrine-persistence/tests/php_driver_test.rs	doctrine/persistence	tests/Mapping/PHPDriverTest.php	d8293831c5b99449b2f63eb1e1bbdc202118daa6
 crates/php2rust-doctrine-persistence/tests/pre_update_event_args_test.rs	doctrine/persistence	tests/Event/PreUpdateEventArgsTest.php	d8293831c5b99449b2f63eb1e1bbdc202118daa6
 crates/php2rust-doctrine-persistence/tests/runtime_reflection_property_test.rs	doctrine/persistence	tests/RuntimeReflectionPropertyTest.php	d8293831c5b99449b2f63eb1e1bbdc202118daa6
 crates/php2rust-doctrine-persistence/tests/runtime_reflection_service_test.rs	doctrine/persistence	tests/Mapping/RuntimeReflectionServiceTest.php	d8293831c5b99449b2f63eb1e1bbdc202118daa6

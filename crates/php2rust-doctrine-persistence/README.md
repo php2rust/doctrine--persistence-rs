@@ -47,17 +47,12 @@ with the public defaults).
 | `DefaultFileLocator` and `SymfonyFileLocator` (prefixes, separators, `getAllClassNames()`, `fileExists()`, `findMappingFile()` texts) | `Mapping/Driver/DefaultFileLocator.php`, `Mapping/Driver/SymfonyFileLocator.php`, `Mapping/Driver/FileLocator.php` | DefaultFileLocatorTest (8), SymfonyFileLocatorTest (13) |
 | `FileDriver` with its class cache, global basename and locator; the implementation's `loadMappingFile()` | `Mapping/Driver/FileDriver.php` | FileDriverTest (11) |
 | `ClassNames`, `FileClassLocator` (classes declared in the matched files), `ColocatedMappingDriver` (paths, exclusions, file extension, transient classes) | `Mapping/Driver/ClassLocator.php`, `Mapping/Driver/ClassNames.php`, `Mapping/Driver/FileClassLocator.php`, `Mapping/Driver/ColocatedMappingDriver.php` | ClassNamesTest (1), FileClassLocatorTest (7), ColocatedMappingDriverTest (6) |
-| `StaticPHPDriver`: `loadMetadata()` calls the class's static `loadMetadata`, class names from paths or a class locator | `Mapping/Driver/StaticPHPDriver.php` | StaticPHPDriverTest (3) |
-
-Not ported: `PHPDriver` (it includes PHP mapping files at runtime).
+| `StaticPHPDriver`: `loadMetadata()` calls the class's static `loadMetadata`, class names from paths or a class locator; its public methods in the class table are PHP's four | `Mapping/Driver/StaticPHPDriver.php` | StaticPHPDriverTest (4) |
+| `PHPDriver`: a `FileDriver` with the `.php` extension; a mapping file that returns a closure is called with the metadata; otherwise `Error` (not `CompileError`) from the first include falls back to the legacy include with `$metadata` in scope and triggers the `pull/450` deprecation; errors from the closure propagate. What including a file does is declared with `register_mapping_file()` | `Mapping/Driver/PHPDriver.php` | PHPDriverTest (4, with both `TestWith` rows); port tests for `CompileError`, `Exception` and the double include |
 
 Pending upstream tests:
 
-- PHPDriverTest (4): `PHPDriver` is not ported.
-- FileClassLocatorTest::testCreateFromSymfonyFinder: needs symfony/finder.
 - FileClassLocatorTest::testWithPharFiles: needs Phar archives.
-- StaticPHPDriverTest::testPublicApi: it lists the class's public methods
-  with `ReflectionClass::getMethods()`; a Rust type has no such list.
 
 Not reproduced, and so not claimed:
 
@@ -76,3 +71,11 @@ Not reproduced, and so not claimed:
 - The PSR-6 cache (`cache::ArrayCachePool`) keeps shared values, not
   serialized copies.
 - Paths are strings; `realpath()` follows the platform.
+- `PHPDriver` runs no PHP: a mapping file is found by its `realpath()` in
+  the `register_mapping_file()` table. Including a file that is not
+  registered throws a `LogicException` whose text is the port's.
+  `loadMappingFile()` outside `loadMetadataForClass()` (a global basename,
+  `getElement()`) always throws PHP's uninitialized typed property
+  `Error`; PHP would reuse the metadata of the last call.
+- Deprecations (`deprecations`) are counted per thread, while tracking is
+  enabled, and their messages are not kept.

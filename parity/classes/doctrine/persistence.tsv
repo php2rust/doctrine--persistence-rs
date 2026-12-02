@@ -19,7 +19,7 @@ src/Mapping/Driver/FileDriver.php	FileDriver	93	ported	crates/php2rust-doctrine-
 src/Mapping/Driver/FileLocator.php	FileLocator	10	ported	crates/php2rust-doctrine-persistence/src/mapping/driver/file_locator.rs
 src/Mapping/Driver/MappingDriver.php	MappingDriver	9	ported	crates/php2rust-doctrine-persistence/src/mapping/driver/mapping_driver.rs
 src/Mapping/Driver/MappingDriverChain.php	MappingDriverChain	77	ported	crates/php2rust-doctrine-persistence/src/mapping/driver/mapping_driver_chain.rs
-src/Mapping/Driver/PHPDriver.php	PHPDriver	46	pending	
+src/Mapping/Driver/PHPDriver.php	PHPDriver	46	ported	crates/php2rust-doctrine-persistence/src/mapping/driver/php_driver.rs
 src/Mapping/Driver/StaticPHPDriver.php	StaticPHPDriver	31	ported	crates/php2rust-doctrine-persistence/src/mapping/driver/static_php_driver.rs
 src/Mapping/Driver/SymfonyFileLocator.php	SymfonyFileLocator	144	ported	crates/php2rust-doctrine-persistence/src/mapping/driver/symfony_file_locator.rs
 src/Mapping/MappingException.php	MappingException	61	ported	crates/php2rust-doctrine-persistence/src/mapping/mapping_exception.rs
