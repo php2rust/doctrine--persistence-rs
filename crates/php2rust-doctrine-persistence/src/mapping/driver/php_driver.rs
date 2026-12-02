@@ -60,13 +60,8 @@ pub fn register_mapping_file(path: &str, file: MappingFile) -> bool {
 
 /// `include $file`, with `$metadata` in scope.
 fn include(file: &str, metadata: Option<&dyn ClassMetadata>) -> Result<Included, Thrown> {
-    let registered = files::realpath(file).and_then(|real| {
-        FILES
-            .read()
-            .ignore_poison()
-            .get(&real)
-            .cloned()
-    });
+    let registered =
+        files::realpath(file).and_then(|real| FILES.read().ignore_poison().get(&real).cloned());
     match registered {
         Some(include) => include(metadata),
         // The port's text: PHP would run the file's code.
