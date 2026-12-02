@@ -34,7 +34,7 @@ impl PreUpdateEventArgs {
     }
 
     /// The parent class's arguments.
-    pub fn lifecycle(&self) -> &LifecycleEventArgs {
+    pub const fn lifecycle(&self) -> &LifecycleEventArgs {
         &self.lifecycle
     }
 

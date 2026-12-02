@@ -33,7 +33,7 @@ impl RuntimeReflectionProperty {
     }
 
     /// The parent class.
-    pub fn reflection_property(&self) -> &ReflectionProperty {
+    pub const fn reflection_property(&self) -> &ReflectionProperty {
         &self.property
     }
 

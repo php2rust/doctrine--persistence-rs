@@ -101,7 +101,7 @@ impl PropertyType {
     }
 
     /// `ReflectionType::allowsNull()`.
-    pub fn allows_null(&self) -> bool {
+    pub const fn allows_null(&self) -> bool {
         self.allows_null
     }
 }
@@ -151,26 +151,26 @@ impl PropertyInfo {
 
     /// Sets the visibility.
     #[must_use]
-    pub fn visibility(mut self, visibility: Visibility) -> Self {
+    pub const fn visibility(mut self, visibility: Visibility) -> Self {
         self.visibility = visibility;
         self
     }
 
     /// `protected`.
     #[must_use]
-    pub fn protected(self) -> Self {
+    pub const fn protected(self) -> Self {
         self.visibility(Visibility::Protected)
     }
 
     /// `private`.
     #[must_use]
-    pub fn private(self) -> Self {
+    pub const fn private(self) -> Self {
         self.visibility(Visibility::Private)
     }
 
     /// `static`.
     #[must_use]
-    pub fn static_property(mut self) -> Self {
+    pub const fn static_property(mut self) -> Self {
         self.is_static = true;
         self
     }
@@ -252,26 +252,26 @@ impl MethodInfo {
 
     /// Sets `ReflectionMethod::getNumberOfRequiredParameters()`.
     #[must_use]
-    pub fn required_parameters(mut self, count: usize) -> Self {
+    pub const fn required_parameters(mut self, count: usize) -> Self {
         self.required_parameters = count;
         self
     }
 
     /// `ReflectionMethod::getNumberOfRequiredParameters()`.
-    pub fn get_number_of_required_parameters(&self) -> usize {
+    pub const fn get_number_of_required_parameters(&self) -> usize {
         self.required_parameters
     }
 
     /// Sets the visibility.
     #[must_use]
-    pub fn visibility(mut self, visibility: Visibility) -> Self {
+    pub const fn visibility(mut self, visibility: Visibility) -> Self {
         self.visibility = visibility;
         self
     }
 
     /// `static`.
     #[must_use]
-    pub fn static_method(mut self) -> Self {
+    pub const fn static_method(mut self) -> Self {
         self.is_static = true;
         self
     }
@@ -287,7 +287,7 @@ impl MethodInfo {
     }
 
     /// `ReflectionMethod::isStatic()`.
-    pub fn is_static(&self) -> bool {
+    pub const fn is_static(&self) -> bool {
         self.is_static
     }
 }
@@ -442,14 +442,14 @@ impl ClassInfo {
 
     /// `abstract class Name {}`.
     #[must_use]
-    pub fn abstract_class(mut self) -> Self {
+    pub const fn abstract_class(mut self) -> Self {
         self.is_abstract = true;
         self
     }
 
     /// `final class Name {}`.
     #[must_use]
-    pub fn final_class(mut self) -> Self {
+    pub const fn final_class(mut self) -> Self {
         self.is_final = true;
         self
     }
@@ -457,7 +457,7 @@ impl ClassInfo {
     /// A class PHP itself (or an extension) declares
     /// (`ReflectionClass::isInternal()`).
     #[must_use]
-    pub fn internal(mut self) -> Self {
+    pub const fn internal(mut self) -> Self {
         self.is_internal = true;
         self
     }
@@ -478,22 +478,22 @@ impl ClassInfo {
     }
 
     /// `ReflectionClass::isAbstract()`.
-    pub fn is_abstract(&self) -> bool {
+    pub const fn is_abstract(&self) -> bool {
         self.is_abstract
     }
 
     /// `ReflectionClass::isFinal()`.
-    pub fn is_final(&self) -> bool {
+    pub const fn is_final(&self) -> bool {
         self.is_final
     }
 
     /// `ReflectionClass::isInternal()`.
-    pub fn is_internal(&self) -> bool {
+    pub const fn is_internal(&self) -> bool {
         self.is_internal
     }
 
     /// What the name declares: a class, an interface, a trait or an enum.
-    pub fn kind(&self) -> ClassKind {
+    pub const fn kind(&self) -> ClassKind {
         self.kind
     }
 
@@ -503,12 +503,12 @@ impl ClassInfo {
     }
 
     /// `ReflectionClass::isAnonymous()`.
-    pub fn is_anonymous(&self) -> bool {
+    pub const fn is_anonymous(&self) -> bool {
         self.anonymous
     }
 
     /// `ReflectionClass::getFileName()`: `None` for `false`.
-    pub fn file_name(&self) -> Option<&PathBuf> {
+    pub const fn file_name(&self) -> Option<&PathBuf> {
         self.file_name.as_ref()
     }
 
@@ -1173,7 +1173,7 @@ impl ReflectionProperty {
     }
 
     /// The declaration this reflects.
-    pub fn info(&self) -> &PropertyInfo {
+    pub const fn info(&self) -> &PropertyInfo {
         &self.info
     }
 
@@ -1185,17 +1185,17 @@ impl ReflectionProperty {
     }
 
     /// `getType()`.
-    pub fn get_type(&self) -> Option<&PropertyType> {
+    pub const fn get_type(&self) -> Option<&PropertyType> {
         self.info.ty.as_ref()
     }
 
     /// `hasType()`.
-    pub fn has_type(&self) -> bool {
+    pub const fn has_type(&self) -> bool {
         self.info.ty.is_some()
     }
 
     /// `getModifiers()`.
-    pub fn get_modifiers(&self) -> i64 {
+    pub const fn get_modifiers(&self) -> i64 {
         let visibility = match self.info.visibility {
             Visibility::Public => IS_PUBLIC,
             Visibility::Protected => IS_PROTECTED,
@@ -1226,12 +1226,12 @@ impl ReflectionProperty {
     }
 
     /// `isStatic()`.
-    pub fn is_static(&self) -> bool {
+    pub const fn is_static(&self) -> bool {
         self.info.is_static
     }
 
     /// `isReadOnly()`.
-    pub fn is_readonly(&self) -> bool {
+    pub const fn is_readonly(&self) -> bool {
         self.info.is_readonly
     }
 
@@ -1246,7 +1246,7 @@ impl ReflectionProperty {
     }
 
     /// `hasDefaultValue()`.
-    pub fn has_default_value(&self) -> bool {
+    pub const fn has_default_value(&self) -> bool {
         self.info.default.is_some()
     }
 

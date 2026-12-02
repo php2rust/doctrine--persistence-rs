@@ -183,12 +183,12 @@ impl FixtureProperty {
         }
     }
 
-    pub fn protected(mut self) -> Self {
+    pub const fn protected(mut self) -> Self {
         self.public = false;
         self
     }
 
-    pub fn private(self) -> Self {
+    pub const fn private(self) -> Self {
         self.protected()
     }
 }
