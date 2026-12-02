@@ -4,12 +4,13 @@
 //! Upstream: doctrine/persistence src/Mapping/Driver/MappingDriverChain.php
 
 use std::collections::HashSet;
-use std::sync::{Arc, PoisonError, RwLock};
+use std::sync::{Arc, RwLock};
 
 use php_value::Thrown;
 
 use crate::mapping::driver::MappingDriver;
 use crate::mapping::{ClassMetadata, mapping_exception};
+use crate::poison::IgnorePoison;
 
 /// `Doctrine\Persistence\Mapping\Driver\MappingDriverChain`.
 #[derive(Default)]
@@ -21,29 +22,24 @@ pub struct MappingDriverChain {
 }
 
 impl MappingDriverChain {
+    /// An empty chain, without a default driver.
     pub fn new() -> Self {
         Self::default()
     }
 
     /// Gets the default driver.
     pub fn get_default_driver(&self) -> Option<Arc<dyn MappingDriver>> {
-        self.default_driver
-            .read()
-            .unwrap_or_else(PoisonError::into_inner)
-            .clone()
+        self.default_driver.read().ignore_poison().clone()
     }
 
     /// Set the default driver.
     pub fn set_default_driver(&self, driver: Arc<dyn MappingDriver>) {
-        *self
-            .default_driver
-            .write()
-            .unwrap_or_else(PoisonError::into_inner) = Some(driver);
+        *self.default_driver.write().ignore_poison() = Some(driver);
     }
 
     /// Adds a nested driver.
     pub fn add_driver(&self, nested_driver: Arc<dyn MappingDriver>, namespace: &str) {
-        let mut drivers = self.drivers.write().unwrap_or_else(PoisonError::into_inner);
+        let mut drivers = self.drivers.write().ignore_poison();
         match drivers.iter_mut().find(|(ns, _)| ns == namespace) {
             Some(entry) => entry.1 = nested_driver,
             None => drivers.push((namespace.to_owned(), nested_driver)),
@@ -52,10 +48,7 @@ impl MappingDriverChain {
 
     /// Gets the array of nested drivers, by namespace.
     pub fn get_drivers(&self) -> Vec<(String, Arc<dyn MappingDriver>)> {
-        self.drivers
-            .read()
-            .unwrap_or_else(PoisonError::into_inner)
-            .clone()
+        self.drivers.read().ignore_poison().clone()
     }
 
     fn driver_for(&self, class_name: &str) -> Option<Arc<dyn MappingDriver>> {

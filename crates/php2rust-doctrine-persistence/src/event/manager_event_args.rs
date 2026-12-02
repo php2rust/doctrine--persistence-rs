@@ -14,6 +14,7 @@ pub struct ManagerEventArgs {
 }
 
 impl ManagerEventArgs {
+    /// `new ManagerEventArgs($objectManager)`.
     pub fn new(object_manager: Arc<dyn ObjectManager>) -> Self {
         Self { object_manager }
     }

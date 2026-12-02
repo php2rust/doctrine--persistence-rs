@@ -5,8 +5,6 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/AbstractClassMetadataFactoryTest.php
 
-use crate::common;
-
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
@@ -17,6 +15,8 @@ use php2rust_doctrine_persistence::mapping::{
     AbstractClassMetadataFactory, ClassMetadataFactoryState, ReflectionService, mapping_exception,
 };
 use php2rust_doctrine_persistence::php_reflection::{ClassInfo, register_class};
+
+use crate::common;
 
 const SOME_GRAND_PARENT_ENTITY: &str =
     "Doctrine\\Tests\\Persistence\\Mapping\\SomeGrandParentEntity";

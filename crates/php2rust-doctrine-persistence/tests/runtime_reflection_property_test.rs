@@ -5,8 +5,6 @@
 //!
 //! Upstream: doctrine/persistence tests/RuntimeReflectionPropertyTest.php
 
-use crate::common;
-
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
@@ -19,6 +17,8 @@ use php2rust_doctrine_persistence::php_reflection::{
 };
 use php2rust_doctrine_persistence::reflection::RuntimeReflectionProperty;
 use php2rust_doctrine_persistence::{Proxy, proxy};
+
+use crate::common;
 
 const TEST_CLASS: &str = "Doctrine\\Tests\\Persistence\\RuntimeReflectionPropertyTestClass";
 const PROXY_MOCK: &str = "Doctrine\\Tests\\Persistence\\RuntimeReflectionPropertyTestProxyMock";

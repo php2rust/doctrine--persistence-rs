@@ -13,13 +13,13 @@
 //!
 //! Upstream: doctrine/persistence src/Mapping/Driver/FileDriver.php
 
-use std::sync::{Arc, Mutex, PoisonError, RwLock};
+use std::sync::{Arc, Mutex, RwLock};
 
 use php_value::Thrown;
 
-use crate::mapping::driver::files;
-use crate::mapping::driver::{DefaultFileLocator, FileLocator, MappingDriver};
+use crate::mapping::driver::{DefaultFileLocator, FileLocator, MappingDriver, files};
 use crate::mapping::{ClassMetadata, mapping_exception};
+use crate::poison::IgnorePoison;
 
 /// The abstract methods of `FileDriver`.
 pub trait FileDriverImpl: Send + Sync + Sized + 'static {
@@ -42,7 +42,9 @@ pub trait FileDriverImpl: Send + Sync + Sized + 'static {
 /// Where the driver's mapping files are: a locator, or paths for a
 /// [`DefaultFileLocator`].
 pub enum FileDriverLocator {
+    /// A `FileLocator`.
     Locator(Arc<dyn FileLocator>),
+    /// Paths for a [`DefaultFileLocator`].
     Paths(Vec<String>),
 }
 
@@ -111,20 +113,12 @@ impl<T: FileDriverImpl> FileDriver<T> {
 
     /// Sets the global basename.
     pub fn set_global_basename(&self, file: &str) {
-        file.clone_into(
-            &mut self
-                .global_basename
-                .write()
-                .unwrap_or_else(PoisonError::into_inner),
-        );
+        file.clone_into(&mut self.global_basename.write().ignore_poison());
     }
 
     /// Retrieves the global basename.
     pub fn get_global_basename(&self) -> String {
-        self.global_basename
-            .read()
-            .unwrap_or_else(PoisonError::into_inner)
-            .clone()
+        self.global_basename.read().ignore_poison().clone()
     }
 
     /// Gets the element of schema meta data for the class from the mapping
@@ -153,10 +147,7 @@ impl<T: FileDriverImpl> FileDriver<T> {
             ));
         };
 
-        let mut cache = self
-            .class_cache
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner);
+        let mut cache = self.class_cache.lock().ignore_poison();
         upsert(
             cache.get_or_insert_with(Vec::new),
             class_name.to_owned(),
@@ -169,7 +160,7 @@ impl<T: FileDriverImpl> FileDriver<T> {
     fn cached(&self, class_name: &str) -> Option<T::Element> {
         self.class_cache
             .lock()
-            .unwrap_or_else(PoisonError::into_inner)
+            .ignore_poison()
             .as_ref()?
             .iter()
             .find(|(name, _)| name == class_name)
@@ -177,11 +168,7 @@ impl<T: FileDriverImpl> FileDriver<T> {
     }
 
     fn ensure_initialized(&self) -> Result<(), Thrown> {
-        let initialized = self
-            .class_cache
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .is_some();
+        let initialized = self.class_cache.lock().ignore_poison().is_some();
         if !initialized {
             self.initialize()?;
         }
@@ -214,21 +201,18 @@ impl<T: FileDriverImpl> FileDriver<T> {
                 }
             }
         }
-        *self
-            .class_cache
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner) = Some(class_cache);
+        *self.class_cache.lock().ignore_poison() = Some(class_cache);
         Ok(())
     }
 
     /// Retrieves the locator used to discover mapping files by className.
     pub fn get_locator(&self) -> Arc<dyn FileLocator> {
-        Arc::clone(&self.locator.read().unwrap_or_else(PoisonError::into_inner))
+        Arc::clone(&self.locator.read().ignore_poison())
     }
 
     /// Sets the locator used to discover mapping files by className.
     pub fn set_locator(&self, locator: Arc<dyn FileLocator>) {
-        *self.locator.write().unwrap_or_else(PoisonError::into_inner) = locator;
+        *self.locator.write().ignore_poison() = locator;
     }
 }
 
@@ -258,7 +242,7 @@ impl<T: FileDriverImpl> MappingDriver for FileDriver<T> {
         let keys: Vec<String> = self
             .class_cache
             .lock()
-            .unwrap_or_else(PoisonError::into_inner)
+            .ignore_poison()
             .as_ref()
             .map_or_default(|cache| cache.iter().map(|(name, _)| name.clone()).collect());
 

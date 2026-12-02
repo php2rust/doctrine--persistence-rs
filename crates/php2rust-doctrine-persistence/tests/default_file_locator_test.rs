@@ -4,13 +4,14 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/DefaultFileLocatorTest.php
 
-use crate::common;
-
 use std::path::MAIN_SEPARATOR_STR as DIRECTORY_SEPARATOR;
+use std::slice;
 
 use common::{assert_thrown, mapping_dir};
 use php2rust_doctrine_persistence::mapping::driver::{DefaultFileLocator, FileLocator};
 use php2rust_doctrine_persistence::mapping::mapping_exception;
+
+use crate::common;
 
 fn files() -> String {
     format!("{}/_files", mapping_dir())
@@ -26,7 +27,7 @@ fn testGetPaths() {
     let path = files();
 
     let locator = DefaultFileLocator::new([path.clone()], None);
-    assert_eq!(std::slice::from_ref(&path), &*locator.get_paths());
+    assert_eq!(slice::from_ref(&path), &*locator.get_paths());
 
     let locator = DefaultFileLocator::new([path.clone()], None);
     assert_eq!([path], *locator.get_paths());
@@ -99,7 +100,7 @@ fn testGetAllClassNamesNonMatchingFileExtension() {
     let locator = DefaultFileLocator::new([path], Some(".xml"));
     assert_eq!(
         locator.get_all_class_names("global").unwrap(),
-        [] as [std::string::String; 0]
+        [] as [String; 0]
     );
 }
 

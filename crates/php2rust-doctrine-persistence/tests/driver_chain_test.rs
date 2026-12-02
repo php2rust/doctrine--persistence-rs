@@ -4,8 +4,6 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/DriverChainTest.php
 
-use crate::common;
-
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
@@ -13,6 +11,8 @@ use common::{MANAGER, MODEL, MockMappingDriver, StubClassMetadata, assert_thrown
 use php2rust_doctrine_persistence::mapping::driver::{MappingDriver, MappingDriverChain};
 use php2rust_doctrine_persistence::mapping::mapping_exception;
 use php2rust_doctrine_persistence::php_reflection::{ClassInfo, register_class};
+
+use crate::common;
 
 const DRIVER_CHAIN_ENTITY: &str = "Doctrine\\Tests\\Persistence\\Mapping\\DriverChainEntity";
 

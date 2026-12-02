@@ -5,8 +5,6 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/FileDriverTest.php
 
-use crate::common;
-
 use std::sync::{Arc, Mutex};
 
 use common::{
@@ -17,6 +15,8 @@ use php2rust_doctrine_persistence::mapping::ClassMetadata;
 use php2rust_doctrine_persistence::mapping::driver::{
     FileDriver, FileDriverImpl, FileLocator, MappingDriver,
 };
+
+use crate::common;
 
 const STD_CLASS: &str = "stdClass";
 

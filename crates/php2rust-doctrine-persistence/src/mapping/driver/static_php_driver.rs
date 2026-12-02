@@ -21,13 +21,17 @@ pub struct StaticPHPDriver {
 
 /// The constructor's argument: paths or a class locator.
 pub enum StaticPHPDriverPaths {
+    /// Paths to look for classes in.
     Paths(Vec<String>),
+    /// A `ClassLocator`.
     Locator(Arc<dyn ClassLocator>),
 }
 
 impl StaticPHPDriver {
+    /// The PHP class name.
     pub const CLASS: &str = "Doctrine\\Persistence\\Mapping\\Driver\\StaticPHPDriver";
 
+    /// `new StaticPHPDriver($paths)`.
     pub fn new(paths: StaticPHPDriverPaths) -> Self {
         let colocated = ColocatedMappingDriver::new(Self::CLASS);
         match paths {

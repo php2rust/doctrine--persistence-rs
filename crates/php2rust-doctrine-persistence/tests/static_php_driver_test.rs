@@ -5,8 +5,6 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/StaticPHPDriverTest.php
 
-use crate::common;
-
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
@@ -14,6 +12,8 @@ use common::{ENTITY, StubClassMetadata, mapping_dir};
 use php2rust_doctrine_persistence::mapping::driver::{
     ClassNames, MappingDriver, StaticPHPDriver, StaticPHPDriverPaths,
 };
+
+use crate::common;
 
 #[test]
 fn testLoadMetadata() {

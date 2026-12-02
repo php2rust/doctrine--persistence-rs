@@ -55,6 +55,7 @@ mod object_manager;
 mod object_manager_decorator;
 mod object_repository;
 pub mod php_reflection;
+mod poison;
 mod property_changed_listener;
 pub mod proxy;
 pub mod reflection;

@@ -27,14 +27,16 @@ use std::any::{Any, TypeId};
 use std::collections::HashMap;
 use std::fmt;
 use std::path::PathBuf;
-use std::sync::{Arc, LazyLock, PoisonError, RwLock};
+use std::sync::{Arc, LazyLock, RwLock};
 
 use php_value::object::{GenericObject, StdClass};
 use php_value::{Key, Object, PhpArray, PhpObject, Thrown, Value};
 use php2rust_doctrine_collections::reflection::{RawProperties, register_raw_properties};
 
 use crate::mapping::ClassMetadata;
+use crate::poison::IgnorePoison;
 use crate::proxy::Proxy;
+use crate::reflection::RuntimeReflectionProperty;
 
 /// `ReflectionProperty::IS_PUBLIC`.
 pub const IS_PUBLIC: i64 = 1;
@@ -50,19 +52,26 @@ pub const IS_READONLY: i64 = 128;
 /// A member's visibility.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Visibility {
+    /// `public`.
     #[default]
     Public,
+    /// `protected`.
     Protected,
+    /// `private`.
     Private,
 }
 
 /// What a declared name is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum ClassKind {
+    /// A class.
     #[default]
     Class,
+    /// An interface.
     Interface,
+    /// A trait.
     Trait,
+    /// An enum.
     Enum,
 }
 
@@ -76,6 +85,7 @@ pub struct PropertyType {
 }
 
 impl PropertyType {
+    /// A type by name, and whether it allows `null`.
     pub fn new(name: impl Into<String>, allows_null: bool) -> Self {
         Self {
             name: name.into(),
@@ -96,6 +106,10 @@ impl PropertyType {
 
 /// A declared property.
 #[derive(Debug, Clone, PartialEq)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "`static` and `readonly` are independent PHP modifiers, read by `ReflectionProperty::isStatic()` and `isReadOnly()`"
+)]
 pub struct PropertyInfo {
     name: String,
     visibility: Visibility,
@@ -133,28 +147,33 @@ impl PropertyInfo {
         }
     }
 
+    /// Sets the visibility.
     #[must_use]
     pub fn visibility(mut self, visibility: Visibility) -> Self {
         self.visibility = visibility;
         self
     }
 
+    /// `protected`.
     #[must_use]
     pub fn protected(self) -> Self {
         self.visibility(Visibility::Protected)
     }
 
+    /// `private`.
     #[must_use]
     pub fn private(self) -> Self {
         self.visibility(Visibility::Private)
     }
 
+    /// `static`.
     #[must_use]
     pub fn static_property(mut self) -> Self {
         self.is_static = true;
         self
     }
 
+    /// `readonly`.
     #[must_use]
     pub fn readonly(mut self) -> Self {
         self.is_readonly = true;
@@ -178,6 +197,7 @@ impl PropertyInfo {
         self
     }
 
+    /// The doc comment (`getDocComment()`).
     #[must_use]
     pub fn doc_comment(mut self, comment: impl Into<String>) -> Self {
         self.doc_comment = Some(comment.into());
@@ -191,6 +211,7 @@ impl PropertyInfo {
         self
     }
 
+    /// The property's name.
     pub fn name(&self) -> &str {
         &self.name
     }
@@ -238,18 +259,21 @@ impl MethodInfo {
         self.required_parameters
     }
 
+    /// Sets the visibility.
     #[must_use]
     pub fn visibility(mut self, visibility: Visibility) -> Self {
         self.visibility = visibility;
         self
     }
 
+    /// `static`.
     #[must_use]
     pub fn static_method(mut self) -> Self {
         self.is_static = true;
         self
     }
 
+    /// The method's name.
     pub fn name(&self) -> &str {
         &self.name
     }
@@ -368,12 +392,14 @@ impl ClassInfo {
         }
     }
 
+    /// The parent class (`extends`).
     #[must_use]
     pub fn extends(mut self, parent: impl Into<String>) -> Self {
         self.parent = Some(parent.into());
         self
     }
 
+    /// An implemented interface (`implements`).
     #[must_use]
     pub fn implements(mut self, interface: impl Into<String>) -> Self {
         self.interfaces.push(interface.into());
@@ -388,12 +414,14 @@ impl ClassInfo {
         self
     }
 
+    /// A declared property.
     #[must_use]
     pub fn property(mut self, property: PropertyInfo) -> Self {
         self.properties.push(property);
         self
     }
 
+    /// A declared method.
     #[must_use]
     pub fn method(mut self, method: MethodInfo) -> Self {
         self.methods.push(method);
@@ -441,42 +469,52 @@ impl ClassInfo {
         self
     }
 
+    /// The class name.
     pub fn name(&self) -> &str {
         &self.name
     }
 
+    /// `ReflectionClass::isAbstract()`.
     pub fn is_abstract(&self) -> bool {
         self.is_abstract
     }
 
+    /// `ReflectionClass::isFinal()`.
     pub fn is_final(&self) -> bool {
         self.is_final
     }
 
+    /// `ReflectionClass::isInternal()`.
     pub fn is_internal(&self) -> bool {
         self.is_internal
     }
 
+    /// What the name declares: a class, an interface, a trait or an enum.
     pub fn kind(&self) -> ClassKind {
         self.kind
     }
 
+    /// The parent class's name.
     pub fn parent(&self) -> Option<&str> {
         self.parent.as_deref()
     }
 
+    /// `ReflectionClass::isAnonymous()`.
     pub fn is_anonymous(&self) -> bool {
         self.anonymous
     }
 
+    /// `ReflectionClass::getFileName()`: `None` for `false`.
     pub fn file_name(&self) -> Option<&PathBuf> {
         self.file_name.as_ref()
     }
 
+    /// The declared properties.
     pub fn properties(&self) -> &[PropertyInfo] {
         &self.properties
     }
 
+    /// The declared methods.
     pub fn methods(&self) -> &[MethodInfo] {
         &self.methods
     }
@@ -578,10 +616,7 @@ static CLASSES: LazyLock<RwLock<ClassTable>> = LazyLock::new(|| {
 /// Declares a class. A class that exists already stays as it is (PHP
 /// cannot redeclare one); the result says whether this declared it.
 pub fn register_class(info: ClassInfo) -> bool {
-    CLASSES
-        .write()
-        .unwrap_or_else(PoisonError::into_inner)
-        .add(info)
+    CLASSES.write().ignore_poison().add(info)
 }
 
 /// The declared class, interface, trait or enum `name` (without case, as
@@ -589,7 +624,7 @@ pub fn register_class(info: ClassInfo) -> bool {
 pub fn class_info(name: &str) -> Option<Arc<ClassInfo>> {
     CLASSES
         .read()
-        .unwrap_or_else(PoisonError::into_inner)
+        .ignore_poison()
         .by_name
         .get(&name.to_ascii_lowercase())
         .cloned()
@@ -598,11 +633,7 @@ pub fn class_info(name: &str) -> Option<Arc<ClassInfo>> {
 /// The declared names, in declaration order (`get_declared_classes()`
 /// with the interfaces, traits and enums).
 pub fn declared() -> Vec<Arc<ClassInfo>> {
-    CLASSES
-        .read()
-        .unwrap_or_else(PoisonError::into_inner)
-        .order
-        .clone()
+    CLASSES.read().ignore_poison().order.clone()
 }
 
 /// `trait_exists($name)`.
@@ -741,6 +772,7 @@ impl ReflectionClass {
         Self::new(object.class())
     }
 
+    /// The declaration this reflects.
     pub fn info(&self) -> &ClassInfo {
         &self.info
     }
@@ -1042,7 +1074,7 @@ fn proxy<T: ReflectionObject>(object: &dyn PhpObject) -> Option<&dyn Proxy> {
 pub fn register_reflection_object<T: ReflectionObject>() {
     register_raw_properties::<T>();
     let id = TypeId::of::<T>();
-    let mut objects = OBJECTS.write().unwrap_or_else(PoisonError::into_inner);
+    let mut objects = OBJECTS.write().ignore_poison();
     if objects.iter().all(|(known, _)| *known != id) {
         objects.push((
             id,
@@ -1057,7 +1089,7 @@ pub fn register_reflection_object<T: ReflectionObject>() {
 
 fn accessors<R>(object: &dyn PhpObject, f: impl FnOnce(&Accessors) -> R) -> Option<R> {
     let id = (object as &dyn Any).type_id();
-    let objects = OBJECTS.read().unwrap_or_else(PoisonError::into_inner);
+    let objects = OBJECTS.read().ignore_poison();
     objects
         .iter()
         .find(|(known, _)| *known == id)
@@ -1134,6 +1166,7 @@ impl ReflectionProperty {
         &self.class.name
     }
 
+    /// The declaration this reflects.
     pub fn info(&self) -> &PropertyInfo {
         &self.info
     }
@@ -1171,22 +1204,27 @@ impl ReflectionProperty {
         visibility | is_static | readonly
     }
 
+    /// `isPublic()`.
     pub fn is_public(&self) -> bool {
         self.info.visibility == Visibility::Public
     }
 
+    /// `isProtected()`.
     pub fn is_protected(&self) -> bool {
         self.info.visibility == Visibility::Protected
     }
 
+    /// `isPrivate()`.
     pub fn is_private(&self) -> bool {
         self.info.visibility == Visibility::Private
     }
 
+    /// `isStatic()`.
     pub fn is_static(&self) -> bool {
         self.info.is_static
     }
 
+    /// `isReadOnly()`.
     pub fn is_readonly(&self) -> bool {
         self.info.is_readonly
     }
@@ -1271,9 +1309,7 @@ pub trait PropertyAccessor: Any + Send + Sync + fmt::Debug {
 
     /// `$this instanceof RuntimeReflectionProperty` (which
     /// `TypedNoDefaultReflectionProperty` extends).
-    fn as_runtime_reflection_property(
-        &self,
-    ) -> Option<&crate::reflection::RuntimeReflectionProperty> {
+    fn as_runtime_reflection_property(&self) -> Option<&RuntimeReflectionProperty> {
         None
     }
 }

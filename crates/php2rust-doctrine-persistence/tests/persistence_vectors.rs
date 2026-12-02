@@ -14,8 +14,6 @@
 //!
 //! Upstream: none
 
-use crate::common;
-
 use std::sync::{Arc, OnceLock};
 
 use common::{FixtureObject, FixtureProperty};
@@ -30,6 +28,8 @@ use php2rust_doctrine_persistence::{
     AbstractManagerRegistry, ManagerRegistry, ManagerRegistryState, Service,
 };
 use serde_json::Value as Json;
+
+use crate::common;
 
 const HOLDER: &str = "Doctrine\\Tests\\Persistence\\Vectors\\Holder";
 const SUIT: &str = "Doctrine\\Tests\\Persistence\\Vectors\\Suit";
@@ -131,7 +131,7 @@ fn enum_reflection_property_set_value() {
         let holder = new_holder();
         let property = property(name, enum_type);
         let result = property
-            .set_value(&holder, value.clone())
+            .set_value(&holder, value)
             .map(|()| holder.get(name).unwrap());
         assert_outcome(&set, result, &context);
         assert_outcome(&get, property.get_value(&holder), &context);

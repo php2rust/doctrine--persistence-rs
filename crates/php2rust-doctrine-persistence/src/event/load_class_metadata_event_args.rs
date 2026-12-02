@@ -16,6 +16,7 @@ pub struct LoadClassMetadataEventArgs {
 }
 
 impl LoadClassMetadataEventArgs {
+    /// `new LoadClassMetadataEventArgs($classMetadata, $objectManager)`.
     pub fn new(
         class_metadata: Arc<dyn ClassMetadata>,
         object_manager: Arc<dyn ObjectManager>,

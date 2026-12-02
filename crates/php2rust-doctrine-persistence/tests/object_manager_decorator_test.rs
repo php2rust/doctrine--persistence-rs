@@ -4,8 +4,6 @@
 //!
 //! Upstream: doctrine/persistence tests/ObjectManagerDecoratorTest.php
 
-use crate::common;
-
 use std::sync::Arc;
 
 use common::{
@@ -15,6 +13,8 @@ use common::{
 use php_value::{Object, Value};
 use php2rust_doctrine_persistence::mapping::{ClassMetadata, ClassMetadataFactory};
 use php2rust_doctrine_persistence::{ObjectManager, ObjectManagerDecorator};
+
+use crate::common;
 
 type NullObjectManagerDecorator = ObjectManagerDecorator<MockObjectManager>;
 

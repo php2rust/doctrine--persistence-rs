@@ -4,14 +4,15 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/SymfonyFileLocatorTest.php
 
-use crate::common;
-
 use std::path::MAIN_SEPARATOR_STR as DIRECTORY_SEPARATOR;
+use std::slice;
 
 use common::{assert_thrown, mapping_dir};
 use php2rust_doctrine_persistence::mapping::driver::files::realpath;
 use php2rust_doctrine_persistence::mapping::driver::{FileLocator, SymfonyFileLocator};
 use php2rust_doctrine_persistence::mapping::mapping_exception;
+
+use crate::common;
 
 fn dir() -> String {
     mapping_dir()
@@ -38,7 +39,7 @@ fn testGetPaths() {
     let prefix = "Foo";
 
     let locator = SymfonyFileLocator::new(prefixes(&[(&path, prefix)]), Some(""), ".").unwrap();
-    assert_eq!(std::slice::from_ref(&path), &*locator.get_paths());
+    assert_eq!(slice::from_ref(&path), &*locator.get_paths());
 
     let locator = SymfonyFileLocator::new(prefixes(&[(&path, prefix)]), Some(""), ".").unwrap();
     assert_eq!([path], *locator.get_paths());

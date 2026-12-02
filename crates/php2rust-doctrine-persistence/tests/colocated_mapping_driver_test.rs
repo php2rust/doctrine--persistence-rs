@@ -5,8 +5,6 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/ColocatedMappingDriverTest.php
 
-use crate::common;
-
 use std::sync::Arc;
 
 use common::{ENTITY, ENTITY_FIXTURE, TEST_CLASS, mapping_dir};
@@ -15,6 +13,8 @@ use php2rust_doctrine_persistence::mapping::ClassMetadata;
 use php2rust_doctrine_persistence::mapping::driver::{
     ClassLocator, ClassNames, ColocatedMappingDriver, MappingDriver,
 };
+
+use crate::common;
 
 /// `MyDriver`.
 struct MyDriver {
@@ -101,10 +101,7 @@ fn testAddGetPaths() {
 #[test]
 fn testAddGetExcludePaths() {
     let driver = create_directory_path_driver(colocated());
-    assert_eq!(
-        driver.colocated.get_exclude_paths(),
-        [] as [std::string::String; 0]
-    );
+    assert_eq!(driver.colocated.get_exclude_paths(), [] as [String; 0]);
 
     driver
         .colocated

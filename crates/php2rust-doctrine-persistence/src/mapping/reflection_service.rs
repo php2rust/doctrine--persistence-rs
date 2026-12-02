@@ -20,6 +20,7 @@ pub trait ReflectionService: Send + Sync {
     /// Returns the shortname of a class.
     fn get_class_short_name(&self, class: &str) -> Result<String, Thrown>;
 
+    /// Returns the namespace of a class.
     fn get_class_namespace(&self, class: &str) -> Result<String, Thrown>;
 
     /// Returns a reflection class instance or null.

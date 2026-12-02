@@ -6,13 +6,14 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/Driver/FileClassLocatorTest.php
 
-use crate::common;
-
-use std::path::PathBuf;
+use std::fs;
+use std::path::{Path, PathBuf};
 
 use common::{ENTITY, ENTITY_FIXTURE, FOO, TEST_CLASS, assert_thrown, mapping_dir};
 use php2rust_doctrine_persistence::mapping::driver::{ClassLocator, FileClassLocator};
 use php2rust_doctrine_persistence::mapping::mapping_exception;
+
+use crate::common;
 
 fn colocated() -> String {
     common::register_fixtures();
@@ -45,10 +46,7 @@ fn testGetClassNames() {
 fn testGetClassNamesWithEmptyIterator() {
     common::register_fixtures();
     let locator = FileClassLocator::new(Vec::<PathBuf>::new());
-    assert_eq!(
-        locator.get_class_names().unwrap(),
-        [] as [std::string::String; 0]
-    );
+    assert_eq!(locator.get_class_names().unwrap(), [] as [String; 0]);
 }
 
 #[test]
@@ -92,10 +90,7 @@ fn testCreateFromEmptyDirectory() {
     )
     .unwrap();
 
-    assert_eq!(
-        locator.get_class_names().unwrap(),
-        [] as [std::string::String; 0]
-    );
+    assert_eq!(locator.get_class_names().unwrap(), [] as [String; 0]);
 }
 
 #[test]
@@ -107,7 +102,7 @@ fn testCreateFromDirectoryIterator() {
         PathBuf::from(format!("{dir}/..")),
     ];
     files.extend(
-        std::fs::read_dir(&dir)
+        fs::read_dir(&dir)
             .unwrap()
             .map(|entry| entry.unwrap().path()),
     );
@@ -122,17 +117,15 @@ fn testCreateFromDirectoryIterator() {
 /// finder's files are walked here, recursively, with its filters.
 #[test]
 fn testCreateFromSymfonyFinder() {
-    fn find(dir: &std::path::Path, out: &mut Vec<PathBuf>) {
-        for entry in std::fs::read_dir(dir).unwrap() {
+    fn find(dir: &Path, out: &mut Vec<PathBuf>) {
+        for entry in fs::read_dir(dir).unwrap() {
             let path = entry.unwrap().path();
             if path.is_dir() {
                 find(&path, out);
                 continue;
             }
             let name = path.file_name().unwrap().to_string_lossy().into_owned();
-            if std::path::Path::new(&name)
-                .extension()
-                .is_some_and(|ext| ext == "php")
+            if Path::new(&name).extension().is_some_and(|ext| ext == "php")
                 && !name.starts_with("Test")
             {
                 out.push(path);
@@ -142,7 +135,7 @@ fn testCreateFromSymfonyFinder() {
 
     let dir = colocated();
     let mut finder = Vec::new();
-    find(std::path::Path::new(&dir), &mut finder);
+    find(Path::new(&dir), &mut finder);
 
     let locator = FileClassLocator::new(finder);
 

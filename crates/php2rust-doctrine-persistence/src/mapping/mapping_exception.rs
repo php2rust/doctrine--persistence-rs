@@ -23,6 +23,7 @@ pub fn is_mapping_exception(thrown: &Thrown) -> bool {
     php_reflection::thrown_is_a(thrown, CLASS)
 }
 
+/// `MappingException::classNotFoundInNamespaces($className, $namespaces)`.
 pub fn class_not_found_in_namespaces(class_name: &str, namespaces: &[String]) -> Thrown {
     new(format!(
         "The class '{class_name}' was not found in the chain configured namespaces {}",
@@ -30,12 +31,14 @@ pub fn class_not_found_in_namespaces(class_name: &str, namespaces: &[String]) ->
     ))
 }
 
+/// `MappingException::pathRequiredForDriver($driverClassName)`.
 pub fn path_required_for_driver(driver_class_name: &str) -> Thrown {
     new(format!(
         "Specifying source file paths to your entities is required when using {driver_class_name} to retrieve all class names."
     ))
 }
 
+/// `MappingException::fileMappingDriversRequireConfiguredDirectoryPath($path)`.
 pub fn file_mapping_drivers_require_configured_directory_path(path: Option<&str>) -> Thrown {
     let path = path.map_or_default(|p| format!("[{p}]"));
     new(format!(
@@ -43,22 +46,26 @@ pub fn file_mapping_drivers_require_configured_directory_path(path: Option<&str>
     ))
 }
 
+/// `MappingException::mappingFileNotFound($entityName, $fileName)`.
 pub fn mapping_file_not_found(entity_name: &str, file_name: &str) -> Thrown {
     new(format!(
         "No mapping file found named '{file_name}' for class '{entity_name}'."
     ))
 }
 
+/// `MappingException::invalidMappingFile($entityName, $fileName)`.
 pub fn invalid_mapping_file(entity_name: &str, file_name: &str) -> Thrown {
     new(format!(
         "Invalid mapping file '{file_name}' for class '{entity_name}'."
     ))
 }
 
+/// `MappingException::nonExistingClass($className)`.
 pub fn non_existing_class(class_name: &str) -> Thrown {
     new(format!("Class '{class_name}' does not exist"))
 }
 
+/// `MappingException::classIsAnonymous($className)`.
 pub fn class_is_anonymous(class_name: &str) -> Thrown {
     new(format!("Class \"{class_name}\" is anonymous"))
 }

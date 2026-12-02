@@ -17,6 +17,7 @@ pub struct LifecycleEventArgs {
 }
 
 impl LifecycleEventArgs {
+    /// `new LifecycleEventArgs($object, $objectManager)`.
     pub fn new(object: Object, object_manager: Arc<dyn ObjectManager>) -> Self {
         Self {
             object,

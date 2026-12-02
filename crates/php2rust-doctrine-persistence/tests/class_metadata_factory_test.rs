@@ -6,8 +6,6 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/ClassMetadataFactoryTest.php
 
-use crate::common;
-
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
@@ -17,6 +15,8 @@ use php_value::object::StdClass;
 use php2rust_doctrine_persistence::cache::{ArrayCachePool, CacheItem, CacheItemPool, CacheValue};
 use php2rust_doctrine_persistence::mapping::{AbstractClassMetadataFactory, mapping_exception};
 use php2rust_doctrine_persistence::php_reflection::{ClassInfo, register_class};
+
+use crate::common;
 
 const ROOT_ENTITY: &str = "Doctrine\\Tests\\Persistence\\Mapping\\RootEntity";
 const CHILD_ENTITY: &str = "Doctrine\\Tests\\Persistence\\Mapping\\ChildEntity";
