@@ -3,14 +3,14 @@
 //!
 //! Upstream: doctrine/persistence tests/Reflection/TypedNoDefaultReflectionPropertyTest.php
 
-use crate::common;
-
 use common::{FixtureObject, FixtureProperty};
 use php_value::Value;
 use php2rust_doctrine_persistence::php_reflection::{
     ClassInfo, MethodInfo, PropertyInfo, register_class,
 };
 use php2rust_doctrine_persistence::reflection::TypedNoDefaultReflectionProperty;
+
+use crate::common;
 
 const TEST_CLASS: &str =
     "Doctrine\\Tests\\Persistence\\Reflection\\TypedNoDefaultReflectionPropertyTestClass";

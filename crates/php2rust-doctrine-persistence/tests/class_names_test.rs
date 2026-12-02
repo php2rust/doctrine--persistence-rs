@@ -3,10 +3,10 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/Driver/ClassNamesTest.php
 
-use crate::common;
-
 use common::{ENTITY, ENTITY_FIXTURE};
 use php2rust_doctrine_persistence::mapping::driver::{ClassLocator, ClassNames};
+
+use crate::common;
 
 #[test]
 fn testGetClassNames() {

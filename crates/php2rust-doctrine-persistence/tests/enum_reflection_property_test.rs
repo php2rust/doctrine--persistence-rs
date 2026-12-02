@@ -5,8 +5,6 @@
 //!
 //! Upstream: doctrine/persistence tests/Reflection/Reflection/EnumReflectionPropertyTest.php
 
-use crate::common;
-
 use std::sync::Arc;
 
 use common::{FixtureObject, FixtureProperty, assert_thrown};
@@ -16,6 +14,8 @@ use php2rust_doctrine_persistence::php_reflection::{
     ClassInfo, IS_PUBLIC, PropertyAccessor, PropertyInfo, ReflectionProperty, register_class,
 };
 use php2rust_doctrine_persistence::reflection::EnumReflectionProperty;
+
+use crate::common;
 
 const MY_ATTRIBUTE: &str = "Doctrine\\Tests\\Persistence\\Reflection\\MyAttribute";
 const TYPED_ENUM_CLASS: &str = "Doctrine\\Tests\\Persistence\\Reflection\\TypedEnumClass";

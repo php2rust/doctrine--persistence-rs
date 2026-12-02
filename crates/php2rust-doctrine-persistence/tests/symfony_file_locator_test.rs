@@ -4,14 +4,14 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/SymfonyFileLocatorTest.php
 
-use crate::common;
-
 use std::path::MAIN_SEPARATOR_STR as DIRECTORY_SEPARATOR;
 
 use common::{assert_thrown, mapping_dir};
 use php2rust_doctrine_persistence::mapping::driver::files::realpath;
 use php2rust_doctrine_persistence::mapping::driver::{FileLocator, SymfonyFileLocator};
 use php2rust_doctrine_persistence::mapping::mapping_exception;
+
+use crate::common;
 
 fn dir() -> String {
     mapping_dir()

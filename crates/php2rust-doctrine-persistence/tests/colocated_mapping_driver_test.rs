@@ -5,8 +5,6 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/ColocatedMappingDriverTest.php
 
-use crate::common;
-
 use std::sync::Arc;
 
 use common::{ENTITY, ENTITY_FIXTURE, TEST_CLASS, mapping_dir};
@@ -15,6 +13,8 @@ use php2rust_doctrine_persistence::mapping::ClassMetadata;
 use php2rust_doctrine_persistence::mapping::driver::{
     ClassLocator, ClassNames, ColocatedMappingDriver, MappingDriver,
 };
+
+use crate::common;
 
 /// `MyDriver`.
 struct MyDriver {

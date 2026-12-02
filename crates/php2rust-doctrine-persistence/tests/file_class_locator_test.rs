@@ -6,13 +6,13 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/Driver/FileClassLocatorTest.php
 
-use crate::common;
-
 use std::path::PathBuf;
 
 use common::{ENTITY, ENTITY_FIXTURE, FOO, TEST_CLASS, assert_thrown, mapping_dir};
 use php2rust_doctrine_persistence::mapping::driver::{ClassLocator, FileClassLocator};
 use php2rust_doctrine_persistence::mapping::mapping_exception;
+
+use crate::common;
 
 fn colocated() -> String {
     common::register_fixtures();

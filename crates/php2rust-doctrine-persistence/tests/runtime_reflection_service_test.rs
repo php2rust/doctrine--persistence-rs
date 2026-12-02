@@ -5,8 +5,6 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/RuntimeReflectionServiceTest.php
 
-use crate::common;
-
 use std::sync::Arc;
 
 use common::{FixtureObject, FixtureProperty, assert_thrown};
@@ -18,6 +16,8 @@ use php2rust_doctrine_persistence::php_reflection::{
     ClassInfo, MethodInfo, PropertyAccessor, PropertyInfo, Visibility, register_class,
 };
 use php2rust_doctrine_persistence::reflection::TypedNoDefaultReflectionProperty;
+
+use crate::common;
 
 const SELF: &str = "Doctrine\\Tests\\Persistence\\Mapping\\RuntimeReflectionServiceTest";
 const TEST_CASE: &str = "PHPUnit\\Framework\\TestCase";

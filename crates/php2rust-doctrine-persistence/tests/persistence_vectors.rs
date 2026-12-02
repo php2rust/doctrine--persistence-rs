@@ -14,8 +14,6 @@
 //!
 //! Upstream: none
 
-use crate::common;
-
 use std::sync::{Arc, OnceLock};
 
 use common::{FixtureObject, FixtureProperty};
@@ -30,6 +28,8 @@ use php2rust_doctrine_persistence::{
     AbstractManagerRegistry, ManagerRegistry, ManagerRegistryState, Service,
 };
 use serde_json::Value as Json;
+
+use crate::common;
 
 const HOLDER: &str = "Doctrine\\Tests\\Persistence\\Vectors\\Holder";
 const SUIT: &str = "Doctrine\\Tests\\Persistence\\Vectors\\Suit";

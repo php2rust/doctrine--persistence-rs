@@ -17,8 +17,7 @@ use std::sync::{Arc, Mutex, PoisonError, RwLock};
 
 use php_value::Thrown;
 
-use crate::mapping::driver::files;
-use crate::mapping::driver::{DefaultFileLocator, FileLocator, MappingDriver};
+use crate::mapping::driver::{DefaultFileLocator, FileLocator, MappingDriver, files};
 use crate::mapping::{ClassMetadata, mapping_exception};
 
 /// The abstract methods of `FileDriver`.

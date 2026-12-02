@@ -4,11 +4,11 @@
 //!
 //! Upstream: doctrine/persistence tests/Event/PreUpdateEventArgsTest.php
 
-use crate::common;
-
 use common::{MockObjectManager, assert_thrown, new_test_object};
 use php_value::{Handle, PhpArray, Value, php_array};
 use php2rust_doctrine_persistence::event::PreUpdateEventArgs;
+
+use crate::common;
 
 fn change_set() -> PhpArray {
     php_array![

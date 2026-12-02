@@ -5,8 +5,6 @@
 //!
 //! Upstream: doctrine/persistence tests/ManagerRegistryTest.php
 
-use crate::common;
-
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
@@ -21,6 +19,8 @@ use php2rust_doctrine_persistence::{
     AbstractManagerRegistry, ManagerRegistry, ManagerRegistryState, ObjectRepository, Service,
     proxy,
 };
+
+use crate::common;
 
 /// `new class extends TestObject implements Proxy { ... }`.
 const ANONYMOUS_PROXY: &str =

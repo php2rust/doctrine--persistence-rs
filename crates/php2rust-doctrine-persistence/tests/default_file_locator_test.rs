@@ -4,13 +4,13 @@
 //!
 //! Upstream: doctrine/persistence tests/Mapping/DefaultFileLocatorTest.php
 
-use crate::common;
-
 use std::path::MAIN_SEPARATOR_STR as DIRECTORY_SEPARATOR;
 
 use common::{assert_thrown, mapping_dir};
 use php2rust_doctrine_persistence::mapping::driver::{DefaultFileLocator, FileLocator};
 use php2rust_doctrine_persistence::mapping::mapping_exception;
+
+use crate::common;
 
 fn files() -> String {
     format!("{}/_files", mapping_dir())
