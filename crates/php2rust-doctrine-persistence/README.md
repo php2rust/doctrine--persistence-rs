@@ -50,9 +50,11 @@ with the public defaults).
 | `StaticPHPDriver`: `loadMetadata()` calls the class's static `loadMetadata`, class names from paths or a class locator; its public methods in the class table are PHP's four | `Mapping/Driver/StaticPHPDriver.php` | StaticPHPDriverTest (4) |
 | `PHPDriver`: a `FileDriver` with the `.php` extension; a mapping file that returns a closure is called with the metadata; otherwise `Error` (not `CompileError`) from the first include falls back to the legacy include with `$metadata` in scope and triggers the `pull/450` deprecation; errors from the closure propagate. What including a file does is declared with `register_mapping_file()` | `Mapping/Driver/PHPDriver.php` | PHPDriverTest (4, with both `TestWith` rows); port tests for `CompileError`, `Exception` and the double include |
 
-Pending upstream tests:
+Not applicable (owner sign-off, 2026-12-02):
 
-- FileClassLocatorTest::testWithPharFiles: needs Phar archives.
+- FileClassLocatorTest::testWithPharFiles: Phar archives and `phar://`
+  paths are a PHP runtime artifact that a ported Rust application does
+  not have.
 
 Not reproduced, and so not claimed:
 
