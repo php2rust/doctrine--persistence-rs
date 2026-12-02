@@ -52,7 +52,7 @@ tests/Mapping/Driver/FileClassLocatorTest.php	FileClassLocatorTest::testCreateFr
 tests/Mapping/Driver/FileClassLocatorTest.php	FileClassLocatorTest::testCreateFromSymfonyFinder	ported	crates/php2rust-doctrine-persistence/tests/file_class_locator_test.rs::testCreateFromSymfonyFinder
 tests/Mapping/Driver/FileClassLocatorTest.php	FileClassLocatorTest::testGetClassNames	ported	crates/php2rust-doctrine-persistence/tests/file_class_locator_test.rs::testGetClassNames
 tests/Mapping/Driver/FileClassLocatorTest.php	FileClassLocatorTest::testGetClassNamesWithEmptyIterator	ported	crates/php2rust-doctrine-persistence/tests/file_class_locator_test.rs::testGetClassNamesWithEmptyIterator
-tests/Mapping/Driver/FileClassLocatorTest.php	FileClassLocatorTest::testWithPharFiles	pending	needs PHP's Phar archives and the phar:// stream wrapper
+tests/Mapping/Driver/FileClassLocatorTest.php	FileClassLocatorTest::testWithPharFiles	n/a: Rust representation	Phar archives and the phar:// stream wrapper are a PHP runtime artifact; a ported Rust application does not load mapping classes from Phar archives (owner sign-off 2026-12-02)
 tests/Mapping/DriverChainTest.php	DriverChainTest::testDefaultDriver	ported	crates/php2rust-doctrine-persistence/tests/driver_chain_test.rs::testDefaultDriver
 tests/Mapping/DriverChainTest.php	DriverChainTest::testDefaultDriverGetAllClassNames	ported	crates/php2rust-doctrine-persistence/tests/driver_chain_test.rs::testDefaultDriverGetAllClassNames
 tests/Mapping/DriverChainTest.php	DriverChainTest::testDelegateToMatchingNamespaceDriver	ported	crates/php2rust-doctrine-persistence/tests/driver_chain_test.rs::testDelegateToMatchingNamespaceDriver
