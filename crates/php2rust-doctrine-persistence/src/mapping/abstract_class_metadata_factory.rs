@@ -275,7 +275,8 @@ pub trait AbstractClassMetadataFactory: Send + Sync {
     /// Gets the reflection service associated with this metadata factory.
     fn get_reflection_service(&self) -> Arc<dyn ReflectionService> {
         let state = self.factory_state();
-        if let Some(service) = state.reflection_service.read().ignore_poison().clone() {
+        let cached = state.reflection_service.read().ignore_poison().clone();
+        if let Some(service) = cached {
             return service;
         }
         let mut slot = state.reflection_service.write().ignore_poison();

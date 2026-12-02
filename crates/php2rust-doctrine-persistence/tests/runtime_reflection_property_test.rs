@@ -117,7 +117,8 @@ impl PhpObject for RuntimeReflectionPropertyTestProxyMock {
 
     fn properties(&self) -> PhpArray {
         let mut properties = PhpArray::new();
-        if let Some(value) = self.checked_property.lock().unwrap().clone() {
+        let checked_property = self.checked_property.lock().unwrap().clone();
+        if let Some(value) = checked_property {
             properties.insert(Key::from("checkedProperty"), value);
         }
         properties

@@ -78,6 +78,8 @@ missing_panics_doc = "warn"
 redundant_pub_crate = "warn"
 # `Self` for the type an `impl` is for.
 use_self = "warn"
+# A lock guard in an `if let`/`match` scrutinee lives to the end of it.
+significant_drop_in_scrutinee = "warn"
 
 # Not enabled: exhaustive_enums and exhaustive_structs
 # (#apply-non_exhaustive-to-publicly-exposed-enums). They protect published APIs from
