@@ -101,7 +101,8 @@ impl ColocatedMappingDriver {
         &self,
         is_transient: impl Fn(&str) -> Result<bool, Thrown>,
     ) -> Result<Vec<String>, Thrown> {
-        if let Some(class_names) = self.class_names.lock().ignore_poison().clone() {
+        let cached = self.class_names.lock().ignore_poison().clone();
+        if let Some(class_names) = cached {
             return Ok(class_names);
         }
 

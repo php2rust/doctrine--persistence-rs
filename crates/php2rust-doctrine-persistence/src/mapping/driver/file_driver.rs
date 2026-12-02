@@ -107,7 +107,7 @@ impl<T: FileDriverImpl> FileDriver<T> {
     }
 
     /// The concrete driver.
-    pub fn inner(&self) -> &T {
+    pub const fn inner(&self) -> &T {
         &self.inner
     }
 

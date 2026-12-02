@@ -1,5 +1,7 @@
 //! The part of PHP's class table and Reflection API that doctrine/persistence
-//! uses: `class_exists()`, `class_parents()`, `method_exists()`,
+//! uses.
+//!
+//! `class_exists()`, `class_parents()`, `method_exists()`,
 //! `ReflectionClass` (names, parents, interfaces, anonymous classes,
 //! default properties, methods), `ReflectionProperty` (visibility, type,
 //! default value, doc comment, attributes, reading and writing a value of
@@ -99,7 +101,7 @@ impl PropertyType {
     }
 
     /// `ReflectionType::allowsNull()`.
-    pub fn allows_null(&self) -> bool {
+    pub const fn allows_null(&self) -> bool {
         self.allows_null
     }
 }
@@ -149,26 +151,26 @@ impl PropertyInfo {
 
     /// Sets the visibility.
     #[must_use]
-    pub fn visibility(mut self, visibility: Visibility) -> Self {
+    pub const fn visibility(mut self, visibility: Visibility) -> Self {
         self.visibility = visibility;
         self
     }
 
     /// `protected`.
     #[must_use]
-    pub fn protected(self) -> Self {
+    pub const fn protected(self) -> Self {
         self.visibility(Visibility::Protected)
     }
 
     /// `private`.
     #[must_use]
-    pub fn private(self) -> Self {
+    pub const fn private(self) -> Self {
         self.visibility(Visibility::Private)
     }
 
     /// `static`.
     #[must_use]
-    pub fn static_property(mut self) -> Self {
+    pub const fn static_property(mut self) -> Self {
         self.is_static = true;
         self
     }
@@ -221,8 +223,9 @@ impl PropertyInfo {
 /// `StaticPHPDriver` calls.
 pub type LoadMetadataFn = Arc<dyn Fn(&dyn ClassMetadata) -> Result<(), Thrown> + Send + Sync>;
 
-/// Makes a blank instance of a class without running its constructor:
-/// what `ReflectionClass::newInstanceWithoutConstructor()` gives (and,
+/// Makes a blank instance of a class without running its constructor.
+///
+/// It is what `ReflectionClass::newInstanceWithoutConstructor()` gives (and,
 /// for an internal final class, what `unserialize()` of an empty payload
 /// gives, or what it throws).
 pub type NewInstanceFn = Arc<dyn Fn() -> Result<Object, Thrown> + Send + Sync>;
@@ -249,26 +252,26 @@ impl MethodInfo {
 
     /// Sets `ReflectionMethod::getNumberOfRequiredParameters()`.
     #[must_use]
-    pub fn required_parameters(mut self, count: usize) -> Self {
+    pub const fn required_parameters(mut self, count: usize) -> Self {
         self.required_parameters = count;
         self
     }
 
     /// `ReflectionMethod::getNumberOfRequiredParameters()`.
-    pub fn get_number_of_required_parameters(&self) -> usize {
+    pub const fn get_number_of_required_parameters(&self) -> usize {
         self.required_parameters
     }
 
     /// Sets the visibility.
     #[must_use]
-    pub fn visibility(mut self, visibility: Visibility) -> Self {
+    pub const fn visibility(mut self, visibility: Visibility) -> Self {
         self.visibility = visibility;
         self
     }
 
     /// `static`.
     #[must_use]
-    pub fn static_method(mut self) -> Self {
+    pub const fn static_method(mut self) -> Self {
         self.is_static = true;
         self
     }
@@ -284,7 +287,7 @@ impl MethodInfo {
     }
 
     /// `ReflectionMethod::isStatic()`.
-    pub fn is_static(&self) -> bool {
+    pub const fn is_static(&self) -> bool {
         self.is_static
     }
 }
@@ -439,14 +442,14 @@ impl ClassInfo {
 
     /// `abstract class Name {}`.
     #[must_use]
-    pub fn abstract_class(mut self) -> Self {
+    pub const fn abstract_class(mut self) -> Self {
         self.is_abstract = true;
         self
     }
 
     /// `final class Name {}`.
     #[must_use]
-    pub fn final_class(mut self) -> Self {
+    pub const fn final_class(mut self) -> Self {
         self.is_final = true;
         self
     }
@@ -454,7 +457,7 @@ impl ClassInfo {
     /// A class PHP itself (or an extension) declares
     /// (`ReflectionClass::isInternal()`).
     #[must_use]
-    pub fn internal(mut self) -> Self {
+    pub const fn internal(mut self) -> Self {
         self.is_internal = true;
         self
     }
@@ -475,22 +478,22 @@ impl ClassInfo {
     }
 
     /// `ReflectionClass::isAbstract()`.
-    pub fn is_abstract(&self) -> bool {
+    pub const fn is_abstract(&self) -> bool {
         self.is_abstract
     }
 
     /// `ReflectionClass::isFinal()`.
-    pub fn is_final(&self) -> bool {
+    pub const fn is_final(&self) -> bool {
         self.is_final
     }
 
     /// `ReflectionClass::isInternal()`.
-    pub fn is_internal(&self) -> bool {
+    pub const fn is_internal(&self) -> bool {
         self.is_internal
     }
 
     /// What the name declares: a class, an interface, a trait or an enum.
-    pub fn kind(&self) -> ClassKind {
+    pub const fn kind(&self) -> ClassKind {
         self.kind
     }
 
@@ -500,12 +503,12 @@ impl ClassInfo {
     }
 
     /// `ReflectionClass::isAnonymous()`.
-    pub fn is_anonymous(&self) -> bool {
+    pub const fn is_anonymous(&self) -> bool {
         self.anonymous
     }
 
     /// `ReflectionClass::getFileName()`: `None` for `false`.
-    pub fn file_name(&self) -> Option<&PathBuf> {
+    pub const fn file_name(&self) -> Option<&PathBuf> {
         self.file_name.as_ref()
     }
 
@@ -868,7 +871,7 @@ impl ReflectionClass {
         let mut properties = PhpArray::new();
         // PHP lays a parent's properties out before the child's.
         let mut chain = vec![self.clone()];
-        while let Some(parent) = chain.last().and_then(ReflectionClass::get_parent_class) {
+        while let Some(parent) = chain.last().and_then(Self::get_parent_class) {
             if chain.len() > 64 {
                 break;
             }
@@ -896,7 +899,7 @@ impl ReflectionClass {
     }
 
     /// `getParentClass()`: `None` for `false`.
-    pub fn get_parent_class(&self) -> Option<ReflectionClass> {
+    pub fn get_parent_class(&self) -> Option<Self> {
         self.info
             .parent
             .as_deref()
@@ -1018,7 +1021,9 @@ impl ReflectionClass {
 }
 
 /// A class whose properties reflection reads and writes whatever their
-/// visibility (see the module docs). Reading is collections'
+/// visibility (see the module docs).
+///
+/// Reading is collections'
 /// [`RawProperties::raw_property`]: `Some(Ok(value))` for an initialized
 /// property, `Some(Err(...))` for a typed property that is not
 /// initialized (or was unset), `None` for no such property.
@@ -1096,10 +1101,11 @@ fn accessors<R>(object: &dyn PhpObject, f: impl FnOnce(&Accessors) -> R) -> Opti
         .map(|(_, a)| f(a))
 }
 
-/// The raw value of the property `name` of `object`: `Some(Ok)` when it
-/// is initialized, `Some(Err)` when it is not, `None` when the object has
-/// no such property. An object whose class is not registered is read
-/// through its public properties.
+/// The raw value of the property `name` of `object`.
+///
+/// `Some(Ok)` when it is initialized, `Some(Err)` when it is not, `None`
+/// when the object has no such property. An object whose class is not
+/// registered is read through its public properties.
 pub fn read_property(object: &dyn PhpObject, name: &str) -> Option<Result<Value, Thrown>> {
     if let Some(reader) = accessors(object, |a| a.read) {
         return reader(object, name);
@@ -1167,7 +1173,7 @@ impl ReflectionProperty {
     }
 
     /// The declaration this reflects.
-    pub fn info(&self) -> &PropertyInfo {
+    pub const fn info(&self) -> &PropertyInfo {
         &self.info
     }
 
@@ -1179,17 +1185,17 @@ impl ReflectionProperty {
     }
 
     /// `getType()`.
-    pub fn get_type(&self) -> Option<&PropertyType> {
+    pub const fn get_type(&self) -> Option<&PropertyType> {
         self.info.ty.as_ref()
     }
 
     /// `hasType()`.
-    pub fn has_type(&self) -> bool {
+    pub const fn has_type(&self) -> bool {
         self.info.ty.is_some()
     }
 
     /// `getModifiers()`.
-    pub fn get_modifiers(&self) -> i64 {
+    pub const fn get_modifiers(&self) -> i64 {
         let visibility = match self.info.visibility {
             Visibility::Public => IS_PUBLIC,
             Visibility::Protected => IS_PROTECTED,
@@ -1220,12 +1226,12 @@ impl ReflectionProperty {
     }
 
     /// `isStatic()`.
-    pub fn is_static(&self) -> bool {
+    pub const fn is_static(&self) -> bool {
         self.info.is_static
     }
 
     /// `isReadOnly()`.
-    pub fn is_readonly(&self) -> bool {
+    pub const fn is_readonly(&self) -> bool {
         self.info.is_readonly
     }
 
@@ -1240,7 +1246,7 @@ impl ReflectionProperty {
     }
 
     /// `hasDefaultValue()`.
-    pub fn has_default_value(&self) -> bool {
+    pub const fn has_default_value(&self) -> bool {
         self.info.default.is_some()
     }
 
@@ -1287,8 +1293,9 @@ impl ReflectionProperty {
 }
 
 /// A reflection property as doctrine/persistence hands it out
-/// (`ReflectionService::getAccessibleProperty()`): PHP's
-/// `ReflectionProperty` or one of the subclasses that change how values
+/// (`ReflectionService::getAccessibleProperty()`).
+///
+/// It is PHP's `ReflectionProperty` or one of the subclasses that change how values
 /// are read and written (`RuntimeReflectionProperty`,
 /// `TypedNoDefaultReflectionProperty`, `EnumReflectionProperty`). The
 /// subclass is found by downcasting (`(p as &dyn Any).downcast_ref()`).

@@ -107,7 +107,7 @@ fn testInvalidCustomNamespaceSeparator() {
 }
 
 /// `customNamespaceSeparatorProvider()`.
-fn custom_namespace_separator_provider() -> [(&'static str, &'static str); 2] {
+const fn custom_namespace_separator_provider() -> [(&'static str, &'static str); 2] {
     [
         // 'directory separator'
         (DIRECTORY_SEPARATOR, "/_custom_ns/dir"),

@@ -19,7 +19,7 @@ impl RuntimeReflectionService {
     pub const CLASS: &str = "Doctrine\\Persistence\\Mapping\\RuntimeReflectionService";
 
     /// `new RuntimeReflectionService()`.
-    pub fn new() -> Self {
+    pub const fn new() -> Self {
         Self
     }
 

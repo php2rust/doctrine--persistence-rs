@@ -11,7 +11,7 @@ use std::sync::{LockResult, PoisonError};
 
 /// `lock()`, `read()` or `write()` on a `Mutex` or `RwLock`, keeping the
 /// value when the lock is poisoned.
-pub(crate) trait IgnorePoison<T> {
+pub trait IgnorePoison<T> {
     /// The guard or value, poisoned or not.
     fn ignore_poison(self) -> T;
 }

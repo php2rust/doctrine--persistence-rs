@@ -1,7 +1,9 @@
-//! The PSR-6 cache interfaces (`Psr\Cache\CacheItemPoolInterface`,
-//! `CacheItemInterface`) that `AbstractClassMetadataFactory::setCache()`
-//! takes, and [`ArrayCachePool`], an in-memory pool like symfony/cache's
-//! `ArrayAdapter` that the tests use.
+//! The PSR-6 cache interfaces and an in-memory pool.
+//!
+//! `Psr\Cache\CacheItemPoolInterface` and `CacheItemInterface` are what
+//! `AbstractClassMetadataFactory::setCache()` takes; [`ArrayCachePool`]
+//! is an in-memory pool like symfony/cache's `ArrayAdapter` that the
+//! tests use.
 //!
 //! A cached value is any object (`Arc<dyn Any + Send + Sync>`); PHP pools
 //! store a serialized copy, [`ArrayCachePool`] stores the shared value.

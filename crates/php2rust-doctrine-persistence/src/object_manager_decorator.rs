@@ -21,12 +21,12 @@ pub struct ObjectManagerDecorator<T: ObjectManager + ?Sized> {
 
 impl<T: ObjectManager + ?Sized> ObjectManagerDecorator<T> {
     /// Decorates `wrapped` (`$this->wrapped`).
-    pub fn new(wrapped: Arc<T>) -> Self {
+    pub const fn new(wrapped: Arc<T>) -> Self {
         Self { wrapped }
     }
 
     /// `$this->wrapped`.
-    pub fn wrapped(&self) -> &Arc<T> {
+    pub const fn wrapped(&self) -> &Arc<T> {
         &self.wrapped
     }
 }
