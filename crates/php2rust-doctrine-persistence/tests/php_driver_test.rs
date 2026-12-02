@@ -18,18 +18,18 @@
 )]
 #![allow(non_snake_case)]
 
-mod common;
-
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Once};
+use std::{env, fs};
 
-use common::{StubClassMetadata, assert_thrown, mapping_dir};
 use php_value::{Thrown, Value};
 use php2rust_doctrine_persistence::deprecations;
 use php2rust_doctrine_persistence::mapping::ClassMetadata;
 use php2rust_doctrine_persistence::mapping::driver::{
     Included, MappingDriver, NOT_RETURNING_A_CLOSURE, PHPDriver, register_mapping_file,
 };
+
+use crate::common::{StubClassMetadata, assert_thrown, mapping_dir};
 
 const NS: &str = "Doctrine\\Tests\\Persistence\\Mapping\\";
 
@@ -200,10 +200,10 @@ fn testLoadMetadataClosureNotBoundToClass() {
 
 /// A temporary mapping directory with one file for `class`.
 fn temp_mapping(name: &str, class: &str) -> (String, String) {
-    let dir = std::env::temp_dir().join(format!("php2rust-php-driver-{name}"));
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = env::temp_dir().join(format!("php2rust-php-driver-{name}"));
+    fs::create_dir_all(&dir).unwrap();
     let file = dir.join(format!("{}.php", class.replace('\\', ".")));
-    std::fs::write(&file, "<?php\n").unwrap();
+    fs::write(&file, "<?php\n").unwrap();
     (
         dir.to_string_lossy().into_owned(),
         file.to_string_lossy().into_owned(),
