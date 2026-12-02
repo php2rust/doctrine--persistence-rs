@@ -18,18 +18,17 @@
 )]
 #![allow(non_snake_case)]
 
-mod common;
-
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Once};
 
-use common::{StubClassMetadata, assert_thrown, mapping_dir};
 use php_value::{Thrown, Value};
 use php2rust_doctrine_persistence::deprecations;
 use php2rust_doctrine_persistence::mapping::ClassMetadata;
 use php2rust_doctrine_persistence::mapping::driver::{
     Included, MappingDriver, NOT_RETURNING_A_CLOSURE, PHPDriver, register_mapping_file,
 };
+
+use crate::common::{StubClassMetadata, assert_thrown, mapping_dir};
 
 const NS: &str = "Doctrine\\Tests\\Persistence\\Mapping\\";
 

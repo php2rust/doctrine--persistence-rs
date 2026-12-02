@@ -3,6 +3,7 @@
 //!
 //! Upstream: doctrine/persistence src/ObjectManager.php
 
+use std::any::Any;
 use std::sync::Arc;
 
 use php_value::{Object, Thrown, Value};
@@ -79,4 +80,13 @@ pub trait ObjectManager: Send + Sync {
     /// Checks if the object is part of the current `UnitOfWork` and therefore
     /// managed.
     fn contains(&self, object: &Object) -> bool;
+
+    /// The manager as a value of its own interface, for PHP's `$manager
+    /// instanceof SubInterface` (the ORM's `EntityManagerInterface`): an
+    /// implementation gives `Box::new(self as Arc<dyn SubInterface>)`, which
+    /// the caller downcasts. The default gives `None`, which is
+    /// `instanceof` false.
+    fn into_any(self: Arc<Self>) -> Option<Box<dyn Any + Send + Sync>> {
+        None
+    }
 }
