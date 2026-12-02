@@ -1,5 +1,6 @@
-//! The PHP file functions the locators and drivers use: `is_file()`,
-//! `is_dir()`, `realpath()`, `SplFileInfo::getBasename($suffix)` and a
+//! The PHP file functions the locators and drivers use.
+//!
+//! `is_file()`, `is_dir()`, `realpath()`, `SplFileInfo::getBasename($suffix)` and a
 //! `RecursiveIteratorIterator` over a `RecursiveDirectoryIterator` with
 //! `LEAVES_ONLY` (files, in the order the file system lists them;
 //! symbolic links to directories are not followed). Paths are PHP

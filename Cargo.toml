@@ -80,6 +80,8 @@ redundant_pub_crate = "warn"
 use_self = "warn"
 # A lock guard in an `if let`/`match` scrutinee lives to the end of it.
 significant_drop_in_scrutinee = "warn"
+# A short first doc paragraph (the summary rustdoc shows in item lists).
+too_long_first_doc_paragraph = "warn"
 
 # Not enabled: exhaustive_enums and exhaustive_structs
 # (#apply-non_exhaustive-to-publicly-exposed-enums). They protect published APIs from

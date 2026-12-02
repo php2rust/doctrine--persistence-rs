@@ -1,5 +1,7 @@
 //! The part of PHP's class table and Reflection API that doctrine/persistence
-//! uses: `class_exists()`, `class_parents()`, `method_exists()`,
+//! uses.
+//!
+//! `class_exists()`, `class_parents()`, `method_exists()`,
 //! `ReflectionClass` (names, parents, interfaces, anonymous classes,
 //! default properties, methods), `ReflectionProperty` (visibility, type,
 //! default value, doc comment, attributes, reading and writing a value of
@@ -221,8 +223,9 @@ impl PropertyInfo {
 /// `StaticPHPDriver` calls.
 pub type LoadMetadataFn = Arc<dyn Fn(&dyn ClassMetadata) -> Result<(), Thrown> + Send + Sync>;
 
-/// Makes a blank instance of a class without running its constructor:
-/// what `ReflectionClass::newInstanceWithoutConstructor()` gives (and,
+/// Makes a blank instance of a class without running its constructor.
+///
+/// It is what `ReflectionClass::newInstanceWithoutConstructor()` gives (and,
 /// for an internal final class, what `unserialize()` of an empty payload
 /// gives, or what it throws).
 pub type NewInstanceFn = Arc<dyn Fn() -> Result<Object, Thrown> + Send + Sync>;
@@ -1018,7 +1021,9 @@ impl ReflectionClass {
 }
 
 /// A class whose properties reflection reads and writes whatever their
-/// visibility (see the module docs). Reading is collections'
+/// visibility (see the module docs).
+///
+/// Reading is collections'
 /// [`RawProperties::raw_property`]: `Some(Ok(value))` for an initialized
 /// property, `Some(Err(...))` for a typed property that is not
 /// initialized (or was unset), `None` for no such property.
@@ -1096,10 +1101,11 @@ fn accessors<R>(object: &dyn PhpObject, f: impl FnOnce(&Accessors) -> R) -> Opti
         .map(|(_, a)| f(a))
 }
 
-/// The raw value of the property `name` of `object`: `Some(Ok)` when it
-/// is initialized, `Some(Err)` when it is not, `None` when the object has
-/// no such property. An object whose class is not registered is read
-/// through its public properties.
+/// The raw value of the property `name` of `object`.
+///
+/// `Some(Ok)` when it is initialized, `Some(Err)` when it is not, `None`
+/// when the object has no such property. An object whose class is not
+/// registered is read through its public properties.
 pub fn read_property(object: &dyn PhpObject, name: &str) -> Option<Result<Value, Thrown>> {
     if let Some(reader) = accessors(object, |a| a.read) {
         return reader(object, name);
@@ -1287,8 +1293,9 @@ impl ReflectionProperty {
 }
 
 /// A reflection property as doctrine/persistence hands it out
-/// (`ReflectionService::getAccessibleProperty()`): PHP's
-/// `ReflectionProperty` or one of the subclasses that change how values
+/// (`ReflectionService::getAccessibleProperty()`).
+///
+/// It is PHP's `ReflectionProperty` or one of the subclasses that change how values
 /// are read and written (`RuntimeReflectionProperty`,
 /// `TypedNoDefaultReflectionProperty`, `EnumReflectionProperty`). The
 /// subclass is found by downcasting (`(p as &dyn Any).downcast_ref()`).
