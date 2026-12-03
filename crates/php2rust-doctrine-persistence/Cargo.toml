@@ -15,8 +15,8 @@ path = "tests/main.rs"
 
 [dependencies]
 php-value = { workspace = true }
-php2rust-doctrine-collections = { git = "https://github.com/php2rust/doctrine--collections-rs", rev = "c31fe35ac91d0eb468e2a3e93f67c7ec28d48173" }
-php2rust-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", rev = "4e83090e0a072d61982131abc3f7f24998c91fc2" }
+php2rust-doctrine-collections = { git = "https://github.com/php2rust/doctrine--collections-rs", rev = "8d533fc3f05d88b65e64e3387dffb9e69d414944" }
+php2rust-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", rev = "bd69690d8d472ef0408216b0b8237f181f012974" }
 
 [dev-dependencies]
 php-value = { workspace = true, features = ["vectors"] }
