@@ -1,6 +1,6 @@
 <?php
 // Records doctrine/persistence answers that its tests leave open, for
-// crates/php2rust-doctrine-persistence/tests/persistence_vectors.rs:
+// tests/persistence_vectors.rs:
 // EnumReflectionProperty's setValue() and getValue() over PHP values
 // (strict from() on one value, array_map()'s coercive from() on arrays,
 // the TypeErrors of its parameter types), the messages of PHP's
