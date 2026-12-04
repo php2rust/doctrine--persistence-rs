@@ -15,8 +15,8 @@ path = "tests/main.rs"
 
 [dependencies]
 php-value = { workspace = true }
-php2rust-doctrine-collections = { git = "https://github.com/php2rust/doctrine--collections-rs", rev = "8d533fc3f05d88b65e64e3387dffb9e69d414944" }
-php2rust-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", rev = "bd69690d8d472ef0408216b0b8237f181f012974" }
+php2rust-doctrine-collections = { git = "https://github.com/php2rust/doctrine--collections-rs", rev = "1297cf33f80c144a36b222d0b0b27d9c7d8c4a95" }
+php2rust-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", rev = "d10c3510d1379bac8612a906d98f47ff6e829eb8" }
 
 [dev-dependencies]
 php-value = { workspace = true, features = ["vectors"] }
@@ -37,7 +37,7 @@ resolver = "3"
 # The DBAL and ORM ports pin the same URL and rev, so a build that uses
 # them together has one php2rust-value and php_value types match.
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "da65435c3cc4152941a20ba433841daa55a65ccc" }
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "2d6944ccd51ef40f4f168c7e2a257547aadf1150" }
 # Lints for every member (`[lints] workspace = true`), the same rule set as
 # symfony-rs and php2rust-compatibility-tools.
 # Lints for every member (`[lints] workspace = true`), the same rule set as
