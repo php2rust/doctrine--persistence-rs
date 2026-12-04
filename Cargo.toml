@@ -1,5 +1,33 @@
+[package]
+name = "php2rust-doctrine-persistence"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of doctrine/persistence"
+# The integration tests build as one binary (tests/main.rs) instead of one
+# per file: one link and one set of build artifacts.
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[dependencies]
+php-value = { workspace = true }
+php2rust-doctrine-collections = { git = "https://github.com/php2rust/doctrine--collections-rs", rev = "8d533fc3f05d88b65e64e3387dffb9e69d414944" }
+php2rust-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", rev = "bd69690d8d472ef0408216b0b8237f181f012974" }
+
+[dev-dependencies]
+php-value = { workspace = true, features = ["vectors"] }
+serde_json = "1.0.154"
+
+[lints]
+workspace = true
+
+# The package above is the whole workspace, laid out as upstream lays out
+# its repository (src/, tests/).
 [workspace]
-members = ["crates/php2rust-doctrine-persistence"]
 resolver = "3"
 
 # PHP behaviour crates from php2rust/compatibility-tools, pinned to a
