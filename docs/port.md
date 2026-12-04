@@ -47,15 +47,10 @@ with the public defaults).
 | `MappingDriverChain` with its default driver and namespaces | `Mapping/Driver/MappingDriverChain.php`, `Mapping/Driver/MappingDriver.php` | DriverChainTest (6) |
 | `DefaultFileLocator` and `SymfonyFileLocator` (prefixes, separators, `getAllClassNames()`, `fileExists()`, `findMappingFile()` texts) | `Mapping/Driver/DefaultFileLocator.php`, `Mapping/Driver/SymfonyFileLocator.php`, `Mapping/Driver/FileLocator.php` | DefaultFileLocatorTest (8), SymfonyFileLocatorTest (13) |
 | `FileDriver` with its class cache, global basename and locator; the implementation's `loadMappingFile()` | `Mapping/Driver/FileDriver.php` | FileDriverTest (11) |
-| `ClassNames`, `FileClassLocator` (classes declared in the matched files), `ColocatedMappingDriver` (paths, exclusions, file extension, transient classes) | `Mapping/Driver/ClassLocator.php`, `Mapping/Driver/ClassNames.php`, `Mapping/Driver/FileClassLocator.php`, `Mapping/Driver/ColocatedMappingDriver.php` | ClassNamesTest (1), FileClassLocatorTest (7), ColocatedMappingDriverTest (6) |
+| `ClassNames`, `FileClassLocator` (classes declared in the matched files, also inside a Phar archive), `ColocatedMappingDriver` (paths, exclusions, file extension, transient classes) | `Mapping/Driver/ClassLocator.php`, `Mapping/Driver/ClassNames.php`, `Mapping/Driver/FileClassLocator.php`, `Mapping/Driver/ColocatedMappingDriver.php` | ClassNamesTest (1), FileClassLocatorTest (8), ColocatedMappingDriverTest (6) |
+| `phar://` paths in the file functions the locators use: `is_file()`, `is_dir()`, a recursive directory listing (entries sorted by name, `/`-separated), `realpath()` gives `false`; the archive's manifest is read, its signature is not checked | none (PHP's Phar stream wrapper) | FileClassLocatorTest::testWithPharFiles; compared by hand with an archive PHP 8.4.27's `Phar` class wrote |
 | `StaticPHPDriver`: `loadMetadata()` calls the class's static `loadMetadata`, class names from paths or a class locator; its public methods in the class table are PHP's four | `Mapping/Driver/StaticPHPDriver.php` | StaticPHPDriverTest (4) |
 | `PHPDriver`: a `FileDriver` with the `.php` extension; a mapping file that returns a closure is called with the metadata; otherwise `Error` (not `CompileError`) from the first include falls back to the legacy include with `$metadata` in scope and triggers the `pull/450` deprecation; errors from the closure propagate. What including a file does is declared with `register_mapping_file()` | `Mapping/Driver/PHPDriver.php` | PHPDriverTest (4, with both `TestWith` rows); port tests for `CompileError`, `Exception` and the double include |
-
-Not applicable (owner sign-off, 2026-12-02):
-
-- FileClassLocatorTest::testWithPharFiles: Phar archives and `phar://`
-  paths are a PHP runtime artifact that a ported Rust application does
-  not have.
 
 Not reproduced, and so not claimed:
 
@@ -69,6 +64,10 @@ Not reproduced, and so not claimed:
 - `EnumReflectionProperty` passes `null` in an array to `from()` as `0`, as
   PHP 8.4 does, without PHP's deprecation notice. Assigning an enum of
   another class is checked by the typed property in PHP, not by the port.
+- A Phar archive's signature is not checked, so a tampered or unsigned
+  archive is read where PHP (`phar.require_hash`) refuses it; reading an
+  entry's contents is not supported (including a file is declared, see
+  above).
 - `setMetadataFor()` through the erased `ClassMetadataFactory` with metadata
   of another type is a `TypeError` whose text is the port's.
 - The PSR-6 cache (`cache::ArrayCachePool`) keeps shared values, not

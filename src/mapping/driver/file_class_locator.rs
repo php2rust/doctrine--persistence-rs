@@ -97,12 +97,12 @@ impl ClassLocator for FileClassLocator {
 
         for file in &self.files {
             // Skip non-files
-            if !file.is_file() {
+            let pathname = display(file);
+            if !files::is_file(&pathname) {
                 continue;
             }
 
             // getRealPath() returns false if the file is in a phar archive
-            let pathname = display(file);
             let file_name = files::realpath(&pathname).unwrap_or(pathname);
             included_files.insert(file_name);
         }
