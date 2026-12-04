@@ -52,7 +52,7 @@ tests/Mapping/Driver/FileClassLocatorTest.php	FileClassLocatorTest::testCreateFr
 tests/Mapping/Driver/FileClassLocatorTest.php	FileClassLocatorTest::testCreateFromSymfonyFinder	ported	tests/file_class_locator_test.rs::testCreateFromSymfonyFinder
 tests/Mapping/Driver/FileClassLocatorTest.php	FileClassLocatorTest::testGetClassNames	ported	tests/file_class_locator_test.rs::testGetClassNames
 tests/Mapping/Driver/FileClassLocatorTest.php	FileClassLocatorTest::testGetClassNamesWithEmptyIterator	ported	tests/file_class_locator_test.rs::testGetClassNamesWithEmptyIterator
-tests/Mapping/Driver/FileClassLocatorTest.php	FileClassLocatorTest::testWithPharFiles	n/a: Rust representation	Phar archives and the phar:// stream wrapper are a PHP runtime artifact; a ported Rust application does not load mapping classes from Phar archives (owner sign-off 2026-12-02)
+tests/Mapping/Driver/FileClassLocatorTest.php	FileClassLocatorTest::testWithPharFiles	ported	tests/file_class_locator_test.rs::testWithPharFiles
 tests/Mapping/DriverChainTest.php	DriverChainTest::testDefaultDriver	ported	tests/driver_chain_test.rs::testDefaultDriver
 tests/Mapping/DriverChainTest.php	DriverChainTest::testDefaultDriverGetAllClassNames	ported	tests/driver_chain_test.rs::testDefaultDriverGetAllClassNames
 tests/Mapping/DriverChainTest.php	DriverChainTest::testDelegateToMatchingNamespaceDriver	ported	tests/driver_chain_test.rs::testDelegateToMatchingNamespaceDriver

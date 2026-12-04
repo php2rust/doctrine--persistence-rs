@@ -6,8 +6,14 @@
 //! symbolic links to directories are not followed). Paths are PHP
 //! strings; a file name that is not UTF-8 is read lossily.
 //!
+//! A `phar://` path is read from the Phar archive it names (see
+//! [`phar`]); `realpath()` gives `false` for one, as PHP's does.
+//!
 //! Upstream: none
 
+pub mod phar;
+
+use std::fmt::Display;
 use std::fs;
 use std::path::{MAIN_SEPARATOR, Path, PathBuf};
 
@@ -15,17 +21,23 @@ use php_value::Thrown;
 
 /// `is_file($path)`.
 pub fn is_file(path: &str) -> bool {
+    if path.starts_with(phar::SCHEME) {
+        return phar::split(path).is_some_and(|path| phar::is_file(&path));
+    }
     !path.is_empty() && Path::new(path).is_file()
 }
 
 /// `is_dir($path)`.
 pub fn is_dir(path: &str) -> bool {
+    if path.starts_with(phar::SCHEME) {
+        return phar::split(path).is_some_and(|path| phar::is_dir(&path));
+    }
     !path.is_empty() && Path::new(path).is_dir()
 }
 
 /// `realpath($path)`: `None` for `false`.
 pub fn realpath(path: &str) -> Option<String> {
-    if path.is_empty() {
+    if path.is_empty() || path.starts_with(phar::SCHEME) {
         return None;
     }
     let canonical = fs::canonicalize(path).ok()?;
@@ -75,22 +87,51 @@ pub struct FoundFile {
 pub fn walk(dir: &str) -> Result<Vec<FoundFile>, Thrown> {
     let trimmed = dir.trim_end_matches(['/', MAIN_SEPARATOR]);
     let root = if trimmed.is_empty() { dir } else { trimmed };
+    if root.starts_with(phar::SCHEME) {
+        return walk_phar(root);
+    }
     let mut found = Vec::new();
     walk_into(Path::new(root), &mut found)?;
     Ok(found)
 }
 
+fn failed_to_open(dir: &str, error: impl Display) -> Thrown {
+    Thrown::new(
+        "UnexpectedValueException",
+        format!(
+            "RecursiveDirectoryIterator::__construct({dir}): Failed to open directory: {error}"
+        ),
+        0,
+    )
+}
+
+/// [`walk`] over a directory inside a Phar archive: the pathnames are the
+/// directory's `phar://` path, `/` and the entry's path below it.
+fn walk_phar(root: &str) -> Result<Vec<FoundFile>, Thrown> {
+    let Some(dir) = phar::split(root).filter(phar::is_dir) else {
+        return Err(failed_to_open(root, "operation failed"));
+    };
+    let names = phar::files_under(&dir).map_err(|error| failed_to_open(root, error))?;
+    Ok(names
+        .into_iter()
+        .map(|name| {
+            let (sub, basename) = name.rsplit_once('/').unwrap_or(("", name.as_str()));
+            let path = if sub.is_empty() {
+                root.to_owned()
+            } else {
+                format!("{root}/{sub}")
+            };
+            FoundFile {
+                pathname: format!("{path}/{basename}"),
+                path,
+                basename: basename.to_owned(),
+            }
+        })
+        .collect())
+}
+
 fn walk_into(dir: &Path, found: &mut Vec<FoundFile>) -> Result<(), Thrown> {
-    let entries = fs::read_dir(dir).map_err(|error| {
-        Thrown::new(
-            "UnexpectedValueException",
-            format!(
-                "RecursiveDirectoryIterator::__construct({}): Failed to open directory: {error}",
-                display(dir)
-            ),
-            0,
-        )
-    })?;
+    let entries = fs::read_dir(dir).map_err(|error| failed_to_open(&display(dir), error))?;
     for entry in entries {
         let Ok(entry) = entry else {
             continue;

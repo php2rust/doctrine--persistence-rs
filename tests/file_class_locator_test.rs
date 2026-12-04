@@ -12,6 +12,7 @@ use std::path::{Path, PathBuf};
 use common::{ENTITY, ENTITY_FIXTURE, FOO, TEST_CLASS, assert_thrown, mapping_dir};
 use php2rust_doctrine_persistence::mapping::driver::{ClassLocator, FileClassLocator};
 use php2rust_doctrine_persistence::mapping::mapping_exception;
+use php2rust_doctrine_persistence::php_reflection::{ClassInfo, register_class};
 
 use crate::common;
 
@@ -142,4 +143,105 @@ fn testCreateFromSymfonyFinder() {
     let classes = sorted(locator.get_class_names().unwrap());
 
     assert_eq!(names(&[ENTITY, ENTITY_FIXTURE]), classes);
+}
+
+/// `new Phar($pharFile)`, `addFromString()` for each entry and
+/// `stopBuffering()`, in the layout of PHP's manual ("Phar File Format"):
+/// a stub that only halts the compiler, the manifest and the uncompressed
+/// contents. PHP also appends a SHA-256 signature, which the reader does
+/// not check, so none is written.
+fn write_phar(file: &str, entries: &[(&str, &str)]) {
+    fn u32_le(out: &mut Vec<u8>, n: usize) {
+        out.extend_from_slice(&u32::try_from(n).unwrap().to_le_bytes());
+    }
+
+    let mut manifest = Vec::new();
+    u32_le(&mut manifest, entries.len());
+    manifest.extend_from_slice(&[0x11, 0x00]); // API version 1.1.0
+    u32_le(&mut manifest, 0); // global flags
+    u32_le(&mut manifest, 0); // alias
+    u32_le(&mut manifest, 0); // metadata
+    for (name, contents) in entries {
+        u32_le(&mut manifest, name.len());
+        manifest.extend_from_slice(name.as_bytes());
+        u32_le(&mut manifest, contents.len()); // uncompressed size
+        u32_le(&mut manifest, 0); // time stamp
+        u32_le(&mut manifest, contents.len()); // compressed size
+        u32_le(&mut manifest, 0); // CRC32 (not checked)
+        u32_le(&mut manifest, 0o666); // flags: permissions, no compression
+        u32_le(&mut manifest, 0); // metadata
+    }
+
+    let mut out = b"<?php __HALT_COMPILER(); ?>".to_vec();
+    u32_le(&mut out, manifest.len());
+    out.extend_from_slice(&manifest);
+    for (_, contents) in entries {
+        out.extend_from_slice(contents.as_bytes());
+    }
+    fs::write(file, out).unwrap();
+}
+
+/// `unlink($pharFile)`, also when an assertion fails first.
+struct Unlink(String);
+
+impl Drop for Unlink {
+    fn drop(&mut self) {
+        let _ = fs::remove_file(&self.0);
+    }
+}
+
+/// `phar.readonly` is a php.ini setting; a Rust program can always write
+/// the archive, so the test is never skipped. Including the archive's
+/// files declares their classes: here they are declared with those
+/// `phar://` file names.
+#[test]
+fn testWithPharFiles() {
+    common::register_fixtures();
+
+    // Create a temporary Phar file with a PHP class
+    let phar_file = format!("{}/_files/colocated.phar", mapping_dir());
+    let _unlink = Unlink(phar_file.clone());
+    let entries = [
+        (
+            "Entity.php",
+            r"<?php namespace Doctrine\Phar; class Entity {}",
+        ),
+        (
+            "EntityFixture.php",
+            r"<?php namespace Doctrine\Phar; class EntityFixture {}",
+        ),
+        // Excludes directory
+        (
+            "Excluded/EntityExcluded.php",
+            r"<?php namespace Doctrine\Phar\Excluded; class EntityExcluded {}",
+        ),
+        // Excluded file extension
+        ("Foo.mphp", r"<?php namespace Doctrine\Phar; class Foo {}"),
+    ];
+    write_phar(&phar_file, &entries);
+    for (file, class) in [
+        ("Entity.php", r"Doctrine\Phar\Entity"),
+        ("EntityFixture.php", r"Doctrine\Phar\EntityFixture"),
+        (
+            "Excluded/EntityExcluded.php",
+            r"Doctrine\Phar\Excluded\EntityExcluded",
+        ),
+        ("Foo.mphp", r"Doctrine\Phar\Foo"),
+    ] {
+        register_class(ClassInfo::class(class).file(format!("phar://{phar_file}/{file}")));
+    }
+
+    let locator = FileClassLocator::create_from_directories(
+        &[format!("phar://{phar_file}")],
+        &[format!("phar://{phar_file}/Excluded")],
+        ".php",
+    )
+    .unwrap();
+
+    let classes = sorted(locator.get_class_names().unwrap());
+
+    assert_eq!(
+        names(&[r"Doctrine\Phar\Entity", r"Doctrine\Phar\EntityFixture"]),
+        classes
+    );
 }
