@@ -15,7 +15,7 @@ path = "tests/main.rs"
 
 [dependencies]
 php-value = { workspace = true }
-php2rust-doctrine-collections = { git = "https://github.com/php2rust/doctrine--collections-rs", rev = "c801f9a3a2b7376a025fd31d67c61fd8170a19d3" }
+php2rust-doctrine-collections = { git = "https://github.com/php2rust/doctrine--collections-rs", rev = "COLLECTIONS_NEXT" }
 php2rust-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", rev = "24bcc34775482581fe9477f42e8a8ee6363b51a4" }
 
 [dev-dependencies]
@@ -30,6 +30,13 @@ workspace = true
 [workspace]
 resolver = "3"
 
+# One compatibility-tools rev for the whole build: event-manager pins
+# another one, and its errors carry a php2rust-value `Thrown`. A patch must
+# name another source, so it uses the old repository name, which GitHub
+# redirects.
+[patch."https://github.com/php2rust/compatibility-tools"]
+php2rust-value = { git = "https://github.com/php2rust/compatibility-tools-rs", rev = "CT_NEXT" }
+
 # PHP behaviour crates from php2rust/compatibility-tools, pinned to a
 # commit. The alias keeps `php_value::` in code. To work on both
 # repositories, override the git source with a local path in an
@@ -37,7 +44,7 @@ resolver = "3"
 # The DBAL and ORM ports pin the same URL and rev, so a build that uses
 # them together has one php2rust-value and php_value types match.
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "de8a1f2e478d2f7f24d404535b826650a0827d7f" }
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "CT_NEXT" }
 # Lints for every member (`[lints] workspace = true`), the same rule set as
 # symfony-rs and php2rust-compatibility-tools.
 # Lints for every member (`[lints] workspace = true`), the same rule set as
