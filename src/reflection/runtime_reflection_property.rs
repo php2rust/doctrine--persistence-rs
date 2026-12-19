@@ -39,7 +39,7 @@ impl RuntimeReflectionProperty {
 
     /// `getValue($object)`.
     pub fn get_value(&self, object: &dyn PhpObject) -> Value {
-        match php_reflection::read_property(object, self.property.get_name()) {
+        match self.property.read_raw(object) {
             Some(Ok(value)) => value,
             _ => Value::Null,
         }

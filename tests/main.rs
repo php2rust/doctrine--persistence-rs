@@ -32,6 +32,7 @@ mod php_driver_test;
 mod pre_update_event_args_test;
 mod runtime_reflection_property_test;
 mod runtime_reflection_service_test;
+mod shadowed_property_test;
 mod static_php_driver_test;
 mod symfony_file_locator_test;
 mod typed_no_default_reflection_property_test;

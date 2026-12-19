@@ -20,12 +20,14 @@
 //! registers it, once, with [`register_reflection_object`]; that also
 //! registers it with collections' `reflection::register_raw_properties()`,
 //! so `Criteria` matching reads the same properties. Properties are found
-//! by name: a private property that shadows a parent's private property of
-//! the same name is the object's business.
+//! by name; an object that keeps a value for each of two private properties
+//! of the same name, a class's and its parent's, tells them apart in
+//! [`ReflectionObject::raw_property_key`].
 //!
 //! Upstream: none
 
 use std::any::{Any, TypeId};
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::fmt;
 use std::path::PathBuf;
@@ -1054,6 +1056,14 @@ pub trait ReflectionObject: RawProperties {
     /// uninitialized. `None` when the class has no such property.
     fn unset_raw_property(&self, name: &str) -> Option<Result<(), Thrown>>;
 
+    /// The name under which the methods above know the private property
+    /// `$name` of a class: another one than `name` where a child class
+    /// declares a property of the same name and the object keeps both
+    /// values, as PHP does.
+    fn raw_property_key<'a>(&self, _class: &str, name: &'a str) -> Cow<'a, str> {
+        Cow::Borrowed(name)
+    }
+
     /// The object as a `Doctrine\Persistence\Proxy`, when its class
     /// implements it.
     fn as_proxy(&self) -> Option<&dyn Proxy> {
@@ -1061,29 +1071,50 @@ pub trait ReflectionObject: RawProperties {
     }
 }
 
-type Writer = fn(&dyn PhpObject, &str, Option<Value>) -> Option<Result<(), Thrown>>;
+/// A property's name, and its declaring class when it is private.
+#[derive(Clone, Copy)]
+struct PropertyName<'a> {
+    private_to: Option<&'a str>,
+    name: &'a str,
+}
+
+impl<'a> PropertyName<'a> {
+    fn key<T: ReflectionObject>(self, object: &T) -> Cow<'a, str> {
+        self.private_to.map_or(Cow::Borrowed(self.name), |class| {
+            object.raw_property_key(class, self.name)
+        })
+    }
+}
+
+type Reader = fn(&dyn PhpObject, PropertyName<'_>) -> Option<Result<Value, Thrown>>;
+type Writer = fn(&dyn PhpObject, PropertyName<'_>, Option<Value>) -> Option<Result<(), Thrown>>;
 
 struct Accessors {
-    read: fn(&dyn PhpObject, &str) -> Option<Result<Value, Thrown>>,
+    read: Reader,
     write: Writer,
     proxy: for<'a> fn(&'a dyn PhpObject) -> Option<&'a dyn Proxy>,
 }
 
 static OBJECTS: RwLock<Vec<(TypeId, Accessors)>> = RwLock::new(Vec::new());
 
-fn read<T: ReflectionObject>(object: &dyn PhpObject, name: &str) -> Option<Result<Value, Thrown>> {
-    object.downcast_ref::<T>()?.raw_property(name)
+fn read<T: ReflectionObject>(
+    object: &dyn PhpObject,
+    name: PropertyName<'_>,
+) -> Option<Result<Value, Thrown>> {
+    let object = object.downcast_ref::<T>()?;
+    object.raw_property(&name.key(object))
 }
 
 fn write<T: ReflectionObject>(
     object: &dyn PhpObject,
-    name: &str,
+    name: PropertyName<'_>,
     value: Option<Value>,
 ) -> Option<Result<(), Thrown>> {
     let object = object.downcast_ref::<T>()?;
+    let name = name.key(object);
     match value {
-        Some(value) => object.set_raw_property(name, value),
-        None => object.unset_raw_property(name),
+        Some(value) => object.set_raw_property(&name, value),
+        None => object.unset_raw_property(&name),
     }
 }
 
@@ -1125,10 +1156,24 @@ fn accessors<R>(object: &dyn PhpObject, f: impl FnOnce(&Accessors) -> R) -> Opti
 /// when the object has no such property. An object whose class is not
 /// registered is read through its public properties.
 pub fn read_property(object: &dyn PhpObject, name: &str) -> Option<Result<Value, Thrown>> {
+    read_named(
+        object,
+        PropertyName {
+            private_to: None,
+            name,
+        },
+    )
+}
+
+fn read_named(object: &dyn PhpObject, name: PropertyName<'_>) -> Option<Result<Value, Thrown>> {
     if let Some(reader) = accessors(object, |a| a.read) {
         return reader(object, name);
     }
-    object.properties().get(&Key::from(name)).cloned().map(Ok)
+    object
+        .properties()
+        .get(&Key::from(name.name))
+        .cloned()
+        .map(Ok)
 }
 
 /// Writes (`Some`) or unsets (`None`) the property `name` of `object`.
@@ -1137,14 +1182,30 @@ pub fn write_property(
     name: &str,
     value: Option<Value>,
 ) -> Result<(), Thrown> {
+    write_named(
+        object,
+        PropertyName {
+            private_to: None,
+            name,
+        },
+        value,
+    )
+}
+
+fn write_named(
+    object: &dyn PhpObject,
+    name: PropertyName<'_>,
+    value: Option<Value>,
+) -> Result<(), Thrown> {
     let writer = accessors(object, |a| a.write);
     let result = writer.and_then(|w| w(object, name, value));
     result.unwrap_or_else(|| {
         Err(Thrown::new(
             "Error",
             format!(
-                "Cannot modify property {}::${name}: the class is not registered with register_reflection_object()",
-                object.class()
+                "Cannot modify property {}::${}: the class is not registered with register_reflection_object()",
+                object.class(),
+                name.name
             ),
             0,
         ))
@@ -1273,10 +1334,23 @@ impl ReflectionProperty {
         self.info.default.clone().unwrap_or_default()
     }
 
+    fn property_name(&self) -> PropertyName<'_> {
+        PropertyName {
+            private_to: self.is_private().then_some(self.class.name.as_str()),
+            name: &self.info.name,
+        }
+    }
+
+    /// [`read_property`] of this property: a private one is the one its
+    /// class declares, not a child class's of the same name.
+    pub fn read_raw(&self, object: &dyn PhpObject) -> Option<Result<Value, Thrown>> {
+        read_named(object, self.property_name())
+    }
+
     /// `getValue($object)`: the `Error` for a typed property that is not
     /// initialized.
     pub fn get_value(&self, object: &dyn PhpObject) -> Result<Value, Thrown> {
-        match read_property(object, &self.info.name) {
+        match self.read_raw(object) {
             Some(result) => result,
             None if self.has_type() => Err(self.uninitialized_error()),
             None => Ok(Value::Null),
@@ -1285,17 +1359,17 @@ impl ReflectionProperty {
 
     /// `isInitialized($object)`.
     pub fn is_initialized(&self, object: &dyn PhpObject) -> bool {
-        matches!(read_property(object, &self.info.name), Some(Ok(_)))
+        matches!(self.read_raw(object), Some(Ok(_)))
     }
 
     /// `setValue($object, $value)`.
     pub fn set_value(&self, object: &dyn PhpObject, value: Value) -> Result<(), Thrown> {
-        write_property(object, &self.info.name, Some(value))
+        write_named(object, self.property_name(), Some(value))
     }
 
     /// `unset($object->name)` from the declaring class's scope.
     pub fn unset_value(&self, object: &dyn PhpObject) -> Result<(), Thrown> {
-        write_property(object, &self.info.name, None)
+        write_named(object, self.property_name(), None)
     }
 
     fn uninitialized_error(&self) -> Thrown {

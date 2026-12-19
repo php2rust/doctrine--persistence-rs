@@ -57,7 +57,9 @@ Not reproduced, and so not claimed:
 - Reflection knows only registered classes (`php_reflection`), not the
   classes PHP would autoload; `FileClassLocator` finds a class by the file
   it is registered with, not by including the file. An object's
-  properties are found by name only (`ReflectionObject`); writing to an
+  properties are found by name (`ReflectionObject`); a private property a
+  child class declares again is a value of its own only on an object that
+  says so (`ReflectionObject::raw_property_key()`). Writing to an
   object of an unregistered type is an `Error` whose text is the port's.
 - PHP's `TypeError`s for user functions end with `, called in <file> on
   line <line>`; the port's stop before that tail.
