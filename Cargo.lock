@@ -73,7 +73,7 @@ dependencies = [
 [[package]]
 name = "php2rust-doctrine-event-manager"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--event-manager-rs?rev=afb861408f8f3774776fd95ee70da23e7dbbcb9f#afb861408f8f3774776fd95ee70da23e7dbbcb9f"
+source = "git+https://github.com/php2rust/doctrine--event-manager-rs?rev=d4ca2be79c2035c301319b035eb5396c3d11f2af#d4ca2be79c2035c301319b035eb5396c3d11f2af"
 dependencies = [
  "php2rust-value",
 ]
