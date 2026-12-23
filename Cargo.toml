@@ -16,8 +16,8 @@ path = "tests/main.rs"
 [dependencies]
 php2rust-doctrine-deprecations = { workspace = true }
 php-value = { workspace = true }
-php2rust-doctrine-collections = { git = "https://github.com/php2rust/doctrine--collections-rs", rev = "bea8a1df7129c6f1821fda3c05712f046f416d47" }
-php2rust-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", rev = "9e9c3d51a3ded3ec573ad39039cb7ea94f27f89e" }
+php2rust-doctrine-collections = { git = "https://github.com/php2rust/doctrine--collections-rs", branch = "main" }
+php2rust-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", branch = "main" }
 
 [dev-dependencies]
 php-value = { workspace = true, features = ["vectors"] }
@@ -31,15 +31,15 @@ workspace = true
 [workspace]
 resolver = "3"
 
-# PHP behaviour crates from php2rust/compatibility-tools, pinned to a
-# commit. The alias keeps `php_value::` in code. To work on both
-# repositories, override the git source with a local path in an
-# uncommitted .cargo/config.toml (see README.md).
-# The DBAL and ORM ports pin the same URL and rev, so a build that uses
-# them together has one php2rust-value and php_value types match.
+# PHP behaviour crates from php2rust/compatibility-tools. The php2rust
+# repositories name each other by `branch = "main"`, so a build has one copy
+# of each crate; Cargo.lock records the commits. The alias keeps
+# `php_value::` in code. To work on both repositories, override the git
+# source with a local path in an uncommitted .cargo/config.toml (see
+# README.md).
 [workspace.dependencies]
-php2rust-doctrine-deprecations = { git = "https://github.com/php2rust/doctrine--deprecations-rs", rev = "4f1442ca18b8619989a8925be4fc1b0390840e46" }
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "caad50e90883b96b4ac9403567726f62843d1e16" }
+php2rust-doctrine-deprecations = { git = "https://github.com/php2rust/doctrine--deprecations-rs", branch = "main" }
+php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 # Lints for every member (`[lints] workspace = true`), the same rule set as
 # symfony-rs and php2rust-compatibility-tools.
 # Lints for every member (`[lints] workspace = true`), the same rule set as
