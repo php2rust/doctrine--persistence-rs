@@ -20,6 +20,7 @@ const BASE: &str = "Shadow\\Base";
 const CHILD: &str = "Shadow\\Child";
 
 /// A `Shadow\Child`: `$secret` of each class, and the parent's `$own`.
+#[derive(Debug)]
 struct Child(Mutex<[(&'static str, Option<Value>); 3]>);
 
 impl Child {
