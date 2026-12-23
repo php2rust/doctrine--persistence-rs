@@ -88,7 +88,16 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 [[package]]
 name = "php2rust-doctrine-collections"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--collections-rs?rev=37f6b78db3e4989ba62ef6ab81688aee7fc1b275#37f6b78db3e4989ba62ef6ab81688aee7fc1b275"
+source = "git+https://github.com/php2rust/doctrine--collections-rs?rev=bea8a1df7129c6f1821fda3c05712f046f416d47#bea8a1df7129c6f1821fda3c05712f046f416d47"
+dependencies = [
+ "php2rust-doctrine-deprecations",
+ "php2rust-value",
+]
+
+[[package]]
+name = "php2rust-doctrine-deprecations"
+version = "0.1.0"
+source = "git+https://github.com/php2rust/doctrine--deprecations-rs?rev=4f1442ca18b8619989a8925be4fc1b0390840e46#4f1442ca18b8619989a8925be4fc1b0390840e46"
 dependencies = [
  "php2rust-value",
 ]
@@ -106,6 +115,7 @@ name = "php2rust-doctrine-persistence"
 version = "0.1.0"
 dependencies = [
  "php2rust-doctrine-collections",
+ "php2rust-doctrine-deprecations",
  "php2rust-doctrine-event-manager",
  "php2rust-value",
  "serde_json",
