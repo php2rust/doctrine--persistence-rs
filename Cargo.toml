@@ -14,6 +14,7 @@ name = "integration"
 path = "tests/main.rs"
 
 [dependencies]
+php2rust-doctrine-deprecations = { workspace = true }
 php-value = { workspace = true }
 php2rust-doctrine-collections = { git = "https://github.com/php2rust/doctrine--collections-rs", rev = "37f6b78db3e4989ba62ef6ab81688aee7fc1b275" }
 php2rust-doctrine-event-manager = { git = "https://github.com/php2rust/doctrine--event-manager-rs", rev = "9e9c3d51a3ded3ec573ad39039cb7ea94f27f89e" }
@@ -37,6 +38,7 @@ resolver = "3"
 # The DBAL and ORM ports pin the same URL and rev, so a build that uses
 # them together has one php2rust-value and php_value types match.
 [workspace.dependencies]
+php2rust-doctrine-deprecations = { git = "https://github.com/php2rust/doctrine--deprecations-rs", rev = "4f1442ca18b8619989a8925be4fc1b0390840e46" }
 php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", rev = "caad50e90883b96b4ac9403567726f62843d1e16" }
 # Lints for every member (`[lints] workspace = true`), the same rule set as
 # symfony-rs and php2rust-compatibility-tools.
