@@ -640,9 +640,20 @@ pub fn register_class(info: ClassInfo) -> bool {
     CLASSES.write().ignore_poison().add(info)
 }
 
+/// `name` without one leading `\`, as PHP's lookups of a class name take
+/// it (`\\A` is not a name).
+fn without_leading_backslash(name: &str) -> &str {
+    name.strip_prefix('\\').unwrap_or(name)
+}
+
 /// The declared class, interface, trait or enum `name` (without case, as
-/// PHP looks names up; a leading `\` is not part of a name).
+/// PHP looks names up; one leading `\` is not part of a name).
 pub fn class_info(name: &str) -> Option<Arc<ClassInfo>> {
+    declared_class(without_leading_backslash(name))
+}
+
+/// The declared class `name`, as its declaration writes the name.
+fn declared_class(name: &str) -> Option<Arc<ClassInfo>> {
     CLASSES
         .read()
         .ignore_poison()
@@ -699,6 +710,11 @@ pub fn class_parents(name: &str) -> Option<Vec<String>> {
 /// class or an implemented interface (of the class or a parent, and the
 /// interfaces those extend).
 pub fn is_a(class: &str, parent: &str) -> bool {
+    let parent = without_leading_backslash(parent);
+    let class = without_leading_backslash(class);
+    if class.starts_with('\\') {
+        return false;
+    }
     let mut pending = vec![class.to_owned()];
     let mut seen: Vec<String> = Vec::new();
     while let Some(name) = pending.pop() {
@@ -709,7 +725,7 @@ pub fn is_a(class: &str, parent: &str) -> bool {
             continue;
         }
         seen.push(name.clone());
-        if let Some(info) = class_info(&name) {
+        if let Some(info) = declared_class(&name) {
             pending.extend(info.parent.iter().cloned());
             pending.extend(info.interfaces.iter().cloned());
         }
@@ -727,7 +743,7 @@ pub fn method_exists(class: &str, method: &str) -> bool {
     find_method(class, method).is_some()
 }
 
-fn find_method(class: &str, method: &str) -> Option<MethodInfo> {
+pub(crate) fn find_method(class: &str, method: &str) -> Option<MethodInfo> {
     let mut current = class_info(class);
     let mut depth = 0;
     while let Some(info) = current {
@@ -945,7 +961,11 @@ impl ReflectionClass {
 
     /// `isSubclassOf($class)`.
     pub fn is_subclass_of(&self, class: &str) -> bool {
-        !self.info.name.eq_ignore_ascii_case(class) && is_a(&self.info.name, class)
+        !self
+            .info
+            .name
+            .eq_ignore_ascii_case(without_leading_backslash(class))
+            && is_a(&self.info.name, class)
     }
 
     /// `getFileName()`: `None` for `false`.
@@ -1167,7 +1187,11 @@ pub struct ReflectionProperty {
 impl ReflectionProperty {
     /// `new ReflectionProperty($class, $name)`.
     pub fn new(class: &str, name: &str) -> Result<Self, Thrown> {
-        let reflection = ReflectionClass::new(class)?;
+        let info = class_info(class).ok_or_else(|| {
+            // Unlike ReflectionClass, with the code 0.
+            reflection_exception(format!("Class \"{class}\" does not exist"))
+        })?;
+        let reflection = ReflectionClass { info };
         let (declaring, info) = reflection.find_property(name).ok_or_else(|| {
             reflection_exception(format!(
                 "Property {}::${name} does not exist",

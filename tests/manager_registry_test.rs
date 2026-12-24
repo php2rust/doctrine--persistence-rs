@@ -7,6 +7,7 @@
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
+use std::thread;
 
 use common::{
     MockMappingDriver, MockObjectManager, OTHER_TEST_OBJECT, StubClassMetadata,
@@ -105,7 +106,26 @@ impl AbstractManagerRegistry for TestManagerRegistry {
     }
 
     fn reset_service(&self, name: &str) {
-        self.services.lock().unwrap().remove(name);
+        let mock = self.services.lock().unwrap().remove(name);
+        if let Some(mock) = mock {
+            assert_never_cleared(&mock);
+        }
+    }
+}
+
+/// `$mock->expects($this->never())->method('clear')`, for every manager
+/// when its registry goes (or resets it).
+fn assert_never_cleared(mock: &MockObjectManager) {
+    if !thread::panicking() {
+        assert!(mock.calls_of("clear").is_empty());
+    }
+}
+
+impl Drop for TestManagerRegistry {
+    fn drop(&mut self) {
+        for mock in self.services.lock().unwrap().values() {
+            assert_never_cleared(mock);
+        }
     }
 }
 
@@ -150,18 +170,10 @@ fn two_managers() -> TestManagerRegistry {
     )
 }
 
-/// `$mock->expects($this->never())->method('clear')`.
-fn assert_never_cleared(mr: &TestManagerRegistry) {
-    for mock in mr.services.lock().unwrap().values() {
-        assert!(mock.calls_of("clear").is_empty());
-    }
-}
-
 #[test]
 fn testGetManagerForClass() {
     let mr = set_up();
     assert!(mr.get_manager_for_class(TEST_OBJECT).unwrap().is_some());
-    assert_never_cleared(&mr);
 }
 
 #[test]

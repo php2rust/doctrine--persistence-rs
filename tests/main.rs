@@ -25,6 +25,7 @@ mod enum_reflection_property_test;
 mod file_class_locator_test;
 mod file_driver_test;
 mod manager_registry_test;
+mod mapping_vectors;
 mod object_manager_decorator_test;
 mod object_manager_into_any_test;
 mod persistence_vectors;

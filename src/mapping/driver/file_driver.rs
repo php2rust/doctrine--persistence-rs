@@ -183,25 +183,29 @@ impl<T: FileDriverImpl> FileDriver<T> {
     /// caching of metadata is in place, however hits very hard in
     /// scenarios where no caching is used.
     pub fn initialize(&self) -> Result<(), Thrown> {
-        let mut class_cache = Vec::new();
+        *self.class_cache.lock().ignore_poison() = Some(Vec::new());
         let global_basename = self.get_global_basename();
-        if !global_basename.is_empty() {
-            let locator = self.get_locator();
-            for path in locator.get_paths() {
-                let file = format!(
-                    "{path}/{global_basename}{}",
-                    locator.get_file_extension().unwrap_or_default()
-                );
-                if !files::is_file(&file) {
-                    continue;
-                }
-
-                for (name, element) in self.inner.load_mapping_file(&file)? {
-                    upsert(&mut class_cache, name, element);
-                }
+        if global_basename.is_empty() {
+            return Ok(());
+        }
+        let locator = self.get_locator();
+        for path in locator.get_paths() {
+            let file = format!(
+                "{path}/{global_basename}{}",
+                locator.get_file_extension().unwrap_or_default()
+            );
+            if !files::is_file(&file) {
+                continue;
+            }
+            // A file that throws leaves what the files before it gave, and
+            // the driver is initialized, as in PHP.
+            let loaded = self.inner.load_mapping_file(&file)?;
+            let mut class_cache = self.class_cache.lock().ignore_poison();
+            let class_cache = class_cache.get_or_insert_with(Vec::new);
+            for (name, element) in loaded {
+                upsert(class_cache, name, element);
             }
         }
-        *self.class_cache.lock().ignore_poison() = Some(class_cache);
         Ok(())
     }
 

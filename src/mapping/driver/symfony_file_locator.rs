@@ -166,8 +166,13 @@ impl FileLocator for SymfonyFileLocator {
                 );
             }
 
+            // Every directory has an entry (`.`), so PHP always gets here.
+            let extension = self
+                .file_extension
+                .as_deref()
+                .ok_or_else(files::null_suffix)?;
             for file in files::walk(path)? {
-                let file_name = basename_without(&file.basename, self.extension());
+                let file_name = basename_without(&file.basename, extension);
 
                 if file_name == file.basename || file_name == global_basename {
                     continue;
@@ -209,7 +214,10 @@ impl FileLocator for SymfonyFileLocator {
             return Ok(found);
         }
 
-        let short_name = class_name.rsplit(['\\', '/']).next().unwrap_or(class_name);
+        // basename()
+        let separators = ['\\', '/'];
+        let short_name = class_name.trim_end_matches(separators);
+        let short_name = short_name.rsplit(separators).next().unwrap_or(short_name);
         Err(mapping_exception::mapping_file_not_found(
             class_name,
             &format!("{short_name}{}", self.extension()),
