@@ -95,6 +95,15 @@ pub fn walk(dir: &str) -> Result<Vec<FoundFile>, Thrown> {
     Ok(found)
 }
 
+/// `$file->getBasename(null)`, which `strict_types` refuses.
+pub(crate) fn null_suffix() -> Thrown {
+    Thrown::new(
+        "TypeError",
+        "SplFileInfo::getBasename(): Argument #1 ($suffix) must be of type string, null given",
+        0,
+    )
+}
+
 fn failed_to_open(dir: &str, error: impl Display) -> Thrown {
     Thrown::new(
         "UnexpectedValueException",

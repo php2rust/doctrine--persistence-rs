@@ -18,6 +18,9 @@ use crate::php_reflection::{self, PropertyAccessor, ReflectionProperty};
 #[derive(Debug, Clone)]
 pub struct RuntimeReflectionProperty {
     property: ReflectionProperty,
+    /// The `(array)` key of a private property has the class name as it was
+    /// given: with another case, PHP finds no value.
+    is_key_known: bool,
 }
 
 impl RuntimeReflectionProperty {
@@ -27,8 +30,12 @@ impl RuntimeReflectionProperty {
     /// `new RuntimeReflectionProperty($class, $name)`: the
     /// `ReflectionException` when there is no such property.
     pub fn new(class: &str, name: &str) -> Result<Self, Thrown> {
+        let property = ReflectionProperty::new(class, name)?;
+        let is_key_known =
+            !property.is_private() || class.trim_start_matches('\\') == property.class();
         Ok(Self {
-            property: ReflectionProperty::new(class.trim_start_matches('\\'), name)?,
+            property,
+            is_key_known,
         })
     }
 
@@ -39,6 +46,9 @@ impl RuntimeReflectionProperty {
 
     /// `getValue($object)`.
     pub fn get_value(&self, object: &dyn PhpObject) -> Value {
+        if !self.is_key_known {
+            return Value::Null;
+        }
         match php_reflection::read_property(object, self.property.get_name()) {
             Some(Ok(value)) => value,
             _ => Value::Null,
@@ -47,7 +57,8 @@ impl RuntimeReflectionProperty {
 
     /// `setValue($object, $value)`: on a proxy that is not initialized,
     /// with `__setInitialized()` around the write (and no write when the
-    /// proxy has no such method).
+    /// proxy has no such method). As in PHP, a write that fails leaves the
+    /// proxy marked as initialized.
     pub fn set_value(&self, object: &dyn PhpObject, value: Value) -> Result<(), Thrown> {
         let Some(proxy) = php_reflection::as_proxy(object).filter(|p| !p.is_initialized()) else {
             return self.property.set_value(object, value);
@@ -57,9 +68,9 @@ impl RuntimeReflectionProperty {
             return Ok(());
         }
 
-        let result = self.property.set_value(object, value);
+        self.property.set_value(object, value)?;
         proxy.set_initialized(false);
-        result
+        Ok(())
     }
 }
 

@@ -91,8 +91,13 @@ impl FileLocator for DefaultFileLocator {
                 );
             }
 
+            // Every directory has an entry (`.`), so PHP always gets here.
+            let extension = self
+                .file_extension
+                .as_deref()
+                .ok_or_else(files::null_suffix)?;
             for file in files::walk(path)? {
-                let file_name = basename_without(&file.basename, self.extension());
+                let file_name = basename_without(&file.basename, extension);
 
                 if file_name == file.basename || file_name == global_basename {
                     continue;

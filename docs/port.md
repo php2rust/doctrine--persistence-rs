@@ -52,32 +52,7 @@ with the public defaults).
 | `StaticPHPDriver`: `loadMetadata()` calls the class's static `loadMetadata`, class names from paths or a class locator; its public methods in the class table are PHP's four | `Mapping/Driver/StaticPHPDriver.php` | StaticPHPDriverTest (4) |
 | `PHPDriver`: a `FileDriver` with the `.php` extension; a mapping file that returns a closure is called with the metadata; otherwise `Error` (not `CompileError`) from the first include falls back to the legacy include with `$metadata` in scope and triggers the `pull/450` deprecation; errors from the closure propagate. What including a file does is declared with `register_mapping_file()` | `Mapping/Driver/PHPDriver.php` | PHPDriverTest (4, with both `TestWith` rows); port tests for `CompileError`, `Exception` and the double include |
 
-Not reproduced, and so not claimed:
-
-- Reflection knows only registered classes (`php_reflection`), not the
-  classes PHP would autoload; `FileClassLocator` finds a class by the file
-  it is registered with, not by including the file. An object's
-  properties are found by name only (`ReflectionObject`); writing to an
-  object of an unregistered type is an `Error` whose text is the port's.
-- PHP's `TypeError`s for user functions end with `, called in <file> on
-  line <line>`; the port's stop before that tail.
-- `EnumReflectionProperty` passes `null` in an array to `from()` as `0`, as
-  PHP 8.4 does, without PHP's deprecation notice. Assigning an enum of
-  another class is checked by the typed property in PHP, not by the port.
-- A Phar archive's signature is not checked, so a tampered or unsigned
-  archive is read where PHP (`phar.require_hash`) refuses it; reading an
-  entry's contents is not supported (including a file is declared, see
-  above).
-- `setMetadataFor()` through the erased `ClassMetadataFactory` with metadata
-  of another type is a `TypeError` whose text is the port's.
-- The PSR-6 cache (`cache::ArrayCachePool`) keeps shared values, not
-  serialized copies.
-- Paths are strings; `realpath()` follows the platform.
-- `PHPDriver` runs no PHP: a mapping file is found by its `realpath()` in
-  the `register_mapping_file()` table. Including a file that is not
-  registered throws a `LogicException` whose text is the port's.
-  `loadMappingFile()` outside `loadMetadataForClass()` (a global basename,
-  `getElement()`) always throws PHP's uninitialized typed property
-  `Error`; PHP would reuse the metadata of the last call.
-- Deprecations (`deprecations`) are counted per thread, while tracking is
-  enabled, and their messages are not kept.
+The differences from PHP, with their reasons and tests, are in
+[differences.md](differences.md). `tests/mapping_vectors.rs` replays 851
+recorded cases of the class name lookups, the file locators, `FileDriver` and
+`MappingDriverChain` (oracle/recorders/mapping.php).
