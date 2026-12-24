@@ -3,7 +3,7 @@
 //!
 //! Upstream: doctrine/persistence src/PropertyChangedListener.php
 
-use php_value::{Object, Value};
+use php2rs_compatibility_tools::value::{Object, Value};
 
 /// `Doctrine\Persistence\PropertyChangedListener`.
 pub trait PropertyChangedListener: Send + Sync {

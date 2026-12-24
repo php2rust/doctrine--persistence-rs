@@ -8,9 +8,9 @@
 use std::sync::Arc;
 
 use common::{ENTITY, ENTITY_FIXTURE, TEST_CLASS, mapping_dir};
-use php_value::Thrown;
-use php2rust_doctrine_persistence::mapping::ClassMetadata;
-use php2rust_doctrine_persistence::mapping::driver::{
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_persistence::mapping::ClassMetadata;
+use php2rs_doctrine_persistence::mapping::driver::{
     ClassLocator, ClassNames, ColocatedMappingDriver, MappingDriver,
 };
 

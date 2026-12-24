@@ -3,7 +3,7 @@
 //!
 //! Upstream: doctrine/persistence src/ObjectRepository.php
 
-use php_value::{Object, PhpArray, Thrown, Value};
+use php2rs_compatibility_tools::value::{Object, PhpArray, Thrown, Value};
 
 /// `Doctrine\Persistence\ObjectRepository`.
 pub trait ObjectRepository: Send + Sync {

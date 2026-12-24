@@ -22,10 +22,10 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Once};
 use std::{env, fs};
 
-use php_value::{Thrown, Value};
-use php2rust_doctrine_persistence::deprecations;
-use php2rust_doctrine_persistence::mapping::ClassMetadata;
-use php2rust_doctrine_persistence::mapping::driver::{
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_doctrine_persistence::deprecations;
+use php2rs_doctrine_persistence::mapping::ClassMetadata;
+use php2rs_doctrine_persistence::mapping::driver::{
     Included, MappingDriver, NOT_RETURNING_A_CLOSURE, PHPDriver, register_mapping_file,
 };
 

@@ -10,9 +10,9 @@ use common::{
     MockMappingDriver, MockObjectManager, StubClassMetadata, StubObjectRepository, TEST_OBJECT,
     TestClassMetadataFactory, new_test_object, same,
 };
-use php_value::{Object, Value};
-use php2rust_doctrine_persistence::mapping::{ClassMetadata, ClassMetadataFactory};
-use php2rust_doctrine_persistence::{ObjectManager, ObjectManagerDecorator};
+use php2rs_compatibility_tools::value::{Object, Value};
+use php2rs_doctrine_persistence::mapping::{ClassMetadata, ClassMetadataFactory};
+use php2rs_doctrine_persistence::{ObjectManager, ObjectManagerDecorator};
 
 use crate::common;
 

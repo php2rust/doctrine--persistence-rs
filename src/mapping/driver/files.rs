@@ -17,7 +17,7 @@ use std::fmt::Display;
 use std::fs;
 use std::path::{MAIN_SEPARATOR, Path, PathBuf};
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 /// `is_file($path)`.
 pub fn is_file(path: &str) -> bool {

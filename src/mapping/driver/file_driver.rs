@@ -15,7 +15,7 @@
 
 use std::sync::{Arc, Mutex, RwLock};
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use crate::mapping::driver::{DefaultFileLocator, FileLocator, MappingDriver, files};
 use crate::mapping::{ClassMetadata, mapping_exception};

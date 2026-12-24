@@ -9,14 +9,14 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
 use common::{FixtureObject, FixtureProperty};
-use php_value::{Key, PhpArray, PhpObject, Thrown, Value};
-use php2rust_doctrine_collections::reflection::RawProperties;
-use php2rust_doctrine_persistence::php_reflection::{
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpObject, Thrown, Value};
+use php2rs_doctrine_collections::reflection::RawProperties;
+use php2rs_doctrine_persistence::php_reflection::{
     ClassInfo, MethodInfo, PropertyInfo, ReflectionObject, register_class,
     register_reflection_object,
 };
-use php2rust_doctrine_persistence::reflection::RuntimeReflectionProperty;
-use php2rust_doctrine_persistence::{Proxy, proxy};
+use php2rs_doctrine_persistence::reflection::RuntimeReflectionProperty;
+use php2rs_doctrine_persistence::{Proxy, proxy};
 
 use crate::common;
 

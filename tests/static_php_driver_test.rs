@@ -9,10 +9,10 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
 use common::{ENTITY, StubClassMetadata, mapping_dir};
-use php2rust_doctrine_persistence::mapping::driver::{
+use php2rs_doctrine_persistence::mapping::driver::{
     ClassNames, MappingDriver, StaticPHPDriver, StaticPHPDriverPaths,
 };
-use php2rust_doctrine_persistence::php_reflection::{self, MethodInfo};
+use php2rs_doctrine_persistence::php_reflection::{self, MethodInfo};
 
 /// `ReflectionClass::getMethods(IS_PUBLIC)` reads the class table, where
 /// `StaticPHPDriver` is declared with the methods PHP's class has. The

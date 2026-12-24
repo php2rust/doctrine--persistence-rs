@@ -31,9 +31,9 @@ use std::fmt;
 use std::path::PathBuf;
 use std::sync::{Arc, LazyLock, RwLock};
 
-use php_value::object::{GenericObject, StdClass};
-use php_value::{Key, Object, PhpArray, PhpObject, Thrown, Value};
-use php2rust_doctrine_collections::reflection::{RawProperties, register_raw_properties};
+use php2rs_compatibility_tools::value::object::{GenericObject, StdClass};
+use php2rs_compatibility_tools::value::{Key, Object, PhpArray, PhpObject, Thrown, Value};
+use php2rs_doctrine_collections::reflection::{RawProperties, register_raw_properties};
 
 use crate::mapping::ClassMetadata;
 use crate::poison::IgnorePoison;

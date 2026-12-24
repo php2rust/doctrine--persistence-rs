@@ -10,7 +10,7 @@
 
 use std::sync::{Arc, Mutex, RwLock};
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use crate::mapping::driver::{ClassLocator, FileClassLocator};
 use crate::mapping::mapping_exception;

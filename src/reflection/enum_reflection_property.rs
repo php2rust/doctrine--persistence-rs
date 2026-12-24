@@ -12,8 +12,8 @@
 
 use std::sync::Arc;
 
-use php_value::object::{EnumCase, backed_enum_from};
-use php_value::{Object, PhpArray, PhpObject, Thrown, Value};
+use php2rs_compatibility_tools::value::object::{EnumCase, backed_enum_from};
+use php2rs_compatibility_tools::value::{Object, PhpArray, PhpObject, Thrown, Value};
 
 use crate::php_reflection::{self, PropertyAccessor, ReflectionProperty};
 

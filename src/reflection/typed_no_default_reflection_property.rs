@@ -5,7 +5,7 @@
 
 use std::ops::Deref;
 
-use php_value::{PhpObject, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpObject, Thrown, Value};
 
 use crate::php_reflection::{PropertyAccessor, ReflectionProperty};
 use crate::reflection::RuntimeReflectionProperty;

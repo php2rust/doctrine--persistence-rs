@@ -6,7 +6,7 @@
 use std::any::Any;
 use std::sync::Arc;
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 /// A connection: any object (a DBAL connection, downcast by the caller).
 pub type Connection = Arc<dyn Any + Send + Sync>;

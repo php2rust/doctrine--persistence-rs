@@ -2,7 +2,7 @@
 //!
 //! Upstream: doctrine/persistence src/Mapping/Driver/ClassNames.php
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use crate::mapping::driver::ClassLocator;
 

@@ -10,7 +10,7 @@
 //!
 //! Upstream: doctrine/persistence src/Reflection/RuntimeReflectionProperty.php
 
-use php_value::{PhpObject, Thrown, Value};
+use php2rs_compatibility_tools::value::{PhpObject, Thrown, Value};
 
 use crate::php_reflection::{self, PropertyAccessor, ReflectionProperty};
 

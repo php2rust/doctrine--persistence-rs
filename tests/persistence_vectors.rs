@@ -17,14 +17,15 @@
 use std::sync::{Arc, OnceLock};
 
 use common::{FixtureObject, FixtureProperty};
-use php_value::object::EnumCase;
-use php_value::vectors::{Outcome, decode, outcome};
-use php_value::{Thrown, Value};
-use php2rust_doctrine_persistence::php_reflection::{
+use php2rs_compatibility_tools::value as php_value;
+use php2rs_compatibility_tools::value::object::EnumCase;
+use php2rs_compatibility_tools::value::vectors::{Outcome, decode, outcome};
+use php2rs_compatibility_tools::value::{Thrown, Value};
+use php2rs_doctrine_persistence::php_reflection::{
     ClassInfo, PropertyAccessor, PropertyInfo, ReflectionClass, ReflectionProperty, register_class,
 };
-use php2rust_doctrine_persistence::reflection::EnumReflectionProperty;
-use php2rust_doctrine_persistence::{
+use php2rs_doctrine_persistence::reflection::EnumReflectionProperty;
+use php2rs_doctrine_persistence::{
     AbstractManagerRegistry, ManagerRegistry, ManagerRegistryState, Service,
 };
 use serde_json::Value as Json;

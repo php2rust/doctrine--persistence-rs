@@ -6,7 +6,7 @@
 use std::collections::HashSet;
 use std::sync::{Arc, RwLock};
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use crate::mapping::driver::MappingDriver;
 use crate::mapping::{ClassMetadata, mapping_exception};

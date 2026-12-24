@@ -14,23 +14,23 @@ use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, LazyLock, Mutex};
 
-use php_value::{Key, PhpArray, PhpObject, Thrown, Value};
-use php2rust_doctrine_collections::reflection::RawProperties;
-use php2rust_doctrine_persistence::mapping::driver::{
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpObject, Thrown, Value};
+use php2rs_doctrine_collections::reflection::RawProperties;
+use php2rs_doctrine_persistence::mapping::driver::{
     ClassLocator, DefaultFileLocator, FileClassLocator, FileDriver, FileDriverImpl, FileLocator,
     MappingDriver, MappingDriverChain, StaticPHPDriver, StaticPHPDriverPaths, SymfonyFileLocator,
 };
-use php2rust_doctrine_persistence::mapping::{
+use php2rs_doctrine_persistence::mapping::{
     ClassMetadata, ReflectionService, RuntimeReflectionService,
 };
-use php2rust_doctrine_persistence::php_reflection::{
+use php2rs_doctrine_persistence::php_reflection::{
     self, ClassInfo, MethodInfo, PropertyInfo, ReflectionObject, Visibility, register_class,
     register_reflection_object,
 };
-use php2rust_doctrine_persistence::reflection::{
+use php2rs_doctrine_persistence::reflection::{
     RuntimeReflectionProperty, TypedNoDefaultReflectionProperty,
 };
-use php2rust_doctrine_persistence::{Proxy, proxy};
+use php2rs_doctrine_persistence::{Proxy, proxy};
 use serde_json::{Value as Json, json};
 
 use crate::common::{self, FixtureObject, FixtureProperty, StubClassMetadata};

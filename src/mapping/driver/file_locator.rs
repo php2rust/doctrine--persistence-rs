@@ -6,7 +6,7 @@
 //!
 //! Upstream: doctrine/persistence src/Mapping/Driver/FileLocator.php
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 /// `Doctrine\Persistence\Mapping\Driver\FileLocator`.
 pub trait FileLocator: Send + Sync {
