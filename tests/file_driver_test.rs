@@ -10,9 +10,9 @@ use std::sync::{Arc, Mutex};
 use common::{
     ANOTHER_GLOBAL_CLASS, GLOBAL_CLASS, NOT_LOADED_CLASS, TestClassMetadata, mapping_dir,
 };
-use php_value::Thrown;
-use php2rust_doctrine_persistence::mapping::ClassMetadata;
-use php2rust_doctrine_persistence::mapping::driver::{
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_persistence::mapping::ClassMetadata;
+use php2rs_doctrine_persistence::mapping::driver::{
     FileDriver, FileDriverImpl, FileLocator, MappingDriver,
 };
 

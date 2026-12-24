@@ -1,14 +1,14 @@
 # Doctrine Persistence
 
-Private workspace crate: a port of `doctrine/persistence` 4.2.1
+A port of `doctrine/persistence` 4.2.1
 (`d8293831`). MIT; Doctrine source, tests and the test fixtures under
 `tests/data/Mapping/` copyright the Doctrine Project. Unofficial, not
 affiliated with or endorsed by Doctrine.
 
 ```rust
-use php2rust_doctrine_persistence::mapping::driver::{MappingDriver, MappingDriverChain};
-use php2rust_doctrine_persistence::mapping::{ReflectionService, RuntimeReflectionService};
-use php2rust_doctrine_persistence::php_reflection::{ClassInfo, register_class};
+use php2rs_doctrine_persistence::mapping::driver::{MappingDriver, MappingDriverChain};
+use php2rs_doctrine_persistence::mapping::{ReflectionService, RuntimeReflectionService};
+use php2rs_doctrine_persistence::php_reflection::{ClassInfo, register_class};
 
 register_class(ClassInfo::class("App\\Entity\\Base"));
 register_class(ClassInfo::class("App\\Entity\\User").extends("App\\Entity\\Base"));

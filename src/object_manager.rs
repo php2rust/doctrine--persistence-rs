@@ -6,7 +6,7 @@
 use std::any::Any;
 use std::sync::Arc;
 
-use php_value::{Object, Thrown, Value};
+use php2rs_compatibility_tools::value::{Object, Thrown, Value};
 
 use crate::ObjectRepository;
 use crate::mapping::{ClassMetadata, ClassMetadataFactory};

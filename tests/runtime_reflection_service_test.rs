@@ -9,14 +9,14 @@ use std::any::Any;
 use std::sync::Arc;
 
 use common::{FixtureObject, FixtureProperty, assert_thrown};
-use php_value::Value;
-use php2rust_doctrine_persistence::mapping::{
+use php2rs_compatibility_tools::value::Value;
+use php2rs_doctrine_persistence::mapping::{
     ReflectionService, RuntimeReflectionService, mapping_exception,
 };
-use php2rust_doctrine_persistence::php_reflection::{
+use php2rs_doctrine_persistence::php_reflection::{
     ClassInfo, MethodInfo, PropertyAccessor, PropertyInfo, Visibility, register_class,
 };
-use php2rust_doctrine_persistence::reflection::TypedNoDefaultReflectionProperty;
+use php2rs_doctrine_persistence::reflection::TypedNoDefaultReflectionProperty;
 
 use crate::common;
 

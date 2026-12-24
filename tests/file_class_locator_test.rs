@@ -10,9 +10,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use common::{ENTITY, ENTITY_FIXTURE, FOO, TEST_CLASS, assert_thrown, mapping_dir};
-use php2rust_doctrine_persistence::mapping::driver::{ClassLocator, FileClassLocator};
-use php2rust_doctrine_persistence::mapping::mapping_exception;
-use php2rust_doctrine_persistence::php_reflection::{ClassInfo, register_class};
+use php2rs_doctrine_persistence::mapping::driver::{ClassLocator, FileClassLocator};
+use php2rs_doctrine_persistence::mapping::mapping_exception;
+use php2rs_doctrine_persistence::php_reflection::{ClassInfo, register_class};
 
 use crate::common;
 

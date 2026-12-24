@@ -4,7 +4,7 @@
 
 use std::sync::Arc;
 
-use php_value::{Key, PhpArray, PhpObject, Thrown};
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpObject, Thrown};
 
 use crate::mapping::{ReflectionService, mapping_exception};
 use crate::php_reflection::{self, PropertyAccessor, ReflectionClass};

@@ -5,8 +5,8 @@
 //! Upstream: doctrine/persistence tests/Event/PreUpdateEventArgsTest.php
 
 use common::{MockObjectManager, assert_thrown, new_test_object};
-use php_value::{Handle, PhpArray, Value, php_array};
-use php2rust_doctrine_persistence::event::PreUpdateEventArgs;
+use php2rs_compatibility_tools::value::{Handle, PhpArray, Value, php_array};
+use php2rs_doctrine_persistence::event::PreUpdateEventArgs;
 
 use crate::common;
 

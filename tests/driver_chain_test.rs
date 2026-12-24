@@ -8,9 +8,9 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
 use common::{MANAGER, MODEL, MockMappingDriver, StubClassMetadata, assert_thrown, same};
-use php2rust_doctrine_persistence::mapping::driver::{MappingDriver, MappingDriverChain};
-use php2rust_doctrine_persistence::mapping::mapping_exception;
-use php2rust_doctrine_persistence::php_reflection::{ClassInfo, register_class};
+use php2rs_doctrine_persistence::mapping::driver::{MappingDriver, MappingDriverChain};
+use php2rs_doctrine_persistence::mapping::mapping_exception;
+use php2rs_doctrine_persistence::php_reflection::{ClassInfo, register_class};
 
 use crate::common;
 

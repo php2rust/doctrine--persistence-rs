@@ -22,18 +22,18 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, Once};
 use std::{fmt, fs, ptr};
 
-use php_value::{Key, Object, PhpArray, PhpObject, Thrown, Value};
-use php2rust_doctrine_collections::reflection::RawProperties;
-use php2rust_doctrine_persistence::mapping::driver::MappingDriver;
-use php2rust_doctrine_persistence::mapping::{
+use php2rs_compatibility_tools::value::{Key, Object, PhpArray, PhpObject, Thrown, Value};
+use php2rs_doctrine_collections::reflection::RawProperties;
+use php2rs_doctrine_persistence::mapping::driver::MappingDriver;
+use php2rs_doctrine_persistence::mapping::{
     AbstractClassMetadataFactory, ClassMetadata, ClassMetadataFactory, ClassMetadataFactoryState,
     ReflectionService, abstract_factory,
 };
-use php2rust_doctrine_persistence::php_reflection::{
+use php2rs_doctrine_persistence::php_reflection::{
     self, ClassInfo, MethodInfo, PropertyInfo, ReflectionClass, ReflectionObject, register_class,
     register_reflection_object,
 };
-use php2rust_doctrine_persistence::{ObjectManager, ObjectRepository, proxy};
+use php2rs_doctrine_persistence::{ObjectManager, ObjectRepository, proxy};
 
 pub const TEST_OBJECT: &str = "Doctrine\\Tests\\Persistence\\TestObject";
 pub const OTHER_TEST_OBJECT: &str = "Doctrine\\Tests\\Persistence\\OtherTestObject";

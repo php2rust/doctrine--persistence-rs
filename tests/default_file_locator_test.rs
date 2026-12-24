@@ -8,8 +8,8 @@ use std::path::MAIN_SEPARATOR_STR as DIRECTORY_SEPARATOR;
 use std::slice;
 
 use common::{assert_thrown, mapping_dir};
-use php2rust_doctrine_persistence::mapping::driver::{DefaultFileLocator, FileLocator};
-use php2rust_doctrine_persistence::mapping::mapping_exception;
+use php2rs_doctrine_persistence::mapping::driver::{DefaultFileLocator, FileLocator};
+use php2rs_doctrine_persistence::mapping::mapping_exception;
 
 use crate::common;
 

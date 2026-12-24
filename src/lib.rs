@@ -15,10 +15,10 @@
 //! Doctrine source copyright (c) Doctrine Project; distributed under MIT.
 //!
 //! ```
-//! use php2rust_doctrine_persistence::mapping::driver::{MappingDriver, MappingDriverChain};
-//! use php2rust_doctrine_persistence::mapping::RuntimeReflectionService;
-//! use php2rust_doctrine_persistence::mapping::ReflectionService;
-//! use php2rust_doctrine_persistence::php_reflection::{ClassInfo, register_class};
+//! use php2rs_doctrine_persistence::mapping::driver::{MappingDriver, MappingDriverChain};
+//! use php2rs_doctrine_persistence::mapping::RuntimeReflectionService;
+//! use php2rs_doctrine_persistence::mapping::ReflectionService;
+//! use php2rs_doctrine_persistence::php_reflection::{ClassInfo, register_class};
 //!
 //! register_class(ClassInfo::class("App\\Entity\\Base"));
 //! register_class(ClassInfo::class("App\\Entity\\User").extends("App\\Entity\\Base"));

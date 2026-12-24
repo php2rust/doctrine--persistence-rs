@@ -7,8 +7,8 @@
 
 use std::sync::Arc;
 
-use php_value::{Handle, Key, Object, PhpArray, Thrown, Value};
-use php2rust_doctrine_event_manager::EventArgs;
+use php2rs_compatibility_tools::value::{Handle, Key, Object, PhpArray, Thrown, Value};
+use php2rs_doctrine_event_manager::EventArgs;
 
 use crate::ObjectManager;
 use crate::event::LifecycleEventArgs;

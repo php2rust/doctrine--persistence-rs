@@ -10,11 +10,11 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
 use common::{MockMappingDriver, StubClassMetadata, TestClassMetadataFactory, assert_thrown, same};
-use php_value::Thrown;
-use php_value::object::StdClass;
-use php2rust_doctrine_persistence::cache::{ArrayCachePool, CacheItem, CacheItemPool, CacheValue};
-use php2rust_doctrine_persistence::mapping::{AbstractClassMetadataFactory, mapping_exception};
-use php2rust_doctrine_persistence::php_reflection::{ClassInfo, register_class};
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_doctrine_persistence::cache::{ArrayCachePool, CacheItem, CacheItemPool, CacheValue};
+use php2rs_doctrine_persistence::mapping::{AbstractClassMetadataFactory, mapping_exception};
+use php2rs_doctrine_persistence::php_reflection::{ClassInfo, register_class};
 
 use crate::common;
 

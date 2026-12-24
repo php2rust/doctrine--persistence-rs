@@ -9,12 +9,12 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
 use common::{MockMappingDriver, StubClassMetadata, assert_thrown, same};
-use php_value::Thrown;
-use php2rust_doctrine_persistence::mapping::driver::MappingDriver;
-use php2rust_doctrine_persistence::mapping::{
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_persistence::mapping::driver::MappingDriver;
+use php2rs_doctrine_persistence::mapping::{
     AbstractClassMetadataFactory, ClassMetadataFactoryState, ReflectionService, mapping_exception,
 };
-use php2rust_doctrine_persistence::php_reflection::{ClassInfo, register_class};
+use php2rs_doctrine_persistence::php_reflection::{ClassInfo, register_class};
 
 use crate::common;
 

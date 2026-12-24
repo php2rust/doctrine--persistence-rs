@@ -4,7 +4,7 @@
 
 use std::sync::Arc;
 
-use php2rust_doctrine_event_manager::EventArgs;
+use php2rs_doctrine_event_manager::EventArgs;
 
 use crate::ObjectManager;
 

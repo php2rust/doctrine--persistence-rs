@@ -14,9 +14,9 @@ use common::{
     StubObjectRepository, TEST_OBJECT, TEST_OBJECT_PROXY, TestClassMetadataFactory,
     register_fixtures, same,
 };
-use php_value::Thrown;
-use php2rust_doctrine_persistence::php_reflection::{ClassInfo, MethodInfo, register_class};
-use php2rust_doctrine_persistence::{
+use php2rs_compatibility_tools::value::Thrown;
+use php2rs_doctrine_persistence::php_reflection::{ClassInfo, MethodInfo, register_class};
+use php2rs_doctrine_persistence::{
     AbstractManagerRegistry, ManagerRegistry, ManagerRegistryState, ObjectRepository, Service,
     proxy,
 };

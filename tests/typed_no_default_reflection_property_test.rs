@@ -4,11 +4,11 @@
 //! Upstream: doctrine/persistence tests/Reflection/TypedNoDefaultReflectionPropertyTest.php
 
 use common::{FixtureObject, FixtureProperty};
-use php_value::Value;
-use php2rust_doctrine_persistence::php_reflection::{
+use php2rs_compatibility_tools::value::Value;
+use php2rs_doctrine_persistence::php_reflection::{
     ClassInfo, MethodInfo, PropertyInfo, register_class,
 };
-use php2rust_doctrine_persistence::reflection::TypedNoDefaultReflectionProperty;
+use php2rs_doctrine_persistence::reflection::TypedNoDefaultReflectionProperty;
 
 use crate::common;
 

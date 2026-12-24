@@ -4,7 +4,7 @@
 //! Upstream: doctrine/persistence tests/Mapping/Driver/ClassNamesTest.php
 
 use common::{ENTITY, ENTITY_FIXTURE};
-use php2rust_doctrine_persistence::mapping::driver::{ClassLocator, ClassNames};
+use php2rs_doctrine_persistence::mapping::driver::{ClassLocator, ClassNames};
 
 use crate::common;
 

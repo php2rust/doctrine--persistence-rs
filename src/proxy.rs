@@ -2,7 +2,8 @@
 //!
 //! Upstream: doctrine/persistence src/Proxy.php
 
-use php_value::PhpObject;
+use php2rs_compatibility_tools::value as php_value;
+use php2rs_compatibility_tools::value::PhpObject;
 
 /// `Proxy::MARKER`: marker for Proxy class names.
 pub const MARKER: &str = "__CG__";

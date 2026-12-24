@@ -8,7 +8,7 @@
 
 use std::path::MAIN_SEPARATOR_STR as DIRECTORY_SEPARATOR;
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use crate::mapping::driver::FileLocator;
 use crate::mapping::driver::files::{self, basename_without};

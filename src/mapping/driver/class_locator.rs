@@ -3,7 +3,7 @@
 //!
 //! Upstream: doctrine/persistence src/Mapping/Driver/ClassLocator.php
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 /// `Doctrine\Persistence\Mapping\Driver\ClassLocator`.
 pub trait ClassLocator: Send + Sync {

@@ -11,7 +11,7 @@
 
 use std::any::Any;
 
-use php_value::{Object, PhpArray, Thrown};
+use php2rs_compatibility_tools::value::{Object, PhpArray, Thrown};
 
 use crate::php_reflection::ReflectionClass;
 

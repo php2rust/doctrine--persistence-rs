@@ -8,12 +8,12 @@
 use std::sync::Arc;
 
 use common::{FixtureObject, FixtureProperty, assert_thrown};
-use php_value::object::EnumCase;
-use php_value::{PhpArray, Value};
-use php2rust_doctrine_persistence::php_reflection::{
+use php2rs_compatibility_tools::value::object::EnumCase;
+use php2rs_compatibility_tools::value::{PhpArray, Value};
+use php2rs_doctrine_persistence::php_reflection::{
     ClassInfo, IS_PUBLIC, PropertyAccessor, PropertyInfo, ReflectionProperty, register_class,
 };
-use php2rust_doctrine_persistence::reflection::EnumReflectionProperty;
+use php2rs_doctrine_persistence::reflection::EnumReflectionProperty;
 
 use crate::common;
 

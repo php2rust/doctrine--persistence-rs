@@ -16,7 +16,7 @@
 use std::collections::HashSet;
 use std::path::PathBuf;
 
-use php_value::Thrown;
+use php2rs_compatibility_tools::value::Thrown;
 
 use crate::mapping::driver::ClassLocator;
 use crate::mapping::driver::files::{self, display};
