@@ -88,7 +88,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 [[package]]
 name = "php2rs-compatibility-tools"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#835c496a48499ba805418c70cd3abb87efa3dda7"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#9c22f0b3fd234a56b0e730c5f63917718284b735"
 dependencies = [
  "getrandom",
  "jiff",
@@ -97,8 +97,8 @@ dependencies = [
 
 [[package]]
 name = "php2rs-doctrine-collections"
-version = "0.1.0+3.1.0"
-source = "git+https://github.com/php2rust/doctrine--collections-rs?branch=main#27fcc0abfef64dda7dfe4266a054d779b14cc63d"
+version = "0.1.0+3.1.1"
+source = "git+https://github.com/php2rust/doctrine--collections-rs?branch=main#9be407eeff797fa997eb6029cd9cfa03ab2bc004"
 dependencies = [
  "php2rs-compatibility-tools",
  "php2rs-doctrine-deprecations",
@@ -106,8 +106,8 @@ dependencies = [
 
 [[package]]
 name = "php2rs-doctrine-deprecations"
-version = "0.1.0+1.1.6"
-source = "git+https://github.com/php2rust/doctrine--deprecations-rs?branch=main#52a2f7b882f98b55e991d106a16174c81a51c612"
+version = "0.1.0+1.2.0"
+source = "git+https://github.com/php2rust/doctrine--deprecations-rs?branch=main#8d10337cf827374c99a186b2f15a48eab5733179"
 dependencies = [
  "php2rs-compatibility-tools",
 ]
@@ -115,7 +115,7 @@ dependencies = [
 [[package]]
 name = "php2rs-doctrine-event-manager"
 version = "0.1.0+2.1.1"
-source = "git+https://github.com/php2rust/doctrine--event-manager-rs?branch=main#dc2d956e6d1a8e4a9c0e199a897fcf6df93ed88c"
+source = "git+https://github.com/php2rust/doctrine--event-manager-rs?branch=main#e41d54053aed3a045459a6bd784f86a204a83e6c"
 dependencies = [
  "php2rs-compatibility-tools",
 ]
