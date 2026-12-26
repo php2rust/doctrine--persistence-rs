@@ -22,6 +22,7 @@ mod colocated_mapping_driver_test;
 mod default_file_locator_test;
 mod driver_chain_test;
 mod enum_reflection_property_test;
+mod event_objects_test;
 mod file_class_locator_test;
 mod file_driver_test;
 mod manager_registry_test;
