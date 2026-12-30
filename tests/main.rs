@@ -16,6 +16,7 @@
 mod common;
 
 mod abstract_class_metadata_factory_test;
+mod class_info_test;
 mod class_metadata_factory_test;
 mod class_names_test;
 mod colocated_mapping_driver_test;
