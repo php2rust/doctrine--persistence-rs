@@ -286,6 +286,11 @@ impl MethodInfo {
         self.visibility == Visibility::Public
     }
 
+    /// `ReflectionMethod::isPrivate()`.
+    pub fn is_private(&self) -> bool {
+        self.visibility == Visibility::Private
+    }
+
     /// `ReflectionMethod::isStatic()`.
     pub const fn is_static(&self) -> bool {
         self.is_static
@@ -500,6 +505,13 @@ impl ClassInfo {
     /// The parent class's name.
     pub fn parent(&self) -> Option<&str> {
         self.parent.as_deref()
+    }
+
+    /// The interfaces that the declaration names itself (`implements`, or
+    /// `extends` of an interface), without those that they extend and those
+    /// of the parent class.
+    pub fn interfaces(&self) -> &[String] {
+        &self.interfaces
     }
 
     /// `ReflectionClass::isAnonymous()`.
