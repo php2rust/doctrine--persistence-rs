@@ -666,12 +666,24 @@ pub fn class_info(name: &str) -> Option<Arc<ClassInfo>> {
 
 /// The declared class `name`, as its declaration writes the name.
 fn declared_class(name: &str) -> Option<Arc<ClassInfo>> {
-    CLASSES
-        .read()
-        .ignore_poison()
-        .by_name
-        .get(&name.to_ascii_lowercase())
-        .cloned()
+    let classes = CLASSES.read().ignore_poison();
+    find_class(&classes.by_name, name).cloned()
+}
+
+/// The class `name` of the table, whose names are in lower case. A lookup is
+/// done for each access of a template to an entity, so a name of a usual
+/// length takes no memory.
+fn find_class<'a>(
+    classes: &'a HashMap<String, Arc<ClassInfo>>,
+    name: &str,
+) -> Option<&'a Arc<ClassInfo>> {
+    let mut buffer = [0; 128];
+    let Some(lower) = buffer.get_mut(..name.len()) else {
+        return classes.get(&name.to_ascii_lowercase());
+    };
+    lower.copy_from_slice(name.as_bytes());
+    lower.make_ascii_lowercase();
+    classes.get(str::from_utf8(lower).ok()?)
 }
 
 /// The declared names, in declaration order (`get_declared_classes()`
@@ -727,22 +739,31 @@ pub fn is_a(class: &str, parent: &str) -> bool {
     if class.starts_with('\\') {
         return false;
     }
-    let mut pending = vec![class.to_owned()];
-    let mut seen: Vec<String> = Vec::new();
-    while let Some(name) = pending.pop() {
-        if name.eq_ignore_ascii_case(parent) {
-            return true;
-        }
-        if seen.iter().any(|s| s.eq_ignore_ascii_case(&name)) {
-            continue;
-        }
-        seen.push(name.clone());
-        if let Some(info) = declared_class(&name) {
-            pending.extend(info.parent.iter().cloned());
-            pending.extend(info.interfaces.iter().cloned());
-        }
+    let classes = CLASSES.read().ignore_poison();
+    extends(&classes.by_name, class, parent, &mut Vec::new())
+}
+
+/// Whether `class` is `parent`, or has it above it. `seen` has the names on
+/// the way, for a class that is declared above itself.
+fn extends<'a>(
+    classes: &'a HashMap<String, Arc<ClassInfo>>,
+    class: &'a str,
+    parent: &str,
+    seen: &mut Vec<&'a str>,
+) -> bool {
+    if class.eq_ignore_ascii_case(parent) {
+        return true;
     }
-    false
+    if seen.iter().any(|name| name.eq_ignore_ascii_case(class)) {
+        return false;
+    }
+    seen.push(class);
+    find_class(classes, class).is_some_and(|info| {
+        let above = info.parent.iter().chain(&info.interfaces);
+        above
+            .into_iter()
+            .any(|name| extends(classes, name, parent, seen))
+    })
 }
 
 /// `$thrown instanceof $class`: the thrown class or one of its parents.
