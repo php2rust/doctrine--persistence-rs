@@ -3,6 +3,15 @@
 version = 4
 
 [[package]]
+name = "aho-corasick"
+version = "1.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba"
+dependencies = [
+ "memchr",
+]
+
+[[package]]
 name = "cfg-if"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -88,17 +97,18 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 [[package]]
 name = "php2rs-compatibility-tools"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/compatibility-tools?branch=main#9c22f0b3fd234a56b0e730c5f63917718284b735"
+source = "git+https://github.com/php2rust/compatibility-tools?branch=main#bd8b7c4bbf7f343c6914e4de459a820d17a33a50"
 dependencies = [
  "getrandom",
  "jiff",
+ "regex-automata",
  "serde_json",
 ]
 
 [[package]]
 name = "php2rs-doctrine-collections"
 version = "0.1.0+3.1.1"
-source = "git+https://github.com/php2rust/doctrine--collections-rs?branch=main#9be407eeff797fa997eb6029cd9cfa03ab2bc004"
+source = "git+https://github.com/php2rust/doctrine--collections-rs?branch=main#252f8beb2e4cbdf4630b37892834caa563f400bb"
 dependencies = [
  "php2rs-compatibility-tools",
  "php2rs-doctrine-deprecations",
@@ -107,7 +117,7 @@ dependencies = [
 [[package]]
 name = "php2rs-doctrine-deprecations"
 version = "0.1.0+1.2.0"
-source = "git+https://github.com/php2rust/doctrine--deprecations-rs?branch=main#8d10337cf827374c99a186b2f15a48eab5733179"
+source = "git+https://github.com/php2rust/doctrine--deprecations-rs?branch=main#4c5675a907a4ab2cbc5a058082633f1bb41b5301"
 dependencies = [
  "php2rs-compatibility-tools",
 ]
@@ -115,7 +125,7 @@ dependencies = [
 [[package]]
 name = "php2rs-doctrine-event-manager"
 version = "0.1.0+2.1.1"
-source = "git+https://github.com/php2rust/doctrine--event-manager-rs?branch=main#e41d54053aed3a045459a6bd784f86a204a83e6c"
+source = "git+https://github.com/php2rust/doctrine--event-manager-rs?branch=main#5ed41e8c1e61292b6955218c9632fcea465a4e00"
 dependencies = [
  "php2rs-compatibility-tools",
 ]
@@ -176,6 +186,23 @@ name = "r-efi"
 version = "7.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
+
+[[package]]
+name = "regex-automata"
+version = "0.4.19"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
+dependencies = [
+ "aho-corasick",
+ "memchr",
+ "regex-syntax",
+]
+
+[[package]]
+name = "regex-syntax"
+version = "0.8.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "serde"

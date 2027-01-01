@@ -9,20 +9,28 @@
 //! A `phar://` path is read from the Phar archive it names (see
 //! [`phar`]); `realpath()` gives `false` for one, as PHP's does.
 //!
+//! A `vendor://` path is a file that is compiled into the program (see
+//! [`embedded_files`]). In PHP it is a file of `vendor/` on the disk, so it
+//! has a `realpath()`: its name without `.` and `..`.
+//!
 //! Upstream: none
 
 pub mod phar;
 
 use std::fmt::Display;
-use std::fs;
 use std::path::{MAIN_SEPARATOR, Path, PathBuf};
+use std::{fs, io};
 
+use php2rs_compatibility_tools::embedded_files;
 use php2rs_compatibility_tools::value::Thrown;
 
 /// `is_file($path)`.
 pub fn is_file(path: &str) -> bool {
     if path.starts_with(phar::SCHEME) {
         return phar::split(path).is_some_and(|path| phar::is_file(&path));
+    }
+    if embedded_files::is_embedded(path.as_bytes()) {
+        return embedded_files::is_file(path.as_bytes());
     }
     !path.is_empty() && Path::new(path).is_file()
 }
@@ -32,13 +40,32 @@ pub fn is_dir(path: &str) -> bool {
     if path.starts_with(phar::SCHEME) {
         return phar::split(path).is_some_and(|path| phar::is_dir(&path));
     }
+    if embedded_files::is_embedded(path.as_bytes()) {
+        return embedded_files::is_dir(path.as_bytes());
+    }
     !path.is_empty() && Path::new(path).is_dir()
+}
+
+/// `file_get_contents($path)` of a mapping file.
+///
+/// # Errors
+///
+/// The file does not exist or cannot be read.
+pub fn read(path: &str) -> io::Result<Vec<u8>> {
+    if embedded_files::is_embedded(path.as_bytes()) {
+        return embedded_files::read(path.as_bytes())
+            .ok_or_else(|| io::Error::from(io::ErrorKind::NotFound));
+    }
+    fs::read(path)
 }
 
 /// `realpath($path)`: `None` for `false`.
 pub fn realpath(path: &str) -> Option<String> {
     if path.is_empty() || path.starts_with(phar::SCHEME) {
         return None;
+    }
+    if embedded_files::is_embedded(path.as_bytes()) {
+        return (is_file(path) || is_dir(path)).then(|| embedded_files::resolve(path));
     }
     let canonical = fs::canonicalize(path).ok()?;
     Some(display(&strip_verbatim(canonical)))
@@ -90,6 +117,9 @@ pub fn walk(dir: &str) -> Result<Vec<FoundFile>, Thrown> {
     if root.starts_with(phar::SCHEME) {
         return walk_phar(root);
     }
+    if embedded_files::is_embedded(root.as_bytes()) {
+        return walk_embedded(root);
+    }
     let mut found = Vec::new();
     walk_into(Path::new(root), &mut found)?;
     Ok(found)
@@ -121,22 +151,33 @@ fn walk_phar(root: &str) -> Result<Vec<FoundFile>, Thrown> {
         return Err(failed_to_open(root, "operation failed"));
     };
     let names = phar::files_under(&dir).map_err(|error| failed_to_open(root, error))?;
+    Ok(names.iter().map(|name| found_below(root, name)).collect())
+}
+
+/// [`walk`] over a directory of the files that are compiled into the
+/// program.
+fn walk_embedded(root: &str) -> Result<Vec<FoundFile>, Thrown> {
+    let names = embedded_files::files_below(root.as_bytes())
+        .ok_or_else(|| failed_to_open(root, "operation failed"))?;
     Ok(names
-        .into_iter()
-        .map(|name| {
-            let (sub, basename) = name.rsplit_once('/').unwrap_or(("", name.as_str()));
-            let path = if sub.is_empty() {
-                root.to_owned()
-            } else {
-                format!("{root}/{sub}")
-            };
-            FoundFile {
-                pathname: format!("{path}/{basename}"),
-                path,
-                basename: basename.to_owned(),
-            }
-        })
+        .iter()
+        .map(|name| found_below(root, &String::from_utf8_lossy(name)))
         .collect())
+}
+
+/// The file `name` (a path with `/`) below the directory `root`.
+fn found_below(root: &str, name: &str) -> FoundFile {
+    let (sub, basename) = name.rsplit_once('/').unwrap_or(("", name));
+    let path = if sub.is_empty() {
+        root.to_owned()
+    } else {
+        format!("{root}/{sub}")
+    };
+    FoundFile {
+        pathname: format!("{path}/{basename}"),
+        path,
+        basename: basename.to_owned(),
+    }
 }
 
 fn walk_into(dir: &Path, found: &mut Vec<FoundFile>) -> Result<(), Thrown> {
