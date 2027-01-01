@@ -25,11 +25,20 @@ pub trait MappingDriver: Any + Send + Sync {
     /// metadata loaded. This is only the case if it is either mapped as an
     /// Entity or a `MappedSuperclass`.
     fn is_transient(&self, class_name: &str) -> Result<bool, Thrown>;
+
+    /// The driver that this one extends (the object of the PHP parent
+    /// class), or `None`. `downcast_ref()`
+    /// then finds the parent class too.
+    fn parent(&self) -> Option<&dyn MappingDriver> {
+        None
+    }
 }
 
 impl dyn MappingDriver {
-    /// `$driver instanceof T`.
+    /// `$driver instanceof T`, also when its class extends `T`.
     pub fn downcast_ref<T: MappingDriver>(&self) -> Option<&T> {
-        (self as &dyn Any).downcast_ref()
+        (self as &dyn Any)
+            .downcast_ref()
+            .or_else(|| self.parent()?.downcast_ref())
     }
 }

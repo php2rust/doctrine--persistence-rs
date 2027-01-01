@@ -8,8 +8,9 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
 use common::{MANAGER, MODEL, MockMappingDriver, StubClassMetadata, assert_thrown, same};
+use php2rs_compatibility_tools::value::Thrown;
 use php2rs_doctrine_persistence::mapping::driver::{MappingDriver, MappingDriverChain};
-use php2rs_doctrine_persistence::mapping::mapping_exception;
+use php2rs_doctrine_persistence::mapping::{ClassMetadata, mapping_exception};
 use php2rs_doctrine_persistence::php_reflection::{ClassInfo, register_class};
 
 use crate::common;
@@ -196,4 +197,49 @@ fn testDefaultDriverGetAllClassNames() {
             .load(Ordering::SeqCst),
         1
     );
+}
+
+/// A class that extends `MappingDriverChain` in PHP.
+#[derive(Default)]
+struct ExtendedChain(MappingDriverChain);
+
+impl MappingDriver for ExtendedChain {
+    fn load_metadata_for_class(
+        &self,
+        class_name: &str,
+        metadata: &dyn ClassMetadata,
+    ) -> Result<(), Thrown> {
+        self.0.load_metadata_for_class(class_name, metadata)
+    }
+
+    fn get_all_class_names(&self) -> Result<Vec<String>, Thrown> {
+        self.0.get_all_class_names()
+    }
+
+    fn is_transient(&self, class_name: &str) -> Result<bool, Thrown> {
+        self.0.is_transient(class_name)
+    }
+
+    fn parent(&self) -> Option<&dyn MappingDriver> {
+        Some(&self.0)
+    }
+}
+
+#[test]
+fn an_extended_chain_is_a_chain() {
+    let chain = ExtendedChain::default();
+    chain.0.add_driver(MockMappingDriver::stub(), "App");
+    let driver: &dyn MappingDriver = &chain;
+
+    let parent = driver.downcast_ref::<MappingDriverChain>().unwrap();
+
+    assert_eq!(parent.get_drivers().len(), 1);
+}
+
+#[test]
+fn a_driver_without_a_parent_is_only_its_own_class() {
+    let driver = MockMappingDriver::stub();
+    let driver: &dyn MappingDriver = &*driver;
+
+    assert!(driver.downcast_ref::<MappingDriverChain>().is_none());
 }
