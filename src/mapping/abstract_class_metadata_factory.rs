@@ -117,7 +117,8 @@ impl<M> ClassMetadataFactoryState<M> {
     }
 }
 
-/// `Doctrine\Persistence\Mapping\AbstractClassMetadataFactory`.
+/// `Doctrine\Persistence\Mapping\AbstractClassMetadataFactory`: loads the
+/// metadata of classes and of their parents, and can keep it in a cache.
 pub trait AbstractClassMetadataFactory: Send + Sync {
     /// The metadata class the factory creates.
     type Metadata: ClassMetadata;

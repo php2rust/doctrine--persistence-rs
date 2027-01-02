@@ -1,7 +1,7 @@
 //! A `MappingException` indicates that something is wrong with the mapping
 //! setup.
 //!
-//! The exceptions are `php_value::Thrown`s of the class [`CLASS`];
+//! The exceptions are `Thrown`s of the class [`CLASS`];
 //! [`is_mapping_exception`] is `instanceof MappingException`, which also
 //! holds for registered subclasses (`php_reflection::register_class`).
 //!

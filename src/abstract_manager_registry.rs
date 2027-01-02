@@ -88,7 +88,8 @@ fn invalid_argument(message: String) -> Thrown {
     Thrown::new("InvalidArgumentException", message, 0)
 }
 
-/// `Doctrine\Persistence\AbstractManagerRegistry`.
+/// `Doctrine\Persistence\AbstractManagerRegistry`: a registry that finds its
+/// managers and connections as services, by name.
 pub trait AbstractManagerRegistry: Send + Sync {
     /// The registry's state: the connection and manager names and the services.
     fn registry_state(&self) -> &ManagerRegistryState;

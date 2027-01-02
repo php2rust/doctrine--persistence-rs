@@ -11,7 +11,8 @@ use php2rs_compatibility_tools::value::Thrown;
 
 use crate::php_reflection::{PropertyAccessor, ReflectionClass};
 
-/// `Doctrine\Persistence\Mapping\ReflectionService`.
+/// `Doctrine\Persistence\Mapping\ReflectionService`: what the mapping reads
+/// from PHP's reflection.
 pub trait ReflectionService: Send + Sync {
     /// Returns an array of the parent classes (not interfaces) for the
     /// given class, nearest first.

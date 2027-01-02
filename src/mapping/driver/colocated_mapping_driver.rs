@@ -27,7 +27,8 @@ struct Settings {
     file_extension: String,
 }
 
-/// `Doctrine\Persistence\Mapping\Driver\ColocatedMappingDriver`.
+/// `Doctrine\Persistence\Mapping\Driver\ColocatedMappingDriver`: for metadata
+/// that is in the PHP files of the classes, such as attributes.
 pub struct ColocatedMappingDriver {
     /// `static::class` of the driver using the trait.
     driver_class: String,

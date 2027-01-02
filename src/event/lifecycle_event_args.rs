@@ -10,7 +10,8 @@ use php2rs_doctrine_event_manager::EventArgs;
 
 use crate::ObjectManager;
 
-/// `Doctrine\Persistence\Event\LifecycleEventArgs`.
+/// `Doctrine\Persistence\Event\LifecycleEventArgs`: the object that an event is
+/// about, and its object manager.
 pub struct LifecycleEventArgs {
     object: Object,
     object_manager: Arc<dyn ObjectManager>,

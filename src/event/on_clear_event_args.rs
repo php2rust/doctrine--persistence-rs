@@ -8,7 +8,8 @@ use php2rs_doctrine_event_manager::EventArgs;
 
 use crate::ObjectManager;
 
-/// `Doctrine\Persistence\Event\OnClearEventArgs`.
+/// `Doctrine\Persistence\Event\OnClearEventArgs`: the object manager that was
+/// cleared.
 pub struct OnClearEventArgs {
     object_manager: Arc<dyn ObjectManager>,
 }

@@ -11,7 +11,8 @@ use php2rs_compatibility_tools::value::{Object, Thrown, Value};
 use crate::ObjectRepository;
 use crate::mapping::{ClassMetadata, ClassMetadataFactory};
 
-/// `Doctrine\Persistence\ObjectManager`.
+/// `Doctrine\Persistence\ObjectManager`: finds, saves and removes the objects
+/// of an object mapper.
 pub trait ObjectManager: Send + Sync {
     /// Finds an object by its identifier.
     ///

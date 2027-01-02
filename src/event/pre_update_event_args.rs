@@ -13,7 +13,8 @@ use php2rs_doctrine_event_manager::EventArgs;
 use crate::ObjectManager;
 use crate::event::LifecycleEventArgs;
 
-/// `Doctrine\Persistence\Event\PreUpdateEventArgs`.
+/// `Doctrine\Persistence\Event\PreUpdateEventArgs`: an object before its
+/// update, with the old and the new values of the changed fields.
 pub struct PreUpdateEventArgs {
     lifecycle: LifecycleEventArgs,
     /// Field name → `[old value, new value]`.

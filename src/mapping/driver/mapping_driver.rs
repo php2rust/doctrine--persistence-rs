@@ -8,7 +8,8 @@ use php2rs_compatibility_tools::value::Thrown;
 
 use crate::mapping::ClassMetadata;
 
-/// `Doctrine\Persistence\Mapping\Driver\MappingDriver`.
+/// `Doctrine\Persistence\Mapping\Driver\MappingDriver`: loads the metadata of a
+/// class, for example from attributes or XML files.
 pub trait MappingDriver: Any + Send + Sync {
     /// Loads the metadata for the specified class into the provided
     /// container (which the driver downcasts to its metadata class).

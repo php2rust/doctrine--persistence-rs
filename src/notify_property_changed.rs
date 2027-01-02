@@ -14,7 +14,8 @@ use php2rs_compatibility_tools::value::PhpObject;
 
 use crate::PropertyChangedListener;
 
-/// `Doctrine\Persistence\NotifyPropertyChanged`.
+/// `Doctrine\Persistence\NotifyPropertyChanged`: an object that tells its
+/// listeners when a property changes.
 pub trait NotifyPropertyChanged: PhpObject {
     /// Adds a listener that wants to be notified about property changes.
     fn add_property_changed_listener(&self, listener: Arc<dyn PropertyChangedListener>);

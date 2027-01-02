@@ -1,18 +1,15 @@
-//! Port of doctrine/persistence 4.2.1: the interfaces the Doctrine object
-//! mappers share (`ObjectManager`, `ObjectRepository`, `ManagerRegistry`,
-//! `ClassMetadata`, `MappingDriver`, `Proxy`, ...), the
-//! `AbstractManagerRegistry` and `AbstractClassMetadataFactory` base
-//! classes, the mapping drivers and file locators, the event arguments and
-//! the reflection properties.
+//! An unofficial Rust port of
+//! [doctrine/persistence](https://github.com/doctrine/persistence) 4.2.1: the
+//! interfaces and base classes that the Doctrine object mappers share.
 //!
-//! PHP interfaces are traits over shared objects (`Arc<dyn Trait>`, with
-//! `&self` methods); abstract classes are traits whose provided methods
-//! are the concrete ones, over a state struct. Objects are
-//! `php_value::Object`s and what PHP throws is a `php_value::Thrown`.
-//! The classes PHP's reflection finds are declared in [`php_reflection`].
-//! See README.md for the contract.
+//! A PHP interface is a trait over shared objects (`Arc<dyn Trait>`, with `&self`
+//! methods). An abstract class is a trait whose provided methods are the concrete
+//! ones, over a state struct. Objects are [`Object`]s and a PHP exception is a
+//! [`Thrown`]. The classes that the reflection of PHP finds are declared in
+//! [`php_reflection`].
 //!
-//! Doctrine source copyright (c) Doctrine Project; distributed under MIT.
+//! [`Object`]: php2rs_compatibility_tools::value::Object
+//! [`Thrown`]: php2rs_compatibility_tools::value::Thrown
 //!
 //! ```
 //! use php2rs_doctrine_persistence::mapping::driver::{MappingDriver, MappingDriverChain};
@@ -35,6 +32,10 @@
 //! let error = reflection.get_parent_classes("App\\Missing").unwrap_err();
 //! assert_eq!(error.message, "Class 'App\\Missing' does not exist");
 //! ```
+//!
+//! The [list of differences from PHP][differences] is in the repository.
+//!
+//! [differences]: https://github.com/php2rust/doctrine--persistence-rs/blob/main/docs/differences.md
 //!
 //! Upstream: none
 

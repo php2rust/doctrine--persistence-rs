@@ -8,7 +8,8 @@ use php2rs_doctrine_event_manager::EventArgs;
 
 use crate::ObjectManager;
 
-/// `Doctrine\Persistence\Event\ManagerEventArgs`.
+/// `Doctrine\Persistence\Event\ManagerEventArgs`: the object manager of an
+/// event.
 pub struct ManagerEventArgs {
     object_manager: Arc<dyn ObjectManager>,
 }

@@ -14,7 +14,7 @@
 //! the exception classes persistence throws and persistence's own
 //! interfaces are registered from the start.
 //!
-//! Values are read and written on objects (`php_value::PhpObject`), which
+//! Values are read and written on objects (`PhpObject`), which
 //! list their public properties only. A class whose non-public properties
 //! reflection reads or writes implements [`ReflectionObject`] and
 //! registers it, once, with [`register_reflection_object`]; that also
@@ -380,7 +380,7 @@ impl ClassInfo {
     }
 
     /// `enum Name: type { case ... }`, with its cases
-    /// (`php_value::object::EnumCase` objects, in declaration order).
+    /// (`EnumCase` objects, in declaration order).
     pub fn enumeration(name: impl Into<String>, cases: Vec<Object>) -> Self {
         Self {
             kind: ClassKind::Enum,
@@ -469,7 +469,7 @@ impl ClassInfo {
 
     /// How to make a blank instance without the constructor (see
     /// [`NewInstanceFn`]). Without one, a blank instance is a
-    /// `php_value::object::GenericObject` with the public non-static
+    /// `GenericObject` with the public non-static
     /// default properties (`stdClass` gives a `StdClass`).
     #[must_use]
     pub fn new_instance(mut self, new_instance: NewInstanceFn) -> Self {

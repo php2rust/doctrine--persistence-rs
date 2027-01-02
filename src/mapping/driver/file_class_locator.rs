@@ -23,7 +23,8 @@ use crate::mapping::driver::files::{self, display};
 use crate::mapping::mapping_exception;
 use crate::php_reflection;
 
-/// `Doctrine\Persistence\Mapping\Driver\FileClassLocator`.
+/// `Doctrine\Persistence\Mapping\Driver\FileClassLocator`: finds the classes
+/// that a list of PHP files declares.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct FileClassLocator {
     /// An iterable of files to include (`SplFileInfo`s).

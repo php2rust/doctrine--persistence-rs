@@ -10,7 +10,8 @@ use crate::mapping::{ReflectionService, mapping_exception};
 use crate::php_reflection::{self, PropertyAccessor, ReflectionClass};
 use crate::reflection::{RuntimeReflectionProperty, TypedNoDefaultReflectionProperty};
 
-/// `Doctrine\Persistence\Mapping\RuntimeReflectionService`.
+/// `Doctrine\Persistence\Mapping\RuntimeReflectionService`: reads the classes
+/// that [`php_reflection`](crate::php_reflection) declares.
 #[derive(Debug, Default, Clone, Copy)]
 pub struct RuntimeReflectionService;
 

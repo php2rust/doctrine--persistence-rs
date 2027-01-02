@@ -38,7 +38,8 @@ pub trait CacheItem: Send + Sync {
     fn set(&self, value: Option<CacheValue>);
 }
 
-/// `Psr\Cache\CacheItemPoolInterface`.
+/// `Psr\Cache\CacheItemPoolInterface`: the PSR-6 cache that keeps class
+/// metadata.
 pub trait CacheItemPool: Send + Sync {
     /// Returns a Cache Item representing the specified key.
     fn get_item(&self, key: &str) -> Result<Arc<dyn CacheItem>, Thrown>;

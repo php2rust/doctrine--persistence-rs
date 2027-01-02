@@ -5,7 +5,7 @@
 
 use php2rs_compatibility_tools::value::{Object, PhpArray, Thrown, Value};
 
-/// `Doctrine\Persistence\ObjectRepository`.
+/// `Doctrine\Persistence\ObjectRepository`: finds the objects of one class.
 pub trait ObjectRepository: Send + Sync {
     /// Finds an object by its primary key / identifier.
     fn find(&self, id: &Value) -> Result<Option<Object>, Thrown>;

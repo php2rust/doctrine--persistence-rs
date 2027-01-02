@@ -8,7 +8,8 @@
 
 use php2rs_compatibility_tools::value::Thrown;
 
-/// `Doctrine\Persistence\Mapping\Driver\FileLocator`.
+/// `Doctrine\Persistence\Mapping\Driver\FileLocator`: finds the mapping files
+/// of classes.
 pub trait FileLocator: Send + Sync {
     /// Locates mapping file for the given class name.
     fn find_mapping_file(&self, class_name: &str) -> Result<String, Thrown>;
