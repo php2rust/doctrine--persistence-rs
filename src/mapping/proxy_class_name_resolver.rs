@@ -2,7 +2,8 @@
 //!
 //! Upstream: doctrine/persistence src/Mapping/ProxyClassNameResolver.php
 
-/// `Doctrine\Persistence\Mapping\ProxyClassNameResolver`.
+/// `Doctrine\Persistence\Mapping\ProxyClassNameResolver`: the name of the class
+/// that a proxy class stands for.
 pub trait ProxyClassNameResolver: Send + Sync {
     /// The real class name of `class_name` (a proxy class name or the name
     /// of the class itself).

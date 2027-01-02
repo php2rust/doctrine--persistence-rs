@@ -3,14 +3,16 @@ name = "php2rs-doctrine-persistence"
 # This crate's own version, then the version of doctrine/persistence it ports.
 version = "0.1.0+4.2.1"
 edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 # Not published before the owner's decision.
 publish = false
-description = "Port of doctrine/persistence to Rust, with the behaviour of the PHP package"
+description = "Unofficial Rust port of doctrine/persistence: the interfaces and base classes that the Doctrine object mappers share. Part of https://php2rust.io. Source: https://github.com/php2rust/doctrine--persistence-rs. Original: https://github.com/doctrine/persistence"
 repository = "https://github.com/php2rust/doctrine--persistence-rs"
 homepage = "https://www.php2rust.io/"
 readme = "README.md"
 keywords = ["php", "php2rust", "doctrine", "persistence"]
+categories = ["database"]
 include = ["/src", "/docs/port.md", "/README.md", "/LICENSE*"]
 # The integration tests build as one binary (tests/main.rs) instead of one
 # per file: one link and one set of build artifacts.

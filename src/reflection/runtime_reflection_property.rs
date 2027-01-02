@@ -14,7 +14,8 @@ use php2rs_compatibility_tools::value::{PhpObject, Thrown, Value};
 
 use crate::php_reflection::{self, PropertyAccessor, ReflectionProperty};
 
-/// `Doctrine\Persistence\Reflection\RuntimeReflectionProperty`.
+/// `Doctrine\Persistence\Reflection\RuntimeReflectionProperty`: reads and
+/// writes a property without the initialization of a proxy.
 #[derive(Debug, Clone)]
 pub struct RuntimeReflectionProperty {
     property: ReflectionProperty,

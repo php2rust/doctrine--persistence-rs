@@ -12,7 +12,8 @@ use crate::{ConnectionRegistry, ObjectManager, ObjectRepository};
 /// The managers by name.
 pub type Managers = Vec<(String, Arc<dyn ObjectManager>)>;
 
-/// `Doctrine\Persistence\ManagerRegistry`.
+/// `Doctrine\Persistence\ManagerRegistry`: the object managers of an
+/// application, by name or by the class that they manage.
 pub trait ManagerRegistry: ConnectionRegistry {
     /// Gets the default object manager name.
     fn get_default_manager_name(&self) -> String;

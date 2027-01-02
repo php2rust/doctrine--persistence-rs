@@ -6,7 +6,8 @@ use php2rs_compatibility_tools::value::Thrown;
 
 use crate::mapping::driver::ClassLocator;
 
-/// `Doctrine\Persistence\Mapping\Driver\ClassNames`.
+/// `Doctrine\Persistence\Mapping\Driver\ClassNames`: a class locator with a
+/// fixed list of names.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ClassNames {
     class_names: Vec<String>,

@@ -14,7 +14,8 @@ use crate::mapping::driver::FileLocator;
 use crate::mapping::driver::files::{self, basename_without};
 use crate::mapping::mapping_exception;
 
-/// `Doctrine\Persistence\Mapping\Driver\DefaultFileLocator`.
+/// `Doctrine\Persistence\Mapping\Driver\DefaultFileLocator`: finds the mapping
+/// file of a class by its full name, with dots in place of backslashes.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct DefaultFileLocator {
     /// The paths where to look for mapping files.

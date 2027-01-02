@@ -15,7 +15,8 @@ use php2rs_compatibility_tools::value::{Object, PhpArray, Thrown};
 
 use crate::php_reflection::ReflectionClass;
 
-/// `Doctrine\Persistence\Mapping\ClassMetadata`.
+/// `Doctrine\Persistence\Mapping\ClassMetadata`: how a class is mapped: its
+/// identifier, fields and associations.
 pub trait ClassMetadata: Any + Send + Sync {
     /// Gets the fully-qualified class name of this persistent class.
     fn get_name(&self) -> String;

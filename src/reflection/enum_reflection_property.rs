@@ -3,7 +3,7 @@
 //! `EnumReflectionProperty.php` declares `strict_types=1`: `from()` on a
 //! single value takes only the backing type (the `TypeError` otherwise),
 //! while `array_map([$enumType, 'from'], ...)` calls it from PHP's engine,
-//! with coercion (`php_value::object::backed_enum_from`; `null` becomes
+//! with coercion (`backed_enum_from`; `null` becomes
 //! `0`, without PHP's deprecation notice). The `TypeError`
 //! of `toEnum()`'s parameter type ends with the type given; PHP adds the
 //! calling file and line.
@@ -17,7 +17,8 @@ use php2rs_compatibility_tools::value::{Object, PhpArray, PhpObject, Thrown, Val
 
 use crate::php_reflection::{self, PropertyAccessor, ReflectionProperty};
 
-/// `Doctrine\Persistence\Reflection\EnumReflectionProperty`.
+/// `Doctrine\Persistence\Reflection\EnumReflectionProperty`: reads a backed
+/// enum as its value and writes it from its value.
 #[derive(Debug, Clone)]
 pub struct EnumReflectionProperty {
     original_reflection_property: Arc<dyn PropertyAccessor>,

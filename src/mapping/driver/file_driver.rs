@@ -69,7 +69,8 @@ impl From<Vec<String>> for FileDriverLocator {
 /// Class name → element, in the order the classes were loaded.
 type ClassCache<E> = Vec<(String, E)>;
 
-/// `Doctrine\Persistence\Mapping\Driver\FileDriver`.
+/// `Doctrine\Persistence\Mapping\Driver\FileDriver`: the base of the drivers
+/// that read mapping files, such as XML.
 pub struct FileDriver<T: FileDriverImpl> {
     inner: T,
     locator: RwLock<Arc<dyn FileLocator>>,

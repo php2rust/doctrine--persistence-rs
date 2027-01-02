@@ -5,7 +5,8 @@
 
 use php2rs_compatibility_tools::value::{Object, Value};
 
-/// `Doctrine\Persistence\PropertyChangedListener`.
+/// `Doctrine\Persistence\PropertyChangedListener`: hears about the changes of a
+/// [`NotifyPropertyChanged`](crate::NotifyPropertyChanged) object.
 pub trait PropertyChangedListener: Send + Sync {
     /// Collect information about a property change.
     ///

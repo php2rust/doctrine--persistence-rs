@@ -12,7 +12,8 @@ use crate::mapping::driver::MappingDriver;
 use crate::mapping::{ClassMetadata, mapping_exception};
 use crate::poison::IgnorePoison;
 
-/// `Doctrine\Persistence\Mapping\Driver\MappingDriverChain`.
+/// `Doctrine\Persistence\Mapping\Driver\MappingDriverChain`: uses a different
+/// driver for each namespace.
 #[derive(Default)]
 pub struct MappingDriverChain {
     /// The default driver.

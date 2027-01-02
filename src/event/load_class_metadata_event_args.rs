@@ -9,7 +9,8 @@ use php2rs_doctrine_event_manager::EventArgs;
 use crate::ObjectManager;
 use crate::mapping::ClassMetadata;
 
-/// `Doctrine\Persistence\Event\LoadClassMetadataEventArgs`.
+/// `Doctrine\Persistence\Event\LoadClassMetadataEventArgs`: the metadata that
+/// was loaded, and the object manager.
 pub struct LoadClassMetadataEventArgs {
     class_metadata: Arc<dyn ClassMetadata>,
     object_manager: Arc<dyn ObjectManager>,

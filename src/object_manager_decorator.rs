@@ -14,7 +14,8 @@ use php2rs_compatibility_tools::value::{Object, Thrown, Value};
 use crate::mapping::{ClassMetadata, ClassMetadataFactory};
 use crate::{ObjectManager, ObjectRepository};
 
-/// `Doctrine\Persistence\ObjectManagerDecorator`.
+/// `Doctrine\Persistence\ObjectManagerDecorator`: gives every call to the
+/// object manager that it wraps.
 pub struct ObjectManagerDecorator<T: ObjectManager + ?Sized> {
     wrapped: Arc<T>,
 }

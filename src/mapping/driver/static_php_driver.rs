@@ -14,7 +14,8 @@ use crate::mapping::ClassMetadata;
 use crate::mapping::driver::{ClassLocator, ColocatedMappingDriver, MappingDriver};
 use crate::php_reflection;
 
-/// `Doctrine\Persistence\Mapping\Driver\StaticPHPDriver`.
+/// `Doctrine\Persistence\Mapping\Driver\StaticPHPDriver`: calls the static
+/// method `loadMetadata()` of the class.
 pub struct StaticPHPDriver {
     colocated: ColocatedMappingDriver,
 }

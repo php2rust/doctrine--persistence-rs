@@ -11,7 +11,8 @@ use php2rs_compatibility_tools::value::Thrown;
 /// A connection: any object (a DBAL connection, downcast by the caller).
 pub type Connection = Arc<dyn Any + Send + Sync>;
 
-/// `Doctrine\Persistence\ConnectionRegistry`.
+/// `Doctrine\Persistence\ConnectionRegistry`: the database connections of an
+/// application, by name.
 pub trait ConnectionRegistry: Send + Sync {
     /// Gets the default connection name.
     fn get_default_connection_name(&self) -> String;

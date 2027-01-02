@@ -11,7 +11,8 @@ use crate::mapping::driver::FileLocator;
 use crate::mapping::driver::files::{self, basename_without};
 use crate::mapping::mapping_exception;
 
-/// `Doctrine\Persistence\Mapping\Driver\SymfonyFileLocator`.
+/// `Doctrine\Persistence\Mapping\Driver\SymfonyFileLocator`: finds mapping
+/// files by a short name, in directories that belong to namespaces.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SymfonyFileLocator {
     /// The paths where to look for mapping files.
